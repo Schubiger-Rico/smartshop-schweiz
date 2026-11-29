@@ -841,3 +841,7 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 26./27.11.: Hilfe-Suche versteht ganze Sätze («wie kann ich den Witz ausschalten»): Füllwörter und «abstellen/ausschalten» werden übersprungen, Synonyme (Schriftgrösse→Textgrösse, Dunkelmodus). Nur «abstellen» zeigt alle abschaltbaren Einstellungen zur Auswahl.
 - **Umgesetzt am 27.11.:** «Noch offen» hat den Knopf «✓ Erledigt»: hakt die genannten Produkte ab (schon gekauft) und schliesst den Hinweis. In Führung und «Neu in sEBU» (n22).
 - **Umgesetzt am 27.11.:** Hinweis «Für andere Läden noch» hat den Knopf «🔕 Nicht mehr erinnern» (nur für die gezeigten Produkte; sie bleiben unter «Geschäfte»). In Führung und «Neu in sEBU» (n23).
+
+### Notiz vom 29.11.2026: Eingabe für Menschen mit Koordinationsmühe (nur festgehalten, noch nicht bauen)
+- Eigene, einfache Eingabe-Art: alles, was auf die Einkaufsseite kommt, ist auswählbar (statt tippen), mit sehr grossen Knöpfen.
+- Rico: «Noch nicht ausführen.» Details offen.
