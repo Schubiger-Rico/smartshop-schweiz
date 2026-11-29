@@ -120,6 +120,7 @@ html.bigb{--rh:calc(var(--fs)*2.4)}html.bigb .seg{gap:.6em}html.bigb .card{margi
 .tile .cnt{position:absolute;top:.25em;right:.3em;min-width:1.6em;height:1.6em;border-radius:1em;background:var(--acc);color:var(--onacc);font-size:1.05em;display:grid;place-items:center;padding:0 .3em}
 .tmi{position:absolute;top:.25em;left:.3em;width:1.9em;height:1.9em;border-radius:50%;border:3px solid var(--red);background:var(--card);color:var(--red);font-size:1.25em;font-weight:900;line-height:1;cursor:pointer}
 .axg{border:1px solid var(--line);border-radius:.7em;padding:.2em .6em;margin:.5em 0}
+.sheet.rh .seg:has(> .btn.pri){flex-direction:row-reverse;justify-content:flex-start}.sheet .seg > .btn.pri{font-weight:700;min-width:calc(var(--rh)*2)}
 .tc>.card{pointer-events:auto;display:block;max-width:34em;width:100%;user-select:text;box-shadow:0 .3em 1.2em #0005}
 .ordrow{display:flex;align-items:center;gap:.4em;padding:.3em .4em;margin-bottom:.3em;background:var(--card);border:1px solid var(--line);border-radius:.7em}
 .ordrow.drag{opacity:.5}
@@ -910,13 +911,13 @@ function shShop(){var s=sh.sel,h='<h2>'+t('Wo kaufst du das?')+'</h2><input clas
  +'<div class="seg" style="margin-top:.6em"><button class="btn pri" data-a="shok">OK</button><button class="btn" data-a="shclr">'+t('Zurücksetzen')+'</button><button class="btn" data-a="shclose">'+t('Abbrechen')+'</button></div>';return h}
 function sheetHtml(){if(!sh)return'';var b='';
  switch(sh.t){case'cat':b=shCat();break;case'store':b=shStore();break;case'hedit':b=shHedit();break;case'confirm':b=shConfirm();break;case'delcat':b=shDelcat();break;case'qty':b=shQty();break;case'shopsel':b=shShop();break;case'emoji':b=shEmoji();break;case'deal':b=shDeal();break;case'dealconf':b=shDealConf();break;case'scan':b=shScan();break;case'voice':b=shVoice();break;case'remask':b=shRemAsk();break;case'photo':b=shPhoto();break;case'tiles':b=shTiles();break;case'listpick':b=shListPick();break;case'geointro':b=shGeoIntro();break;case'lochelp':b=shLocHelp();break;case'price':b=shPrice();break;case'news':b=shNews();break;case'camwhich':b=shCamWhich();break}
- return'<div class="sheet" data-a="shclose"><div>'+b+'</div></div>'}
+ return'<div class="sheet'+((S.set.hand||'right')==='right'?' rh':'')+'" data-a="shclose"><div>'+b+'</div></div>'}
 
 function shQty(){var us=allUnits(),hd=S.set.hand||'right',h='<h2>'+t('Menge und Einheit')+'</h2><div class="wheels hz '+hd+'"><div class="wl">'+t('Menge')+'</div><div class="wrow wq"><div class="wheel" id="wq"><div class="sp"></div>';
  for(var i=0;i<100;i++)h+='<div class="o">'+i+'</div>';h+='<div class="sp"></div></div><div class="band"></div></div><div class="wl">'+t('Einheit')+'</div><div class="wrow wu"><div class="wheel" id="wu"><div class="sp"></div>';
  us.forEach(function(u){h+='<div class="o">'+esc(u)+'</div>'});h+='<div class="sp"></div></div><div class="band"></div></div></div>'
  +'<div class="seg"><input class="field" id="qm" inputmode="decimal" maxlength="6" value="'+esc(sh.q)+'" placeholder="'+t('Menge')+'" style="flex:1 1 5em;min-width:0"><input class="field" id="um" value="'+esc(sh.u)+'" placeholder="'+t('Eigene Einheit')+'" style="flex:1 1 5em;min-width:0"></div>'
- +(hd==='right'?'<div class="seg" style="margin-top:.6em;justify-content:flex-end"><button class="btn" data-a="shclose">'+t('Abbrechen')+'</button><button class="btn pri big" data-a="qtyok">OK</button></div>':'<div class="seg" style="margin-top:.6em"><button class="btn pri big" data-a="qtyok">OK</button><button class="btn" data-a="shclose">'+t('Abbrechen')+'</button></div>');return h}
+ +'<div class="seg" style="margin-top:.6em"><button class="btn pri big" data-a="qtyok">OK</button><button class="btn" data-a="shclose">'+t('Abbrechen')+'</button></div>';return h}
 function wheelInit(){var q=$('#wq'),u=$('#wu');if(!q||!u||!sh||sh.t!=='qty')return;var us=allUnits(),ui=us.indexOf(sh.u);
  wSet(q,Math.min(99,Math.max(0,Math.round(num(sh.q,0)))));wSet(u,Math.max(0,ui));wheelT=Date.now();[q,u].forEach(function(w){w._last=wIdx(w);wheelMark(w,w._last)})}
 function wHz(w){return !!(w.closest&&w.closest('.hz'))}
@@ -1274,7 +1275,7 @@ SA('Favoriten und Letzte Produkte',[
  ss('favs','row:Kategorien unter der Liste anzeigen','Schaltet die Kategorien-Zeile unter der Liste ein oder aus.'),
  ss('favs','row:Liste bei Filialwechsel öffnen','Öffnet die Liste von selbst, wenn du in einem neuen Laden bist.'),
  ss('favs','row:Vibration','Kurzes Vibrieren bei Hinweisen.'),
- ss('favs','row:Drehräder für','Drehräder für: Die Räder für Menge und Einheit laufen waagrecht. Wähle, mit welcher Hand du sie bedienst.','<b>Rechte Hand:</b> Räder und OK rechts, gut für den rechten Daumen.\n<b>Linke Hand:</b> Räder und OK links.\n<b>Beide Daumen:</b> Räder über die ganze Breite.\n<b>Wenn du schlecht hinkommst:</b> die andere Seite wählen oder «Beide Daumen».'),
+ ss('favs','row:Drehräder für','Drehräder für: Die Räder für Menge und Einheit laufen waagrecht. Wähle, mit welcher Hand du sie bedienst.','<b>Rechte Hand:</b> Räder rechts, und in allen Fenstern steht der Hauptknopf (OK, Übernehmen, Speichern, Fertig) ganz rechts – gut für den rechten Daumen.\n<b>Linke Hand:</b> Räder und Hauptknöpfe links.\n<b>Beide Daumen:</b> Räder über die ganze Breite.\n<b>Wenn du schlecht hinkommst:</b> die andere Seite wählen oder «Beide Daumen».'),
  ss('favs','row:Klick beim Drehrad','Klick beim Drehrad: Bei jedem Schritt von Menge und Einheit macht es einmal «klick», auf Android zusätzlich eine kurze Vibration.','<b>Wofür geeignet:</b> schnell und genau drehen, ohne hinzuschauen.\n<b>Wenn du nichts hörst:</b> Am iPhone den Stummschalter an der Seite prüfen und die Lautstärke erhöhen. Bei «Lautlos» klickt es nie.\n<b>Wenn es stört:</b> hier ausschalten.'),
  ss('favs','row:Lautlos','Eine Web-App kann den Ton nicht erzwingen. Der Wert wird nur gemerkt.')]);
 SA('Filialerkennung',[
