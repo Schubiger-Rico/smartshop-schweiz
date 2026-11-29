@@ -845,3 +845,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 ### Notiz vom 29.11.2026: Eingabe für Menschen mit Koordinationsmühe (nur festgehalten, noch nicht bauen)
 - Eigene, einfache Eingabe-Art: alles, was auf die Einkaufsseite kommt, ist auswählbar (statt tippen), mit sehr grossen Knöpfen.
 - Rico: «Noch nicht ausführen.» Details offen.
+- 29.11.: Grundidee: grosse Kacheln (Favoriten/Letzte zuerst, dann Kategorien mit Symbol → Produkte), Menge mit grossen −/＋. Soll beim ersten Öffnen in der Abfrage wählbar sein; danach separate Abfrage, um die Einkaufsseite zu strukturieren.
