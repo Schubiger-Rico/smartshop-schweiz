@@ -846,3 +846,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Eigene, einfache Eingabe-Art: alles, was auf die Einkaufsseite kommt, ist auswählbar (statt tippen), mit sehr grossen Knöpfen.
 - Rico: «Noch nicht ausführen.» Details offen.
 - 29.11.: Grundidee: grosse Kacheln (Favoriten/Letzte zuerst, dann Kategorien mit Symbol → Produkte), Menge mit grossen −/＋. Soll beim ersten Öffnen in der Abfrage wählbar sein; danach separate Abfrage, um die Einkaufsseite zu strukturieren.
+- 29.11.: Beim ersten Öffnen Frage «Hast du Mühe mit Koordination oder Sehen?» Ja/Nein. Bei Ja gezielte Zusatzfragen, damit die Einkaufsliste für diese Person gut bedienbar ist.
