@@ -1,4 +1,4 @@
-# Test-Hinweise «🚧» in unfertigen Bereichen
+# Hinweise «👷💦 Ist noch im Bau» in unfertigen Bereichen
 from playwright.sync_api import sync_playwright
 import os
 errs=[]

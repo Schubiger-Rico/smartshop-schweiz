@@ -593,7 +593,7 @@ function remBlock(){if(!on('remind'))return'';
 var WIPQ=['Hier wird noch geschraubt – die Einkaufswagen stehen schon Schlange.','Diese Abteilung ist noch im Umbau. Bitte nicht über die Kartonschachteln stolpern.','Unser Entwickler und die KI sind dran. Die Milch ist schon kalt gestellt.','Gut Ding will Weile haben – wie ein richtiger Zopfteig.','Noch in Arbeit. Aktion: 100 % Geduld, 0 % Aufpreis.'],
  DEALQ=['Wir hätten sogar schon den Rotstift gespitzt.','Dieser Platz ist frei – wie ein Parkplatz am Samstag um 10 Uhr: selten und sehr begehrt.','Unsere Nutzer haben die Taschen schon gepackt – leider noch leer.','Sonst kaufen die Leute am Ende noch zum vollen Preis. Undenkbar!','Und zwar dann, wenn die Kundschaft gerade vor dem Regal steht. Smart, oder?'],tbKey='',tbI=0;
 function testBan(deals){if(S.set.testBan===false)return'';var k=view+'/'+sub;if(k!==tbKey){tbKey=k;tbI=Math.floor(Math.random()*1000)}var L=deals?DEALQ:WIPQ;
- return'<div class="tb"><div class="tbh">'+(deals?'🚧 '+t('Hier könnten Ihre Aktionen stehen!'):'🚧 '+t('TEST: Ist noch in Arbeit'))+'</div><div>'+t(L[tbI%L.length])+'</div></div>'}
+ return'<div class="tb"><div class="tbh">'+(deals?'👷💦 '+t('Hier könnten Ihre Aktionen stehen!'):'👷💦 '+t('Ist noch im Bau'))+'</div><div>'+t(L[tbI%L.length])+'</div></div>'}
 /* ===== Rückgängig nach dem Löschen (4 Sekunden) ===== */
 var undo=null,undoT=null;
 function delItem(id,k){var a=k==='h'?S.hist:S.items,i=-1;for(var j=0;j<a.length;j++)if(a[j].id===id){i=j;break}if(i<0)return;var it=a.splice(i,1)[0];
@@ -981,7 +981,7 @@ var DLINK={Coop:'https://www.coop.ch/de/aktionen/aktuelle-aktionen/c/m_1011',Mig
 function vDeals(){var l=allDeals().sort(function(a,b){return pct(b)-pct(a)}),h='<h2>'+t('Aktionen')+'</h2>';
  if(l.length&&l[0].demo)h+='<div class="ban"><span class="small">'+t('Beispieldaten: Es sind noch keine eigenen Aktionen gespeichert. Fotografiere ein Aktionsschild, dann erscheinen echte Aktionen.')+'</span></div>';
  h+='<div class="seg" style="margin-bottom:.5em"><button class="btn pri" data-a="dealphoto">📷 '+t('Aktion per Foto')+'</button></div>';
- if(!S.set.apiKey&&S.set.testBan!==false)h+='<div class="tb" style="margin:.2em 0 .6em"><div class="tbh">🚧 '+t('TEST: Ist noch in Arbeit')+'</div><div>'+t('«Aktion per Foto» liest das Schild später automatisch aus. Bis dahin funktionieren die Links der Händler unten.')+'</div></div>';
+ if(!S.set.apiKey&&S.set.testBan!==false)h+='<div class="tb" style="margin:.2em 0 .6em"><div class="tbh">👷💦 '+t('Ist noch im Bau')+'</div><div>'+t('«Aktion per Foto» liest das Schild später automatisch aus. Bis dahin funktionieren die Links der Händler unten.')+'</div></div>';
  h+='<h3 id="dlinks">'+t('Aktionen der Händler ansehen')+'</h3><div class="seg" style="margin-bottom:.4em">'+['Migros','Coop','Denner','Aldi','Lidl','Volg','Spar','Aligro',"Otto's"].map(function(c){return'<a class="btn" target="_blank" rel="noopener" href="'+(DLINK[c]||'https://www.google.com/search?q='+encodeURIComponent('Aktionen '+c+' Schweiz diese Woche'))+'">'+esc(c)+' ↗</a>'}).join('')+'</div><p class="small mute">'+t('Öffnet die aktuelle Aktionsseite über eine Internetsuche. Gratis, ohne Konto.')+'</p>';
  var n=allDealsOpen?l.length:10;l.slice(0,n).forEach(function(d){h+=dealRow(d)});
  if(l.length>10)h+='<button class="btn" data-a="dealsall">'+(allDealsOpen?t('Weniger'):t('Alle {0} anzeigen',l.length))+'</button>';
@@ -1267,7 +1267,7 @@ SA('Darstellung',[
  ss('look','row:Erklärung beim Gedrückthalten','Erklärung beim Gedrückthalten: 2 Sekunden auf einem Knopf zeigt, wofür er ist.','<b>Wofür geeignet:</b> Symbole kennenlernen, ohne die Führung zu starten.\n<b>Wenn es stört:</b> ausschalten. Die Knöpfe funktionieren genau gleich.'),
  ss('look','row:Hinweise wie','Kleine Hinweise wie «Zum Löschen nach links wischen» verschwinden von selbst, wenn du es ein paar Mal gemacht hast.','<b>Wieder anzeigen:</b> Mit diesem Knopf erscheinen sie wieder, zum Beispiel wenn jemand anderes die App benutzt.'),
  ss('look','row:Zeilenhöhe','Zeilenhöhe der Produkte: Kompakt oder Normal.','<b>Kompakt:</b> schmale Zeilen, mehr Produkte auf dem Bildschirm.\n<b>Normal:</b> grössere Zeilen und Knöpfe, gut für grosse Finger oder unterwegs.\n<b>Wenn du oft daneben tippst:</b> Wähle «Normal» oder mache die Schrift grösser.'),
- ss('look','row:Test-Hinweise anzeigen','Gelbe «🚧 TEST»-Schilder in Bereichen, die noch nicht fertig sind.','Wofür geeignet: Eingeschaltet weisst du, wo noch gebaut wird. Ausgeschaltet ist die App ruhiger.\nWenn dich die Schilder stören: Schalte sie hier aus.')]);
+ ss('look','row:Test-Hinweise anzeigen','Gelbe «👷💦 Ist noch im Bau»-Schilder in Bereichen, die noch nicht fertig sind.','Wofür geeignet: Eingeschaltet weisst du, wo noch gebaut wird. Ausgeschaltet ist die App ruhiger.\nWenn dich die Schilder stören: Schalte sie hier aus.')]);
 SA('Sprache',[ss('lang','#app .seg','Zurzeit gibt es Deutsch. Weitere Sprachen folgen.')]);
 SA('Favoriten und Letzte Produkte',[
  ss('favs','row:Automatisch Favorit nach','Nach wie vielen Käufen ein Produkt automatisch Favorit wird.'),

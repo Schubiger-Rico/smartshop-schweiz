@@ -853,3 +853,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 29.11.: Menge/Einheit: OK-Knopf bei «Rechte Hand» ganz rechts (grösser), «Abbrechen» davor; bei «Linke Hand» links.
 - **Umgesetzt am 29.11.:** Bei «Rechte Hand» steht in allen Fenstern (von unten) der Hauptknopf (OK, Übernehmen, Speichern, Fertig) ganz rechts und fett; «Linke Hand» bleibt links.
 - 30.11.: Unter «Aktionen» bei «📷 Aktion per Foto» gelber Hinweis «🚧 TEST: Ist noch in Arbeit» (solange kein KI-Schlüssel), die Händler-Links funktionieren.
+- 30.11.: Alle Hinweise für unfertige Funktionen heissen «👷💦 Ist noch im Bau» (schwitzender Arbeiter) statt «🚧 TEST: Ist noch in Arbeit».
