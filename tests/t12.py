@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true}}))");pg.reload()
     print('list no banner',pg.locator('.tb').count())
     for v in ['deals','ideas']:
-        pg.click('#hamb');pg.click('.menu [data-v=%s]'%v);print(v,pg.locator('.tbh').inner_text())
+        pg.click('#hamb');pg.click('.menu [data-v=%s]'%v);print(v,pg.locator('.tbh').all_inner_texts())
     pg.screenshot(path='s12.png')
     pg.click('#hamb');pg.click('[data-a=more]');pg.click('.menu [data-v=events]');print('events',pg.locator('.tb').count())
     pg.click('#hamb');pg.click('.menu [data-v=settings]');pg.click('[data-a=sub][data-v=plan]');print('plan',pg.locator('.tb').count())
