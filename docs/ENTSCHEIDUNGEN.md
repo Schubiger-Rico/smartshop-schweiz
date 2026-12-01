@@ -857,3 +857,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 
 ### Notiz vom 01.12.2026: Antwort Migros
 - Migros gibt keine Schnittstelle (API) frei. Bleibt: Händler-Links, Aktionen selbst erfassen (Foto/von Hand). Kein Auslesen der Webseiten (Entscheid 24.11. bleibt). Coop-Antwort noch offen.
+- Wunsch 01.12.: Nur Weg 3: unter «Aktionen» Knopf «✍️ Aktion eintragen» – kopierten Text (iPhone Live Text vom Flyer) einfügen, sEBU erkennt Produkt/Preise (z. B. «Rapsöl 1 l 3.95 statt 5.50»), schlägt Felder vor, speichern. Ohne KI, gratis. Keine Gratis-Texterkennung (Weg 2). Noch nicht gebaut.
