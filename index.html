@@ -736,7 +736,8 @@ var NEWS=[
  ['n21','🔎','Hilfe-Suche: Im Menü ⋮ oben «Was suchst du?» eintippen – sEBU bringt dich direkt hin.',[['list','#msq','Hier ein Wort eintippen, zum Beispiel «Erinnerung».',{'menu':1}]]],
  ['n22','✓','«Noch offen» hat neu den Knopf «Erledigt»: Hat es schon jemand gekauft, ist mit einem Tipp alles abgehakt.',null],
  ['n23','🔕','Erinnerung an andere Läden: neu mit «Nicht mehr erinnern» – das Produkt bleibt auf der Liste, der Hinweis ist weg.',null],
- ['n24','🤝','Leichter bedienen: Für alle mit Mühe beim Sehen oder bei der Koordination – grosse Schrift, Kontrast, grosse Kacheln statt Tippen.',[['settings','#app .axg','Hier wählst du Sehen, Koordination oder einzelne Anpassungen.',{'sub':'easy'}]]]];
+ ['n24','🤝','Leichter bedienen: Für alle mit Mühe beim Sehen oder bei der Koordination – grosse Schrift, Kontrast, grosse Kacheln statt Tippen.',[['settings','#app .axg','Hier wählst du Sehen, Koordination oder einzelne Anpassungen.',{'sub':'easy'}]]],
+ ['n25','📰','Aktionen aus Prospekten: Unter «Aktionen» erscheinen jetzt auch Aktionen, die sEBU aus Flyern eingetragen hat – mit 🔥 bei passenden Produkten auf deiner Liste.',[['deals','#dlinks','Die Prospekt-Aktionen stehen unter «Aktionen», mit Ablaufdatum.']]]];
 function newsBanner(){var n=S.ob.done&&S.set.news!==false?newsNew().length:0;if(!n)return'';return'<div class="ban" style="flex-wrap:nowrap;align-items:center"><span style="flex:1">✨ <b>'+t('Neu in sEBU')+'</b> · '+t(n===1?'1 neue Funktion':'{0} neue Funktionen',n)+'</span><button class="btn pri" data-a="newsopen">'+t('Ansehen')+'</button><button class="btn sq dealxb" data-a="newsok" aria-label="'+t('Ausblenden')+'">✕</button></div>'}
 function newsNew(){var i=-1;for(var k=0;k<NEWS.length;k++)if(NEWS[k][0]===S.set.newsSeen)i=k;return NEWS.slice(i+1)}
 function newsSteps(n){return(n[3]||[]).map(function(x){return st(x[0],x[1],x[2],0,Object.assign({ro:1},x[3]||{}))})}
@@ -950,7 +951,9 @@ function vShops(){var g={},h='<h2>🏪 '+t('Geschäfte')+'</h2>';
 function demoDeals(){var a=addDays(-1),b=addDays(5);
  return[['Migros','Äpfel',2.5,3.9,1,'kg'],['Coop','Poulet',8.9,13.9,1,'kg'],['Denner','Pasta',1.2,2.1,500,'g'],['Lidl','Milch',1.1,1.5,1,'lt'],['Aldi','Butter',2.2,3.1,250,'g'],['Migros','Kaffee',4.9,7.5,250,'g'],['Coop','Joghurt',0.6,0.95,180,'g'],['Spar','Reis',2.4,3.6,1,'kg'],['Volg','Eier',3.5,4.8,6,'Stk.'],['Denner','Schokolade',1.0,1.9,100,'g'],['Lidl','Wasser',0.4,0.6,1.5,'lt'],['Coop','Mehl',1.3,1.9,1,'kg']]
  .map(function(x,i){return{id:'d'+i,chain:x[0],product:x[1],price:x[2],normal:x[3],qty:x[4],unit:x[5],from:a,to:b,demo:true}})}
-function allDeals(){var own=S.deals.filter(function(d){return daysTo(d.to)>=0});return(own.length?own:demoDeals()).filter(function(d){return chainOn(d.chain)||d.own})}
+var EXT={list:[],upd:''};
+function loadExt(){if(location.protocol==='file:')return;try{fetch('deals.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){EXT.upd=j.updated||'';EXT.list=(j.deals||[]).map(function(d,i){return Object.assign({id:'x'+i,ext:true,qty:1,unit:'Stk.'},d)});R()}).catch(function(){})}catch(e){}}
+function allDeals(){var own=S.deals.concat(EXT.list).filter(function(d){return daysTo(d.to)>=0});return(own.length?own:demoDeals()).filter(function(d){return chainOn(d.chain)||d.own})}
 function pct(d){return d.normal>0?Math.round((1-d.price/d.normal)*100):0}
 function ppu(d){var q=+d.qty||1,u=d.unit,p=d.price,pu=S.set.pu;
  if(u==='Stk.'||!/^(g|kg|ml|lt)$/.test(u))return money(p/q)+' '+t('pro Stück');
@@ -974,7 +977,7 @@ function alarm(){var lim=+S.set.alim;if(S.set.dm==='off'||!lim||S.set.alim==='0'
  S.items.forEach(function(i){if(!watched(i))return;var d=realDeals(i)[0];if(d)l.push(i.name+' '+d.chain+' −'+pct(d)+'%')});
  if(!l.length||dealHid)return'';var tx=l.slice(0,lim).join(' · '),dk='';
  return'<div class="ban" style="flex-wrap:nowrap;align-items:center"><span style="flex:1;min-width:0">🔥 '+esc(tx)+'</span><button class="btn sq dealxb" data-a="dealx" data-k="'+esc(dk)+'" aria-label="'+t('Aktionshinweis ausblenden')+'">✕</button></div>'}
-function dealRow(d){return'<div class="card blk"><b>'+esc(d.product)+'</b> · '+esc(d.chain)+(d.demo?' <span class="mute small">('+t('Beispieldaten')+')</span>':'')+'<br><span class="small">'+money(d.price)+' CHF <s class="mute">'+money(d.normal)+'</s> · −'+pct(d)+'% · '+esc(ppu(d))+'<br>'+fd(d.from)+' – '+fd(d.to)+' ('+t('noch {0} Tage',Math.max(0,daysTo(d.to)))+')</span></div>'}
+function dealRow(d){return'<div class="card blk"><b>'+esc(d.product)+'</b> · '+esc(d.chain)+(d.demo?' <span class="mute small">('+t('Beispieldaten')+')</span>':d.ext?' <span class="mute small">📰 '+t('aus Prospekt')+'</span>':'')+'<br><span class="small">'+money(d.price)+' CHF <s class="mute">'+money(d.normal)+'</s> · −'+pct(d)+'% · '+esc(ppu(d))+'<br>'+fd(d.from)+' – '+fd(d.to)+' ('+t('noch {0} Tage',Math.max(0,daysTo(d.to)))+')</span></div>'}
 var allDealsOpen=false;
 /* direkte Aktionsseiten (von Rico geprüft); übrige Händler über Internetsuche */
 var DLINK={Coop:'https://www.coop.ch/de/aktionen/aktuelle-aktionen/c/m_1011',Migros:'https://www.migros.ch/de/offers/home',Denner:'https://www.denner.ch/de/aktionen/aktuelle-aktionen',Aldi:'https://www.aldi-suisse.ch/de/aktionen-und-angebote',Volg:'https://www.volg.ch/sortiment/wochenaktionen/',Lidl:'https://www.lidl.ch/de-CH/',Spar:'https://www.spar.ch/aktuelles/angebote',Aligro:'https://www.aligro.ch/de/dokumente/prospekte',"Otto's":'https://www.ottos.ch/de/aktionen/c/m_1000'};
@@ -982,6 +985,7 @@ function vDeals(){var l=allDeals().sort(function(a,b){return pct(b)-pct(a)}),h='
  if(l.length&&l[0].demo)h+='<div class="ban"><span class="small">'+t('Beispieldaten: Es sind noch keine eigenen Aktionen gespeichert. Fotografiere ein Aktionsschild, dann erscheinen echte Aktionen.')+'</span></div>';
  h+='<div class="seg" style="margin-bottom:.5em"><button class="btn pri" data-a="dealphoto">📷 '+t('Aktion per Foto')+'</button></div>';
  if(!S.set.apiKey&&S.set.testBan!==false)h+='<div class="tb" style="margin:.2em 0 .6em"><div class="tbh">👷💦 '+t('Ist noch im Bau')+'</div><div>'+t('«Aktion per Foto» liest das Schild später automatisch aus. Bis dahin funktionieren die Links der Händler unten.')+'</div></div>';
+ if(EXT.list.some(function(d){return daysTo(d.to)>=0}))h+='<p class="small mute">📰 '+t('Aktionen aus Prospekten, von sEBU eingetragen')+(EXT.upd?' ('+t('Stand {0}',fd(EXT.upd))+')':'')+'.</p>';
  h+='<h3 id="dlinks">'+t('Aktionen der Händler ansehen')+'</h3><div class="seg" style="margin-bottom:.4em">'+['Migros','Coop','Denner','Aldi','Lidl','Volg','Spar','Aligro',"Otto's"].map(function(c){return'<a class="btn" target="_blank" rel="noopener" href="'+(DLINK[c]||'https://www.google.com/search?q='+encodeURIComponent('Aktionen '+c+' Schweiz diese Woche'))+'">'+esc(c)+' ↗</a>'}).join('')+'</div><p class="small mute">'+t('Öffnet die aktuelle Aktionsseite über eine Internetsuche. Gratis, ohne Konto.')+'</p>';
  var n=allDealsOpen?l.length:10;l.slice(0,n).forEach(function(d){h+=dealRow(d)});
  if(l.length>10)h+='<button class="btn" data-a="dealsall">'+(allDealsOpen?t('Weniger'):t('Alle {0} anzeigen',l.length))+'</button>';
@@ -1738,7 +1742,7 @@ function addStdCats(){var ms=mains(true),ord=ms.length?Math.max.apply(null,ms.ma
   ['m4s7','m4s8'].forEach(function(k){var c=cat(k);if(c)c.hidden=true});VORD.forEach(function(j,i){var c=cat('m4s'+j);if(c)c.sortOrder=i});
   var MV={m4s7:'m18s1',m4s8:'m18s0'};[S.items,S.recent,S.favs,S.hist].forEach(function(a){(a||[]).forEach(function(x){if(MV[x.sub]){x.sub=MV[x.sub];x.cat='m18'}})});
   Object.keys(S.learn.names||{}).forEach(function(k){var l=S.learn.names[k];if(MV[l.sub]){l.sub=MV[l.sub];l.cat='m18'}})}}
-function init(){addStdCats();if(S.set.accent==='#1f8a70')S.set.accent='#39FF14';if(+S.set.radius===25)S.set.radius='auto';purgeDeals();if(!S.share.dev)S.share.dev=uid();startShare();if(S.shop&&Date.now()-S.shop.t>12*36e5)shopEnd(true);R();
+function init(){addStdCats();loadExt();if(S.set.accent==='#1f8a70')S.set.accent='#39FF14';if(+S.set.radius===25)S.set.radius='auto';purgeDeals();if(!S.share.dev)S.share.dev=uid();startShare();if(S.shop&&Date.now()-S.shop.t>12*36e5)shopEnd(true);R();
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
  if(S.set.gps!=='off')gpsDetect();runQueue();snap();cloudBak();
  greetShow();if(!S.ob.done)S.set.newsSeen=NEWS[NEWS.length-1][0];}
