@@ -1,4 +1,755 @@
 {
-  "updated": "2026-12-01",
-  "deals": []
+ "updated": "2026-12-01",
+ "deals": [
+  {
+   "chain": "Otto's",
+   "product": "Coca-Cola Classic, Zero oder Zero Koffein 6×1,5 l",
+   "price": 7.5,
+   "normal": 14.35,
+   "qty": 9,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Mövenpick Kaffee Bohnen (Der Himmlische, Espresso, Crema)",
+   "price": 13.95,
+   "normal": 21.8,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Mövenpick Kaffee Kapseln 50 Stk. (Nespresso-kompatibel)",
+   "price": 12.95,
+   "normal": 19.75,
+   "qty": 50,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Borotalco Deo 2×150 ml oder Roll-on 2×50 ml",
+   "price": 7.95,
+   "normal": 11.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Leggenda Primitivo di Manduria DOP Rotwein 75 cl",
+   "price": 15.95,
+   "normal": 32.5,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ben's Original Reis Langkorn 1 kg",
+   "price": 6.95,
+   "normal": 12.5,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ben's Original Reis Langkorn 2×1 kg",
+   "price": 7.95,
+   "normal": 13.0,
+   "qty": 2,
+   "unit": "kg",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ben's Original Risotto Reis",
+   "price": 6.95,
+   "normal": 11.9,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tela Haushaltspapier 16 Rollen",
+   "price": 11.95,
+   "normal": 26.0,
+   "qty": 16,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "X-Tra Waschmittel Caps, Gel oder Pulver 80 WG",
+   "price": 14.95,
+   "normal": 31.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "X-Tra Waschmittel flüssig 100 WG",
+   "price": 14.95,
+   "normal": 28.5,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "YSL Black Opium Parfum EdP 50 ml",
+   "price": 79.9,
+   "normal": 155.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gisada Ambassador Homme Parfum EdP 100 ml",
+   "price": 69.9,
+   "normal": 144.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Brunex Freizeitbekleidung",
+   "price": 8.95,
+   "normal": 17.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Daunenjacke",
+   "price": 19.95,
+   "normal": 39.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Kofferkommode Sky MDF",
+   "price": 79.9,
+   "normal": 99.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sherpa Pumori Winterstiefel",
+   "price": 99.95,
+   "normal": 149.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Airwick Lufterfrischer Nachfüller 2×250 ml",
+   "price": 7.95,
+   "normal": 17.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Airwick Lufterfrischer Gerät + Nachfüller",
+   "price": 9.95,
+   "normal": 19.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Johnson's Baby Shampoo 500 ml",
+   "price": 3.95,
+   "normal": 6.55,
+   "qty": 500,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Pampers Premium Protection Windeln",
+   "price": 28.95,
+   "normal": 44.85,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Filetti Waschmittel 2×37 WG",
+   "price": 7.95,
+   "normal": 11.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Filetti Weichspüler 2×1,5 l",
+   "price": 19.95,
+   "normal": 29.9,
+   "qty": 3,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Dettol Flüssigseife Nachfüller 2×250 ml",
+   "price": 6.95,
+   "normal": 9.9,
+   "qty": 500,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tena Discreet Einlagen 24 Stk.",
+   "price": 7.95,
+   "normal": 11.6,
+   "qty": 24,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tena Men Einlagen 24 Stk.",
+   "price": 9.95,
+   "normal": 15.9,
+   "qty": 24,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Durgol Entkalker 2×1,5 l",
+   "price": 13.45,
+   "normal": 20.7,
+   "qty": 3,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Durgol Swiss Espresso Entkalker 3×125 ml",
+   "price": 9.9,
+   "normal": 14.85,
+   "qty": 375,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Durgol Bad- oder WC-Reiniger 2×600 ml",
+   "price": 9.75,
+   "normal": 13.0,
+   "qty": 1.2,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Listerine Mundspülung 2×500 ml",
+   "price": 7.5,
+   "normal": 10.8,
+   "qty": 1,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Finish Quantum Geschirrspültabs 125 Stk.",
+   "price": 15.95,
+   "normal": 32.5,
+   "qty": 125,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Finish Klarspüler 800 ml",
+   "price": 4.95,
+   "normal": 7.9,
+   "qty": 800,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Finish Maschinenpfleger 2×250 ml",
+   "price": 7.5,
+   "normal": 13.9,
+   "qty": 500,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Finish Maschinenpfleger Tabs 2×4",
+   "price": 7.95,
+   "normal": 15.9,
+   "qty": 8,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Signal Zahnpasta 4×125 ml",
+   "price": 6.95,
+   "normal": 13.2,
+   "qty": 500,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Signal Zahnpasta 4×100 ml",
+   "price": 7.95,
+   "normal": 15.0,
+   "qty": 400,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Signal Zahnbürsten 4er-Pack",
+   "price": 6.95,
+   "normal": 13.8,
+   "qty": 4,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Celebrations Schokolade 340 g",
+   "price": 5.95,
+   "normal": 8.95,
+   "qty": 340,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Toffifee White 125 g",
+   "price": 1.75,
+   "normal": 2.2,
+   "qty": 125,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Munz Schoko Banane 20×19 g",
+   "price": 9.95,
+   "normal": 15.7,
+   "qty": 380,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ricola Bonbons 2×50 g",
+   "price": 2.95,
+   "normal": 6.4,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "TUC Cracker 6×100 g",
+   "price": 6.5,
+   "normal": 11.7,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ültje Pistazien 2×150 g",
+   "price": 6.95,
+   "normal": 9.9,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ültje Nüsse Cashews oder Mandeln & Erdnüsse 2×200 g",
+   "price": 7.95,
+   "normal": 11.9,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Werther's Caramel Popcorn 140 g",
+   "price": 2.95,
+   "normal": 3.95,
+   "qty": 140,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "De Cecco Teigwaren Spaghetti, Penne oder Farfalle 1 kg",
+   "price": 3.5,
+   "normal": 5.9,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sais Friture 100 Frittieröl 3 l",
+   "price": 15.95,
+   "normal": 19.95,
+   "qty": 3,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sais Astra Cocos Kokosfett 450 g",
+   "price": 4.95,
+   "normal": 6.4,
+   "qty": 450,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Rama Culinesse 700 ml",
+   "price": 5.2,
+   "normal": 7.8,
+   "qty": 700,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lusol Besteck-Set Pescara 70-teilig",
+   "price": 89.0,
+   "normal": 355.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ohmex Airfryer Heissluftfritteuse 2×5,5 l",
+   "price": 99.0,
+   "normal": 149.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Evian Mineralwasser 6×1,5 l",
+   "price": 3.45,
+   "normal": 6.95,
+   "qty": 9,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Backstar Backpapier 2 Rollen",
+   "price": 5.0,
+   "normal": 7.0,
+   "qty": 2,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Varta Batterien AA oder AAA 10+10",
+   "price": 15.95,
+   "normal": 44.5,
+   "qty": 20,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Rotel Akkustaubsauger",
+   "price": 69.0,
+   "normal": 279.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Bratensauce Granulat 850 g oder Paste 800 g",
+   "price": 15.5,
+   "normal": 19.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Fleischbouillon Paste 850 g",
+   "price": 18.75,
+   "normal": 24.95,
+   "qty": 850,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Rindsbouillon Granulat 600 g",
+   "price": 14.95,
+   "normal": 19.95,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Gemüsebouillon Pulver 600 g",
+   "price": 16.95,
+   "normal": 24.95,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Gemüseextrakt 850 g",
+   "price": 19.95,
+   "normal": 24.95,
+   "qty": 850,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Hühnerbouillon",
+   "price": 14.95,
+   "normal": 19.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Aromat 1 kg",
+   "price": 12.95,
+   "normal": 16.5,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Aromat Trio-Pack 270 g",
+   "price": 4.2,
+   "normal": 5.2,
+   "qty": 270,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Maizena Maisstärke 400 g",
+   "price": 2.6,
+   "normal": 3.5,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Asia Quick Noodles 5×70 g",
+   "price": 6.95,
+   "normal": 10.5,
+   "qty": 350,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Herbmix Salatsauce",
+   "price": 5.2,
+   "normal": 8.1,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knorr Stocki Kartoffelstock 2×440 g",
+   "price": 11.95,
+   "normal": 15.85,
+   "qty": 880,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Chirat Gurken 2×800 g",
+   "price": 6.95,
+   "normal": 9.0,
+   "qty": 1600,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Chirat Silberzwiebeln oder Maiskölbchen",
+   "price": 6.95,
+   "normal": 9.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Kressi Kräuter Essig 3×1 l",
+   "price": 7.95,
+   "normal": 10.5,
+   "qty": 3,
+   "unit": "lt",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Namdong Ramen Nudeln 120 g",
+   "price": 1.5,
+   "normal": 1.95,
+   "qty": 120,
+   "unit": "g",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Namdong Pot Nudeln",
+   "price": 1.95,
+   "normal": 2.5,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hellmann's Mayonnaise 430 ml",
+   "price": 3.45,
+   "normal": 4.5,
+   "qty": 430,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hellmann's Ketchup 430 ml",
+   "price": 2.95,
+   "normal": 3.65,
+   "qty": 430,
+   "unit": "ml",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Streu mi Gewürzmischung",
+   "price": 3.5,
+   "normal": 4.5,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-11-30",
+   "to": "2026-12-12"
+  }
+ ]
 }
