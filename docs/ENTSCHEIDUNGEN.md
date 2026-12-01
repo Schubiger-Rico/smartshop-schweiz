@@ -854,3 +854,6 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - **Umgesetzt am 29.11.:** Bei «Rechte Hand» steht in allen Fenstern (von unten) der Hauptknopf (OK, Übernehmen, Speichern, Fertig) ganz rechts und fett; «Linke Hand» bleibt links.
 - 30.11.: Unter «Aktionen» bei «📷 Aktion per Foto» gelber Hinweis «🚧 TEST: Ist noch in Arbeit» (solange kein KI-Schlüssel), die Händler-Links funktionieren.
 - 30.11.: Alle Hinweise für unfertige Funktionen heissen «👷💦 Ist noch im Bau» (schwitzender Arbeiter) statt «🚧 TEST: Ist noch in Arbeit».
+
+### Notiz vom 01.12.2026: Antwort Migros
+- Migros gibt keine Schnittstelle (API) frei. Bleibt: Händler-Links, Aktionen selbst erfassen (Foto/von Hand). Kein Auslesen der Webseiten (Entscheid 24.11. bleibt). Coop-Antwort noch offen.
