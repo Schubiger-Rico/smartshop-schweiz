@@ -13,6 +13,8 @@ with sync_playwright() as p:
     pg.route('**/deals.json',lambda r:r.fulfill(status=200,content_type='application/json',body=json.dumps(D)))
     pg.goto('http://127.0.0.1:%d/index.html'%port);pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{newsSeen:'n25',greet:'off',dm:'manual'},items:[{id:'a',name:'Rapsöl',qty:1,unit:'lt',fire:true},{id:'b',name:'Pasta',qty:1,unit:'Stk.',fire:true},{id:'c',name:'WC-Papier',qty:1,unit:'Stk.',fire:true}]}))");pg.reload();pg.wait_for_timeout(600)
     a0=pg.inner_text('#app');print('fire hint/banner','Rapsöl' in a0,'pasta→teigwaren','Pasta' in a0 and '41%' in a0)
+    pg.click('[data-a=dealsopen]');print('banner opens details','3.50' in pg.inner_text('.sheet') and 'Otto' in pg.inner_text('.sheet'));pg.click('.sheet [data-a=shclose] >> nth=-1')
+    pg.click('.card [data-fire] >> nth=1');print('fire opens details',pg.locator('.sheet [data-a=dealwatch]').count());pg.click('.sheet [data-a=shclose] >> nth=-1')
     pg.click('#hamb');pg.click('.menu [data-v=deals]');a=pg.inner_text('#app')
     print('ext shown','aus Prospekt' in a,'expired hidden','Butter · Coop' not in a,'stand','Stand' in a,'no demo','Beispieldaten' not in a)
     c.close();b.close()
