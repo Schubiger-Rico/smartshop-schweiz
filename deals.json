@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "deals": [
   {
    "chain": "Otto's",
@@ -1570,6 +1570,66 @@
    "unit": "lt",
    "from": "2026-11-26",
    "to": "2026-12-02"
+  },
+  {
+   "chain": "Migros",
+   "product": "Coca-Cola Classic, Zero Zucker oder Zero Koffein 6×1,5 l",
+   "price": 7.15,
+   "normal": 14.35,
+   "qty": 9,
+   "unit": "lt",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Migros",
+   "product": "Migros Bio Lachsfilets mit Haut 300 g",
+   "price": 9.95,
+   "normal": 13.65,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Migros",
+   "product": "Migros Atlantik Rauchlachs 300 g",
+   "price": 8.95,
+   "normal": 13.5,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-24"
+  },
+  {
+   "chain": "Migros",
+   "product": "Migros Rindsfilet Black Angus am Stück, per 100 g",
+   "price": 4.8,
+   "normal": 6.9,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-24"
+  },
+  {
+   "chain": "Migros",
+   "product": "Zweifel Chips Paprika oder Nature XXL 380 g",
+   "price": 4.8,
+   "normal": 8.08,
+   "qty": 380,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-24"
+  },
+  {
+   "chain": "Migros",
+   "product": "Raccard Nature Käse Extra Block, per 100 g",
+   "price": 1.35,
+   "normal": 2.25,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-24"
   }
  ]
 }
