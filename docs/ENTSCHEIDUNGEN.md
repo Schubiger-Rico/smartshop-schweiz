@@ -861,3 +861,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - **Umgesetzt am 01.12.:** Rico schickt Flyer-Fotos in die Sitzung, Claude trägt die Aktionen in `deals.json` ein; sEBU lädt die Datei beim Öffnen, zeigt sie unter «Aktionen» (📰 aus Prospekt, Stand) und mit 🔥 bei passenden Produkten; abgelaufene verschwinden. Für alle sichtbar (Rico einverstanden). «Neu in sEBU» (n25).
 - 01.12.: Erster Prospekt eingetragen: Otto's (gültig ab 30.11.26, Ende nicht angegeben → bis 12.12.26 angenommen), 75 Aktionen mit Vergleichspreis; ohne Vergleichspreis (Preis-Hit) weggelassen.
 - 01.12.: Coop-Prospekt (26.11.–2.12.26) eingetragen, 83 Aktionen; Superpreise ohne Vergleichspreis weggelassen, «ab 2 Stück» im Namen vermerkt.
+- **Umgesetzt am 02.12.:** Vorschläge beim Tippen: häufigste zuerst (Verlauf, Favoriten, Anzahl Eingaben). «Neu in sEBU» (n26).

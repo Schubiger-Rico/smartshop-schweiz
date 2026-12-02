@@ -381,11 +381,12 @@ function suggest(q){q=norm(q);if(q.length<2)return[];
  S.favs.forEach(function(f){pool[norm(f.name)]=f.name});
  Object.keys(S.learn.names).forEach(function(k){pool[k]=cap(k)});
  Object.keys(S.learn.alias).forEach(function(k){pool[k]=cap(k)});
+ var fq={};S.hist.forEach(function(h){var k=norm(h.name);fq[k]=(fq[k]||0)+1});S.favs.forEach(function(f){var k=norm(f.name);fq[k]=(fq[k]||0)+2});var lc=S.learn.cnt||{};Object.keys(lc).forEach(function(k){fq[k]=(fq[k]||0)+lc[k]});
  var out=[];
  Object.keys(pool).forEach(function(k){if(k===q)return;var sc=null;
   if(k.indexOf(q)===0)sc=0;else if(q.length>=3){var d=lev(q,k.slice(0,q.length));if(d<=1)sc=1+d;else if(lev(q,k)<=(q.length>=6?2:1))sc=3}
-  if(sc!==null)out.push([sc,k.length,pool[k]])});
- out.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+  if(sc!==null)out.push([sc,k.length,pool[k],fq[k]||0])});
+ out.sort(function(a,b){return a[0]-b[0]||b[3]-a[3]||a[1]-b[1]});
  return out.slice(0,5).map(function(x){return x[2]})}
 
 /* ===== Einheiten ===== */
@@ -417,6 +418,7 @@ function addItem(name,qty,unit,c,s,why,x){
  if(qty>0){if(rt==='Zu wenig')qty=Math.round(qty*120)/100;else if(rt==='Zu viel')qty=Math.round(qty*80)/100}
  var d=S.items.filter(function(x){return norm(x.name)===norm(name)&&x.unit===unit&&listOf(x)===curL()})[0];
  if(d){d.qty=Math.round((d.qty+qty)*100)/100;say(t('Zusammengeführt: {0} ({1})',d.name,fmt(d)));return d}
+ S.learn.cnt=S.learn.cnt||{};S.learn.cnt[norm(name)]=(S.learn.cnt[norm(name)]||0)+1;
  if(!c){var det=detect(name);if(det){c=det.cat;s=det.sub;why=det.why}}
  var it={id:uid(),name:name,qty:qty,unit:unit,fire:S.set.dm==='auto',cat:c||null,sub:s||null,why:why||''};if(curL()!=='L0')it.list=curL();if(x){if(x.stores&&x.stores.length)it.stores=x.stores.slice();if(x.type)it.type=x.type;if(x.text)it.stext=x.text}S.items.push(it);return it}
 function autoFav(i){var f=S.favs.filter(function(x){return norm(x.name)===norm(i.name)})[0];
@@ -737,7 +739,8 @@ var NEWS=[
  ['n22','✓','«Noch offen» hat neu den Knopf «Erledigt»: Hat es schon jemand gekauft, ist mit einem Tipp alles abgehakt.',null],
  ['n23','🔕','Erinnerung an andere Läden: neu mit «Nicht mehr erinnern» – das Produkt bleibt auf der Liste, der Hinweis ist weg.',null],
  ['n24','🤝','Leichter bedienen: Für alle mit Mühe beim Sehen oder bei der Koordination – grosse Schrift, Kontrast, grosse Kacheln statt Tippen.',[['settings','#app .axg','Hier wählst du Sehen, Koordination oder einzelne Anpassungen.',{'sub':'easy'}]]],
- ['n25','📰','Aktionen aus Prospekten: Unter «Aktionen» erscheinen jetzt auch Aktionen, die sEBU aus Flyern eingetragen hat – mit 🔥 bei passenden Produkten auf deiner Liste.',[['deals','#dlinks','Die Prospekt-Aktionen stehen unter «Aktionen», mit Ablaufdatum.']]]];
+ ['n25','📰','Aktionen aus Prospekten: Unter «Aktionen» erscheinen jetzt auch Aktionen, die sEBU aus Flyern eingetragen hat – mit 🔥 bei passenden Produkten auf deiner Liste.',[['deals','#dlinks','Die Prospekt-Aktionen stehen unter «Aktionen», mit Ablaufdatum.']]],
+ ['n26','⌨️','Vorschläge beim Tippen: Was du am häufigsten schreibst, steht jetzt zuerst – bei «Mi» deine Milch.',[['list','#dn','Zwei Buchstaben tippen – deine häufigsten Produkte stehen vorne.']]]];
 function newsBanner(){var n=S.ob.done&&S.set.news!==false?newsNew().length:0;if(!n)return'';return'<div class="ban" style="flex-wrap:nowrap;align-items:center"><span style="flex:1">✨ <b>'+t('Neu in sEBU')+'</b> · '+t(n===1?'1 neue Funktion':'{0} neue Funktionen',n)+'</span><button class="btn pri" data-a="newsopen">'+t('Ansehen')+'</button><button class="btn sq dealxb" data-a="newsok" aria-label="'+t('Ausblenden')+'">✕</button></div>'}
 function newsNew(){var i=-1;for(var k=0;k<NEWS.length;k++)if(NEWS[k][0]===S.set.newsSeen)i=k;return NEWS.slice(i+1)}
 function newsSteps(n){return(n[3]||[]).map(function(x){return st(x[0],x[1],x[2],0,Object.assign({ro:1},x[3]||{}))})}
@@ -1174,7 +1177,7 @@ function ss(sub,sel,x,m,o){var r=st('settings',sel,x,m,o);r.sub=sub;return r}
 function mn(v,x,m,more){return st('list','.menu [data-v='+v+']',x,m,{menu:1,more:more?1:0,ro:1})}
 /* App-Führung */
 AREAS.push(['Eingabeseite',[
- st('list','#dn','Das ist die Eingabeseite. In dieses Feld schreibst du, was du brauchst, zum Beispiel «Milch».','Beim Tippen erscheinen darunter Vorschläge aus deinen bisherigen Produkten. Ein Tipp auf einen Vorschlag übernimmt ihn.',{ro:1}),
+ st('list','#dn','Das ist die Eingabeseite. In dieses Feld schreibst du, was du brauchst, zum Beispiel «Milch».','Beim Tippen erscheinen darunter Vorschläge aus deinen bisherigen Produkten – was du am häufigsten schreibst, steht zuerst. Ein Tipp auf einen Vorschlag übernimmt ihn.',{ro:1}),
  st('list','.topbar','Die kleinen Knöpfe zeigen nur Symbole. Bleib 2 Sekunden auf einem Knopf, dann erklärt die App, wofür er ist.','<b>Lieber mit Text?</b> Einstellungen → Darstellung → «Knöpfe mit Text».\n<b>Stört die Erklärung?</b> Dort «Erklärung beim Gedrückthalten» ausschalten.\n<b>Wenn es nicht klappt:</b> Finger ruhig halten und nicht verschieben, sonst zählt es als Wischen.',{ro:1}),
  st('list','#catb','Links zeigt das Symbol das Produkt oder die Kategorie. Die App erkennt es beim Schreiben selbst, auch in zusammengesetzten Wörtern: «Paprikapulver» bekommt 🫑. Antippen wählt die Kategorie von Hand.','Gedrückt halten auf dem Symbol eines Produkts zeigt, wohin es gehört, zum Beispiel «Vorräte › Öl & Essig».\nKategorie-Auswahl: oben suchen (zum Beispiel «Asia») oder bei einer Hauptkategorie ▸ antippen, dann erscheinen die Unterkategorien.\nEigenes Symbol: Symbol antippen, dann «Eigenes Symbol für das Produkt». Die App merkt es sich.\nWenn das Symbol nicht passt: dort «Wieder automatisch» oder ein anderes wählen.\nEigene Kategorien legst du in den Einstellungen an.',{ro:1}),
  st('list','.add .qu','Menge und Einheit: Die Menge hat drei Ziffern und beginnt bei 0. Eigene Einheiten kannst du einfach hineinschreiben.','Tippe darauf: Zwei grosse Räder erscheinen, eines für die Menge, eines für die Einheit. Sie laufen waagrecht – nach links oder rechts wischen. Jeder Schritt rastet ein und macht «klick».\nFür welche Hand die Räder liegen, stellst du unter «Favoriten und Letzte Produkte» ein.\nDer Klick lässt sich unter Einstellungen → «Favoriten und Letzte Produkte» ausschalten.',{ro:1}),
