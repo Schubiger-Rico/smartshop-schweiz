@@ -896,3 +896,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 04.12. (go): Mengen-Knopf «0 Stk.» in der Eingabezeile bricht nicht mehr um (eine Zeile, gleiche Höhe wie die Nachbarknöpfe, bei Platzmangel schmaler mit …).
 - Wunsch 04.12.: Einstellungen → Filialen: Liste der Ketten nach ABC sortieren. Wartet auf «go».
 - **Umgesetzt am 04.12. (go):** Nach ABC: Filialen (Einstellungen), «Wo kaufst du das?», Favoriten, Kundenkarten, Einkaufslisten («Allgemein» bleibt oben). Kategorien/Letzte/Verlauf bleiben in ihrer Reihenfolge.
+- 04.12.: Laden-Auswahl bei Kundenkarten/Einkaufslisten (storeOpts) ebenfalls nach ABC (gehörte zum ABC-go).
