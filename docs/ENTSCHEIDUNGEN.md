@@ -862,3 +862,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 01.12.: Erster Prospekt eingetragen: Otto's (gültig ab 30.11.26, Ende nicht angegeben → bis 12.12.26 angenommen), 75 Aktionen mit Vergleichspreis; ohne Vergleichspreis (Preis-Hit) weggelassen.
 - 01.12.: Coop-Prospekt (26.11.–2.12.26) eingetragen, 83 Aktionen; Superpreise ohne Vergleichspreis weggelassen, «ab 2 Stück» im Namen vermerkt.
 - **Umgesetzt am 02.12.:** Vorschläge beim Tippen: häufigste zuerst (Verlauf, Favoriten, Anzahl Eingaben). «Neu in sEBU» (n26).
+- 02.12.: Kategorien-Einstellung: Namensfeld mindestens 9em breit, Knöpfe ▲▼👁 rutschen bei Platzmangel in eine zweite Zeile – Namen wieder lesbar.
