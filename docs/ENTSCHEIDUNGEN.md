@@ -874,3 +874,6 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 02.12.: «3x 500g» bestätigt: im Produktfeld («Mehl 3x500g» → Name + Menge, Anzeige «Mehl · 3× 500 g»), im Mengenfeld («3x500», Einheit g) und per Sprache («drei mal 500 Gramm Mehl»). Wartet auf «go».
 - Wunsch 02.12.: Beim ersten Öffnen auch Händigkeit abfragen (Rechte Hand / Linke Hand / Beide Daumen). Wartet auf «go».
 - **Umgesetzt am 02.12. (go):** Mehrfachpackungen «3x500g» im Produktfeld, Mengenfeld und per Sprache (Anzeige «3 × 500 g»). Beim ersten Öffnen Frage «Mit welcher Hand bedienst du dein Handy?» (rechts/links/beide). «Neu in sEBU» n27, n28.
+
+### Notiz vom 03.12.2026: Kundenkarten speichern (nur festgehalten, wartet auf «go»)
+- Kundenkarten (z. B. Cumulus, Supercard) in sEBU speichern und an der Kasse direkt vom Handy scannen lassen. Details offen.
