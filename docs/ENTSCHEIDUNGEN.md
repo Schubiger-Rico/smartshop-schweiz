@@ -885,3 +885,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 03.12.: «PP» = ParkingPay («Park in pay»). Kurzbefehl-Weg funktioniert mit jeder Park-App (EasyPark, ParkingPay …); in den Einstellungen wählbar.
 - **Umgesetzt am 03.12. (go):** Kundenkarten aus Bildschirmfoto («🖼️ Aus Fotos wählen», z. B. Karten aus Klarna). Park-App 🅿️ beim Laden: öffnet EasyPark/ParkingPay/andere über iPhone-Kurzbefehl «Parken» (Anleitung in den Einstellungen) oder ohne Kurzbefehl die App-Store-Seite. «Neu in sEBU» n30, n31.
 - 03.12. (go): «Neu in sEBU»: Text über die ganze Breite, «Kurz zeigen» darunter auf der Seite der Hand.
+- Wunsch 03.12.: Kundenkarten: Bildschirmfoto kopieren und direkt einfügen (statt aus Fotos wählen). Plan: Knopf «📋 Bild einfügen» (navigator.clipboard.read, iPhone zeigt «Einsetzen») + Einfügen per Gedrückthalten im Nummernfeld (paste-Ereignis mit Bild). Wartet auf «go».
