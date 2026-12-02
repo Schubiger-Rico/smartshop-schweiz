@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     c=b.new_context(viewport={'width':390,'height':800});pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.clear()");pg.reload()
-    pg.fill('#onn','Rico');pg.click('[data-a=onname]')
+    pg.fill('#onn','Rico');pg.click('[data-a=onname]');print('hand q',pg.locator('[data-a=onhand]').count());pg.click('[data-a=onhand][data-v=left]')
     print('acc question','Koordination oder Sehen' in pg.inner_text('#app'))
     pg.click('[data-a=onacc][data-v="1"]');print('accsel rows',pg.locator('[data-chk^=ax]').count())
     pg.click('[data-chk=axSee]');pg.click('[data-chk=axCo]')

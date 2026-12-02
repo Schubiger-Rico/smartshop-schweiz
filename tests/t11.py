@@ -6,7 +6,7 @@ def cnt(pg,sel):return pg.locator('#app '+sel+':not(.pv *)').count()
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800});pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.clear()");pg.reload()
-    pg.click('[data-a=onname][data-skip]');pg.click('[data-a=onacc][data-v="0"]');pg.click('[data-a=onsize]')
+    pg.click('[data-a=onname][data-skip]');pg.click('[data-a=onhand][data-v=right]');pg.click('[data-a=onacc][data-v="0"]');pg.click('[data-a=onsize]')
     print('view page',pg.locator('[data-a=viewmode]').count(),'(3)')
     pg.click('[data-a=viewmode][data-v=simple]')
     print('preview simple: fav',pg.locator('.pv [data-a=fav]').count(),'shop',pg.locator('.pv [data-a=shopsel]').count(),'add',pg.locator('.pv [data-a=add]').count())
