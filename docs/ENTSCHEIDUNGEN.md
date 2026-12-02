@@ -870,3 +870,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Wunsch: Verschiebe-Griff ⠿ bei den Kategorien für Rechtshänder auf die rechte Seite (bei «Linke Hand» links). Noch nicht gebaut.
 - Wunsch 02.12.: Einstellungen → Kategorien: beim Öffnen nur Hauptkategorien zeigen, Unterkategorien erst nach Antippen (▸) aufklappen. Noch nicht gebaut (wartet auf «go»).
 - **Umgesetzt am 02.12. (go):** Kategorien-Verwaltung: zuerst nur Hauptkategorien, Unterkategorien mit ▸ aufklappen; Verschiebe-Griff ⠿ bei «Rechte Hand» rechts (grösser), bei «Linke Hand» links.
+- Wunsch 02.12.: Bei der Eingabe Mengen wie «3x 500g» schreiben können. Noch nicht gebaut (wartet auf «go»).
