@@ -877,3 +877,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 
 ### Notiz vom 03.12.2026: Kundenkarten speichern (nur festgehalten, wartet auf «go»)
 - Kundenkarten (z. B. Cumulus, Supercard) in sEBU speichern und an der Kasse direkt vom Handy scannen lassen. Details offen.
+- **Umgesetzt am 03.12. (go):** Kundenkarten: im Menü speichern (Strichcode scannen oder Nummer), im passenden Laden erscheint oben 💳 (auch beim Einkaufen), Anzeige gross mit Strichcode zum Scannen an der Kasse. Nur auf dem Handy. «Neu in sEBU» n29.
