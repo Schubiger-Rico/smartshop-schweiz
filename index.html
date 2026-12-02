@@ -62,7 +62,7 @@ header .stop{}
 .fire{font-size:.95em}
 .fire.off .fi{opacity:.4;filter:grayscale(.6)}
 .fire.on{opacity:1}
-.menu{position:absolute;right:0;top:100%;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:.7em;padding:.3em;min-width:13em;box-shadow:0 .5em 1.5em #0003}
+.menu{position:absolute;right:0;top:100%;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:.7em;padding:.3em;min-width:min(13em,calc(100vw - 1.5rem));max-width:calc(100vw - 1.5rem);box-sizing:border-box;max-height:calc(100vh - 7em);overflow-y:auto;box-shadow:0 .5em 1.5em #0003}.menu button .ml{min-width:0;overflow-wrap:anywhere;white-space:normal}.menu #msq{box-sizing:border-box;max-width:100%}
 .menu button{display:flex;gap:.6em;width:100%;text-align:left;border:0;background:none;padding:.5em .7em;border-radius:.5em;cursor:pointer}
 .menu button.cur{background:var(--acc);color:var(--onacc)}
 .menu.min button .ml{display:none}.menu.big{font-size:1.25em}
