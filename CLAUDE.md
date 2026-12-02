@@ -7,6 +7,7 @@ Besitzer: Rico Schubiger (GitHub `Schubiger-Rico`), Schweiz, Deutsch. Er arbeite
 - Sprache: Deutsch, **Schweizer Rechtschreibung (ss, nie ß)**. App-Texte ebenso.
 - **Bei unklarer Definition immer nachfragen**, bevor gebaut wird (z. B. welcher Knopf, wo genau, wie lange). Nicht raten.
 - **Nur eine Frage auf einmal**, mit einem Vorschlag daneben. Kurz antworten, keine langen Listen.
+- **Ab 02.12.2026: Gebaut wird erst, wenn Rico «go» schreibt.** Bis dahin nur festhalten und Fragen klären.
 - **Wünsche zuerst nur festhalten** (in `docs/ENTSCHEIDUNGEN.md` unter «Gewünscht, noch nicht gebaut»). **Bauen erst**, wenn Rico ausdrücklich sagt: «umsetzen», «erstelle», «setze alles um». Bei Fehlern sagt er «bitte beheben», dann sofort beheben.
 - App-Prinzip: **«Alles kann, nichts muss.»** Nichts ist aufdringlich, jede Automatik ist erklärbar und abschaltbar. Die App hilft, sie entscheidet nicht.
 - **Jede neue Funktion zusätzlich als Eintrag in `NEWS` (index.html) aufnehmen** (Symbol, ein Satz, optional Mini-Führung). Nur neue Funktionen, keine Design-Änderungen.

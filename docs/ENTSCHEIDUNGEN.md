@@ -864,3 +864,7 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - **Umgesetzt am 02.12.:** Vorschläge beim Tippen: häufigste zuerst (Verlauf, Favoriten, Anzahl Eingaben). «Neu in sEBU» (n26).
 - 02.12.: Kategorien-Einstellung: Namensfeld mindestens 9em breit, Knöpfe ▲▼👁 rutschen bei Platzmangel in eine zweite Zeile – Namen wieder lesbar.
 - 02.12.: Kategorien: Pfeile ▲▼ entfernt, Reihenfolge nur noch per Griff ⠿ ziehen (Führung angepasst).
+
+### Notiz vom 02.12.2026
+- Regel: Ab jetzt erst bauen, wenn Rico «go» schreibt.
+- Wunsch: Verschiebe-Griff ⠿ bei den Kategorien für Rechtshänder auf die rechte Seite (bei «Linke Hand» links). Noch nicht gebaut.
