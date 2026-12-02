@@ -894,3 +894,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 04.12. (go): Menü ⋮ nie breiter als der Bildschirm (max-width 100vw − Rand), lange Einträge brechen um, bei Bedarf scrollbar – bei Schrift 24 nicht mehr links abgeschnitten.
 - **Umgesetzt am 04.12. (go):** Neue Kategorie: Fenster mit Name und Farbe (12 Farben + eigene), auch direkt aus «Kategorie wählen» → «＋ Eigene Kategorie», danach zurück zur Auswahl. Unterkategorien standardmässig «Wie Hauptkategorie». «Neu in sEBU» n34.
 - 04.12. (go): Mengen-Knopf «0 Stk.» in der Eingabezeile bricht nicht mehr um (eine Zeile, gleiche Höhe wie die Nachbarknöpfe, bei Platzmangel schmaler mit …).
+- Wunsch 04.12.: Einstellungen → Filialen: Liste der Ketten nach ABC sortieren. Wartet auf «go».
