@@ -123,6 +123,7 @@ html.bigb{--rh:calc(var(--fs)*2.4)}html.bigb .seg{gap:.6em}html.bigb .card{margi
 .sheet.rh .seg:has(> .btn.pri){flex-direction:row-reverse;justify-content:flex-start}.sheet .seg > .btn.pri{font-weight:700;min-width:calc(var(--rh)*2)}
 .ordrow{flex-wrap:wrap}.ordbtn{display:flex;gap:.3em;margin-left:auto}
 .cardshow{background:#fff;border-radius:14px;padding:1em .8em .6em;text-align:center}.cardshow .bars{width:100%;height:7.5em;display:block}.cardshow .cnum{color:#000;font-size:1.3em;letter-spacing:.12em;margin-top:.3em;font-family:monospace}
+.nrow>span:nth-child(2){flex-basis:calc(100% - 2.5em)!important}
 .tc>.card{pointer-events:auto;display:block;max-width:34em;width:100%;user-select:text;box-shadow:0 .3em 1.2em #0005}
 .ordrow{display:flex;align-items:center;gap:.4em;padding:.3em .4em;margin-bottom:.3em;background:var(--card);border:1px solid var(--line);border-radius:.7em}
 .ordrow.drag{opacity:.5}
@@ -759,7 +760,7 @@ function newsBanner(){var n=S.ob.done&&S.set.news!==false?newsNew().length:0;if(
 function newsNew(){var i=-1;for(var k=0;k<NEWS.length;k++)if(NEWS[k][0]===S.set.newsSeen)i=k;return NEWS.slice(i+1)}
 function newsSteps(n){return(n[3]||[]).map(function(x){return st(x[0],x[1],x[2],0,Object.assign({ro:1},x[3]||{}))})}
 function shNews(){var l=sh.all?NEWS.slice().reverse():newsNew().reverse(),h='<h2>✨ '+t('Neu in sEBU')+'</h2>';
- l.forEach(function(n){h+='<div class="row" style="flex-wrap:nowrap;gap:.5em"><span style="font-size:1.4em">'+n[1]+'</span><span style="flex:1">'+esc(t(n[2]))+'</span>'+(n[3]?'<button class="btn" data-a="newsshow" data-v="'+n[0]+'">'+t('Kurz zeigen')+'</button>':'')+'</div>'});
+ l.forEach(function(n){h+='<div class="row nrow" style="flex-wrap:wrap;gap:.3em .5em"><span style="font-size:1.4em">'+n[1]+'</span><span style="flex:1 1 0;min-width:0">'+esc(t(n[2]))+'</span>'+(n[3]?'<button class="btn" data-a="newsshow" data-v="'+n[0]+'" style="margin-'+((S.set.hand||'right')==='left'?'right':'left')+':auto">'+t('Kurz zeigen')+'</button>':'')+'</div>'});
  return h+'<div class="seg" style="margin-top:.6em"><button class="btn pri" data-a="newsok">OK</button>'+(sh.all?'':'<button class="btn" data-a="shclose">'+t('Später')+'</button>')+'</div><p class="small mute">'+t('Abschaltbar unter Einstellungen → Einführung.')+'</p>'}
 /* ===== Produktfoto: gespeichert beim Produktnamen (S.photos), erscheint überall ===== */
 function photoOf(x){var n=norm(x&&(x.name!=null?x.name:x.n));return on('photo')&&n&&S.photos&&S.photos[n]||''}
