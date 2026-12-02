@@ -24,7 +24,7 @@ with sync_playwright() as p:
     pg.click('#hamb');pg.click('[data-a=nav][data-v=settings]')
     for s in ['profil','look','lang','cats','favs','gps','stores','learn','price','ai','plan','tour','data']:
         pg.click('[data-a=sub][data-v=%s]'%s);pg.click('[data-a=sub][data-v=main]')
-    pg.click('[data-a=sub][data-v=cats]');pg.click('[data-a=mainadd]');pg.click('[data-a=up] >> nth=3');pg.screenshot(path='s2.png')
+    pg.click('[data-a=sub][data-v=cats]');pg.click('[data-a=mainadd]');pg.locator('[data-drag]').nth(3).drag_to(pg.locator('.ordrow').nth(1));pg.screenshot(path='s2.png')
     pg.click('#hamb');pg.click('[data-a=nav][data-v=list]')
     pg.click('#hamb');pg.click('[data-a=nav][data-v=settings]');pg.click('[data-a=sub][data-v=tour]');pg.click('[data-a=tour][data-v=app]')
     for i in range(150):

@@ -863,3 +863,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 01.12.: Coop-Prospekt (26.11.–2.12.26) eingetragen, 83 Aktionen; Superpreise ohne Vergleichspreis weggelassen, «ab 2 Stück» im Namen vermerkt.
 - **Umgesetzt am 02.12.:** Vorschläge beim Tippen: häufigste zuerst (Verlauf, Favoriten, Anzahl Eingaben). «Neu in sEBU» (n26).
 - 02.12.: Kategorien-Einstellung: Namensfeld mindestens 9em breit, Knöpfe ▲▼👁 rutschen bei Platzmangel in eine zweite Zeile – Namen wieder lesbar.
+- 02.12.: Kategorien: Pfeile ▲▼ entfernt, Reihenfolge nur noch per Griff ⠿ ziehen (Führung angepasst).
