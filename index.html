@@ -124,6 +124,7 @@ html.bigb{--rh:calc(var(--fs)*2.4)}html.bigb .seg{gap:.6em}html.bigb .card{margi
 .ordrow{flex-wrap:wrap}.ordbtn{display:flex;gap:.3em;margin-left:auto}
 .cardshow{background:#fff;border-radius:14px;padding:1em .8em .6em;text-align:center}.cardshow .bars{width:100%;height:7.5em;display:block}.cardshow .cnum{color:#000;font-size:1.3em;letter-spacing:.12em;margin-top:.3em;font-family:monospace}
 .nrow>span:nth-child(2){flex-basis:calc(100% - 2.5em)!important}
+.soon{font-size:.8em;font-weight:700;padding:0 .4em;border-radius:.5em;background:var(--yel);color:#000;white-space:nowrap}
 .ncsw{width:2.2em;height:2.2em;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0;display:inline-block;overflow:hidden;position:relative}.ncsw.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--acc)}
 .tc>.card{pointer-events:auto;display:block;max-width:34em;width:100%;user-select:text;box-shadow:0 .3em 1.2em #0005}
 .ordrow{display:flex;align-items:center;gap:.4em;padding:.3em .4em;margin-bottom:.3em;background:var(--card);border:1px solid var(--line);border-radius:.7em}
@@ -761,7 +762,8 @@ var NEWS=[
  ['n31','🅿️','Park-App: Beim Laden öffnet 🅿️ oben deine Park-App (EasyPark, ParkingPay …). Einstellen unter Einkaufsliste.',[['settings','#parkh','Hier wählst du deine Park-App.',{'sub':'liste'}]]],
  ['n32','🔎','Aktionen finden mit anderen Wörtern: «Pasta» findet jetzt auch Teigwaren-Aktionen, «Sahne» auch Rahm, «WC-Papier» auch Toilettenpapier.',null],
  ['n33','🔥','Aktionen antippen: Der Hinweis oben und das farbige 🔥 beim Produkt zeigen jetzt Preis, Laden und Datum der Aktion.',null],
- ['n34','🎨','Neue Kategorie: Beim Anlegen wählst du gleich Name und Farbe – auch direkt aus «Kategorie wählen» mit «＋ Eigene Kategorie».',null]];
+ ['n34','🎨','Neue Kategorie: Beim Anlegen wählst du gleich Name und Farbe – auch direkt aus «Kategorie wählen» mit «＋ Eigene Kategorie».',null],
+ ['n35','📅','Aktionen, die erst später beginnen, stehen unter «Aktionen» mit «ab Datum» – der 🔥-Hinweis kommt erst ab dem ersten Tag.',[['deals','#dlinks','Unter «Aktionen» siehst du auch kommende Aktionen mit «ab …».']]]];
 function newsBanner(){var n=S.ob.done&&S.set.news!==false?newsNew().length:0;if(!n)return'';return'<div class="ban" style="flex-wrap:nowrap;align-items:center"><span style="flex:1">✨ <b>'+t('Neu in sEBU')+'</b> · '+t(n===1?'1 neue Funktion':'{0} neue Funktionen',n)+'</span><button class="btn pri" data-a="newsopen">'+t('Ansehen')+'</button><button class="btn sq dealxb" data-a="newsok" aria-label="'+t('Ausblenden')+'">✕</button></div>'}
 function newsNew(){var i=-1;for(var k=0;k<NEWS.length;k++)if(NEWS[k][0]===S.set.newsSeen)i=k;return NEWS.slice(i+1)}
 function newsSteps(n){return(n[3]||[]).map(function(x){return st(x[0],x[1],x[2],0,Object.assign({ro:1},x[3]||{}))})}
@@ -1039,8 +1041,9 @@ var SYN={mayo:'mayonnaise',schoggi:'schokolade',schoki:'schokolade',jogurt:'jogh
 var PHR=[[/\b(wc[- ]?papier|klopapier|toilettenpapier)\b/g,'toilettenpapier'],[/\b(abwaschmittel|geschirrspülmittel|spülmittel)\b/g,'geschirrspülmittel'],[/\bpommes frites\b/g,'pommes']];
 function words(s){s=norm(s);PHR.forEach(function(p){s=s.replace(p[0],p[1])});return s.split(/[^a-zäöüéèàç0-9]+/).filter(function(w){return w.length>1}).map(function(w){return SYN[w]||w})}
 function dealsFor(i){var iw=words(i.name);if(!iw.length)return[];return allDeals().filter(function(d){var dw=words(d.product);if(!dw.length)return false;
- return dw.every(function(w){return iw.indexOf(w)>-1})||iw.every(function(w){return dw.indexOf(w)>-1})}).sort(function(a,b){return pct(b)-pct(a)})}
-function realDeals(i){return dealsFor(i).filter(function(x){return !x.demo})}
+ return dw.every(function(w){return iw.indexOf(w)>-1})||iw.every(function(w){return dw.indexOf(w)>-1})}).sort(function(a,b){return soon(a)-soon(b)||pct(b)-pct(a)})}
+function soon(d){return !!d.from&&daysTo(d.from)>0}
+function realDeals(i){return dealsFor(i).filter(function(x){return !x.demo&&!soon(x)})}
 function fst(i){var d=realDeals(i)[0];if(!d)return'background:var(--red);border-color:var(--red)';var p=pct(d);return'background:'+(p>=30?'var(--grn)':p>=15?'#a8c13a':'var(--yel)')}
 function rhythm(p){var s=S.dealHist.filter(function(h){return norm(h.product)===norm(p)}).map(function(h){return h.from}).sort();if(s.length<3)return null;
  var g=[];for(var i=1;i<s.length;i++)g.push((new Date(s[i])-new Date(s[i-1]))/864e5);var a=Math.round(g.reduce(function(x,y){return x+y},0)/g.length);return{n:s.length,every:a,next:addDays(daysTo(s[s.length-1])+a)}}
@@ -1054,11 +1057,11 @@ function alarm(){var lim=+S.set.alim;if(S.set.dm==='off'||!lim||S.set.alim==='0'
  S.items.forEach(function(i){if(!watched(i))return;var d=realDeals(i)[0];if(d)l.push(i.name+' '+d.chain+' −'+pct(d)+'%')});
  if(!l.length||dealHid)return'';var tx=l.slice(0,lim).join(' · '),dk='';
  return'<div class="ban" style="flex-wrap:nowrap;align-items:center"><span style="flex:1;min-width:0;cursor:pointer" data-a="dealsopen">🔥 '+esc(tx)+' <span class="small" style="text-decoration:underline">'+t('Details')+'</span></span><button class="btn sq dealxb" data-a="dealx" data-k="'+esc(dk)+'" aria-label="'+t('Aktionshinweis ausblenden')+'">✕</button></div>'}
-function dealRow(d){return'<div class="card blk"><b>'+esc(d.product)+'</b> · '+esc(d.chain)+(d.demo?' <span class="mute small">('+t('Beispieldaten')+')</span>':d.ext?' <span class="mute small">📰 '+t('aus Prospekt')+'</span>':'')+'<br><span class="small">'+money(d.price)+' CHF <s class="mute">'+money(d.normal)+'</s> · −'+pct(d)+'% · '+esc(ppu(d))+'<br>'+fd(d.from)+' – '+fd(d.to)+' ('+t('noch {0} Tage',Math.max(0,daysTo(d.to)))+')</span></div>'}
+function dealRow(d){return'<div class="card blk"><b>'+esc(d.product)+'</b> · '+esc(d.chain)+(d.demo?' <span class="mute small">('+t('Beispieldaten')+')</span>':d.ext?' <span class="mute small">📰 '+t('aus Prospekt')+'</span>':'')+(soon(d)?' <span class="soon">'+t('ab {0}',fd(d.from))+'</span>':'')+'<br><span class="small">'+money(d.price)+' CHF <s class="mute">'+money(d.normal)+'</s> · −'+pct(d)+'% · '+esc(ppu(d))+'<br>'+fd(d.from)+' – '+fd(d.to)+' ('+(soon(d)?t('beginnt in {0} Tagen',daysTo(d.from)):t('noch {0} Tage',Math.max(0,daysTo(d.to))))+')</span></div>'}
 var allDealsOpen=false;
 /* direkte Aktionsseiten (von Rico geprüft); übrige Händler über Internetsuche */
 var DLINK={Coop:'https://www.coop.ch/de/aktionen/aktuelle-aktionen/c/m_1011',Migros:'https://www.migros.ch/de/offers/home',Denner:'https://www.denner.ch/de/aktionen/aktuelle-aktionen',Aldi:'https://www.aldi-suisse.ch/de/aktionen-und-angebote',Volg:'https://www.volg.ch/sortiment/wochenaktionen/',Lidl:'https://www.lidl.ch/de-CH/',Spar:'https://www.spar.ch/aktuelles/angebote',Aligro:'https://www.aligro.ch/de/dokumente/prospekte',"Otto's":'https://www.ottos.ch/de/aktionen/c/m_1000'};
-function vDeals(){var l=allDeals().sort(function(a,b){return pct(b)-pct(a)}),h='<h2>'+t('Aktionen')+'</h2>';
+function vDeals(){var l=allDeals().sort(function(a,b){return soon(a)-soon(b)||pct(b)-pct(a)}),h='<h2>'+t('Aktionen')+'</h2>';
  if(l.length&&l[0].demo)h+='<div class="ban"><span class="small">'+t('Beispieldaten: Es sind noch keine eigenen Aktionen gespeichert. Fotografiere ein Aktionsschild, dann erscheinen echte Aktionen.')+'</span></div>';
  h+='<div class="seg" style="margin-bottom:.5em"><button class="btn pri" data-a="dealphoto">📷 '+t('Aktion per Foto')+'</button></div>';
  if(!S.set.apiKey&&S.set.testBan!==false)h+='<div class="tb" style="margin:.2em 0 .6em"><div class="tbh">👷💦 '+t('Ist noch im Bau')+'</div><div>'+t('«Aktion per Foto» liest das Schild später automatisch aus. Bis dahin funktionieren die Links der Händler unten.')+'</div></div>';
@@ -1068,7 +1071,7 @@ function vDeals(){var l=allDeals().sort(function(a,b){return pct(b)-pct(a)}),h='
  if(l.length>10)h+='<button class="btn" data-a="dealsall">'+(allDealsOpen?t('Weniger'):t('Alle {0} anzeigen',l.length))+'</button>';
  var w=S.items.filter(watched);h+='<h2>'+t('Beobachtungsliste')+'</h2>';
  if(!w.length)h+='<div class="empty">'+t('Tippe auf 🔥 bei einem Produkt, um es zu beobachten.')+'</div>';
- w.forEach(function(i){var d=dealsFor(i)[0];h+='<div class="card"><span class="ic'+(photoOf(i)?' ph':'')+'" style="cursor:default">'+icHtml(i)+'</span><span class="nm">'+esc(i.name)+'</span><span class="q small">'+(d?d.chain+' −'+pct(d)+'%':t('keine Aktion'))+'</span></div>'});
+ w.forEach(function(i){var d=dealsFor(i).filter(function(x){return !soon(x)})[0];h+='<div class="card"><span class="ic'+(photoOf(i)?' ph':'')+'" style="cursor:default">'+icHtml(i)+'</span><span class="nm">'+esc(i.name)+'</span><span class="q small">'+(d?d.chain+' −'+pct(d)+'%':t('keine Aktion'))+'</span></div>'});
  return h}
 function dealBody(i){var l=dealsFor(i),h='<b>🔥 '+esc(i.name)+'</b>';
  if(!l.length)h+='<p>'+t('Zurzeit keine passende Aktion gefunden.')+'</p>';
@@ -1310,7 +1313,7 @@ AREAS.push(['Kategorien',[
 AREAS.push(['Aktionen',[
  st('deals','[data-a=dealphoto]','Fotografiere ein Aktionsschild. Die App liest es, du bestätigst, erst dann wird es gespeichert.','Die Zahlen prüfst du selbst. Gespeichert wird nichts ohne deine Bestätigung.'),
  st('deals','#dlinks','Aktionen der Händler: Ein Tipp auf Migros, Coop, Denner, Aldi, Lidl, Volg, Spar, Aligro oder Otto\'s öffnet deren aktuelle Aktionen im Internet.','Gratis und ohne Konto. Die Suche führt zur offiziellen Aktionsseite.\n<b>Wenn es nicht klappt:</b> Internetverbindung prüfen. Öffnet sich nichts, den Link etwas länger gedrückt halten und «Öffnen» wählen.'),
- st('deals','#app .card.blk','So sieht eine Aktion aus: Preis, Ersparnis, Preis pro Einheit und Zeitraum. Beispieldaten sind markiert.','Der Preis pro Einheit macht Packungen vergleichbar. Die Einheit stellst du in den Einstellungen ein.'),
+ st('deals','#app .card.blk','So sieht eine Aktion aus: Preis, Ersparnis, Preis pro Einheit und Zeitraum. Beispieldaten sind markiert. Aktionen, die erst später beginnen, tragen «ab Datum».','Kommende Aktionen lösen noch keinen 🔥-Hinweis aus – der kommt erst ab dem ersten Tag. Der Preis pro Einheit macht Packungen vergleichbar. Die Einheit stellst du in den Einstellungen ein.'),
  st('deals','#app h2:nth-of-type(2)','Alle Produkte mit 🔥 stehen in der Beobachtungsliste.','Ein Produkt ohne Marke zeigt Aktionen für alle Marken. Mit Marke, zum Beispiel «Thomy Mayonnaise», nur für diese.')]]);
 AREAS.push(['Läden',[
  st('shops','#app h2','Hier siehst du, was du für welchen Laden aufgeschrieben hast.','Der Laden, in dem du gerade bist, steht oben mit 📍.'),
