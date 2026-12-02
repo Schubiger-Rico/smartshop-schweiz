@@ -898,3 +898,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - **Umgesetzt am 04.12. (go):** Nach ABC: Filialen (Einstellungen), «Wo kaufst du das?», Favoriten, Kundenkarten, Einkaufslisten («Allgemein» bleibt oben). Kategorien/Letzte/Verlauf bleiben in ihrer Reihenfolge.
 - 04.12.: Laden-Auswahl bei Kundenkarten/Einkaufslisten (storeOpts) ebenfalls nach ABC (gehörte zum ABC-go).
 - **Umgesetzt am 04.12. (go):** Weitere Listen nach ABC: eigene Läden, Läden ohne Standort, Ladentypen («Sonstiges» zuletzt, auch in «Wo kaufst du das?»), Händler-Links unter Aktionen.
+- 04.12. (go): Einstellungen → Filialen → Eigene Läden: Name über die ganze Breite, Radius/Weg/✕ darunter; Feld «Name des Ladens» volle Breite.
