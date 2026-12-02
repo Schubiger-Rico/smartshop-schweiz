@@ -887,3 +887,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 03.12. (go): «Neu in sEBU»: Text über die ganze Breite, «Kurz zeigen» darunter auf der Seite der Hand.
 - Wunsch 03.12.: Kundenkarten: Bildschirmfoto kopieren und direkt einfügen (statt aus Fotos wählen). Plan: Knopf «📋 Bild einfügen» (navigator.clipboard.read, iPhone zeigt «Einsetzen») + Einfügen per Gedrückthalten im Nummernfeld (paste-Ereignis mit Bild). Wartet auf «go».
 - **Umgesetzt am 03.12. (go):** Kundenkarten: «📋 Bild einfügen» – kopiertes Bildschirmfoto einfügen (iPhone zeigt «Einsetzen»), auch lange Drücken → Einsetzen; Strichcode wird gelesen.
+- 03.12.: Preis-Anzeige «💰 2.16» bricht nicht mehr zwischen Symbol und Betrag um (vorbereitet, nur auf Arbeitszweig; live erst nach «go»).
