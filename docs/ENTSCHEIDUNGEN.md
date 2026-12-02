@@ -868,3 +868,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 ### Notiz vom 02.12.2026
 - Regel: Ab jetzt erst bauen, wenn Rico «go» schreibt.
 - Wunsch: Verschiebe-Griff ⠿ bei den Kategorien für Rechtshänder auf die rechte Seite (bei «Linke Hand» links). Noch nicht gebaut.
+- Wunsch 02.12.: Einstellungen → Kategorien: beim Öffnen nur Hauptkategorien zeigen, Unterkategorien erst nach Antippen (▸) aufklappen. Noch nicht gebaut (wartet auf «go»).
