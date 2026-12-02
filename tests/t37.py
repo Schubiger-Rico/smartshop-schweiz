@@ -18,6 +18,9 @@ with sync_playwright() as p:
     import base64;b64=base64.b64encode(open(img+'.png','rb').read()).decode()
     pg.evaluate("async b=>{const r=await fetch('data:image/png;base64,'+b);const bl=await r.blob();await navigator.clipboard.write([new ClipboardItem({'image/png':bl})])}",b64)
     pg.click('[data-a=cardpaste]');pg.wait_for_timeout(3000);print('code from clipboard',pg.locator('#cdc').input_value())
+    import qrcode;qrcode.make('9201A11/XX1bUwkfCnh1aGdYbCANU35mGGoCXHNmdFEfYg==').save('/tmp/sebu_dyn.png')
+    pg.fill('#cdc','');pg.set_input_files('[data-chg=cardimg]','/tmp/sebu_dyn.png');pg.wait_for_timeout(3000)
+    print('dynamic code rejected',pg.locator('#cdc').input_value()=='','hint','wechselnden Code' in pg.inner_text('body'))
     # Park
     pg.click('#hamb');pg.click('.menu [data-v=settings]');pg.click('[data-a=sub][data-v=liste]')
     pg.select_option('[data-chg=park]','easypark');print('sc field',pg.locator('[data-chg=parkSc]').count())
