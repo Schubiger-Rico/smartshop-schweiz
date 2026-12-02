@@ -872,3 +872,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - **Umgesetzt am 02.12. (go):** Kategorien-Verwaltung: zuerst nur Hauptkategorien, Unterkategorien mit ▸ aufklappen; Verschiebe-Griff ⠿ bei «Rechte Hand» rechts (grösser), bei «Linke Hand» links.
 - Wunsch 02.12.: Bei der Eingabe Mengen wie «3x 500g» schreiben können. Noch nicht gebaut (wartet auf «go»).
 - 02.12.: «3x 500g» bestätigt: im Produktfeld («Mehl 3x500g» → Name + Menge, Anzeige «Mehl · 3× 500 g»), im Mengenfeld («3x500», Einheit g) und per Sprache («drei mal 500 Gramm Mehl»). Wartet auf «go».
+- Wunsch 02.12.: Beim ersten Öffnen auch Händigkeit abfragen (Rechte Hand / Linke Hand / Beide Daumen). Wartet auf «go».
