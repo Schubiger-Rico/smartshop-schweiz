@@ -14,6 +14,10 @@ with sync_playwright() as p:
     pg.click('#hamb');pg.click('.menu [data-v=cards]');pg.fill('#cdn','Cumulus')
     pg.set_input_files('[data-chg=cardimg]',img+'.png');pg.wait_for_timeout(4000)
     print('code from image',pg.locator('#cdc').input_value() if pg.locator('#cdc').count() else None)
+    pg.fill('#cdc','');pg.context.grant_permissions(['clipboard-read','clipboard-write'])
+    import base64;b64=base64.b64encode(open(img+'.png','rb').read()).decode()
+    pg.evaluate("async b=>{const r=await fetch('data:image/png;base64,'+b);const bl=await r.blob();await navigator.clipboard.write([new ClipboardItem({'image/png':bl})])}",b64)
+    pg.click('[data-a=cardpaste]');pg.wait_for_timeout(3000);print('code from clipboard',pg.locator('#cdc').input_value())
     # Park
     pg.click('#hamb');pg.click('.menu [data-v=settings]');pg.click('[data-a=sub][data-v=liste]')
     pg.select_option('[data-chg=park]','easypark');print('sc field',pg.locator('[data-chg=parkSc]').count())
