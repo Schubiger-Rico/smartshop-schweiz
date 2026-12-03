@@ -9,6 +9,7 @@ Besitzer: Rico Schubiger (GitHub `Schubiger-Rico`), Schweiz, Deutsch. Er arbeite
 - **Nur eine Frage auf einmal**, mit einem Vorschlag daneben. Kurz antworten, keine langen Listen.
 - **Ab 02.12.2026: Gebaut wird erst, wenn Rico «go» schreibt.** Bis dahin nur festhalten und Fragen klären.
 - **Wünsche zuerst nur festhalten** (in `docs/ENTSCHEIDUNGEN.md` unter «Gewünscht, noch nicht gebaut»). **Bauen erst**, wenn Rico ausdrücklich sagt: «umsetzen», «erstelle», «setze alles um». Bei Fehlern sagt er «bitte beheben», dann sofort beheben.
+- **Ehrlich sagen, wenn eine Idee nicht gut ist** (zu kompliziert, kaum Nutzen, macht die App überladen, technisch unzuverlässig) – kurz begründen und eine bessere Variante vorschlagen. Rico entscheidet.
 - App-Prinzip: **«Alles kann, nichts muss.»** Nichts ist aufdringlich, jede Automatik ist erklärbar und abschaltbar. Die App hilft, sie entscheidet nicht.
 - **Jede neue Funktion zusätzlich als Eintrag in `NEWS` (index.html) aufnehmen** (Symbol, ein Satz, optional Mini-Führung). Nur neue Funktionen, keine Design-Änderungen.
 - **Jede neue Funktion und Einstellung automatisch in die Wegleitung aufnehmen** (App-Führung und/oder Einstellungen-Führung, Arrays `AREAS`/`SA`, ggf. `NEED`), ohne dass Rico es extra sagen muss.
