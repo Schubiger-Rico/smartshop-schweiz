@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.fill('#cdc','');pg.set_input_files('[data-chg=cardimg]','/tmp/sebu_dyn.png');pg.wait_for_timeout(3000)
     print('dynamic code rejected',pg.locator('#cdc').input_value()=='','hint','wechselnden Code' in pg.inner_text('body'))
     # Park
-    pg.click('#hamb');pg.click('.menu [data-v=settings]');pg.click('[data-a=sub][data-v=liste]')
+    pg.click('#hamb');pg.click('.menu [data-v=settings]');pg.click('[data-a=sub][data-v=liste]');pg.click('#limore')
     pg.select_option('[data-chg=park]','easypark');print('sc field',pg.locator('[data-chg=parkSc]').count())
     pg.click('#hamb');pg.click('.menu [data-v=list]');print('no 🅿️ at home',pg.locator('.parkb').count()==0)
     pg.click('[data-a=storepick]');pg.fill('#stq','Coop');pg.click('#stres [data-n=Coop]');print('🅿️ at store',pg.locator('.parkb').count())

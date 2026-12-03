@@ -13,9 +13,9 @@ with sync_playwright() as p:
         pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{fbUrl:'https://fake-rtdb.firebasedatabase.app'}}))");pg.reload()
     a,bb=pgs
     a.fill('#dn','Milch');a.click('[data-a=add]')
-    a.click('#hamb');a.click('[data-a=nav][data-v=settings]');a.click('[data-a=sub][data-v=share]');a.click('[data-a=sharenew]');a.wait_for_timeout(1500)
+    a.click('#hamb');a.click('[data-a=nav][data-v=settings]');a.evaluate("document.querySelector('[data-a=sub][data-v=share]')||document.getElementById('setmore').click()");a.click('[data-a=sub][data-v=share]');a.click('[data-a=sharenew]');a.wait_for_timeout(1500)
     code=a.inner_text('.ban div[style*=font-size]');print('code',code)
-    bb.click('#hamb');bb.click('[data-a=nav][data-v=settings]');bb.click('[data-a=sub][data-v=share]');bb.fill('#shc',code);bb.click('[data-a=sharejoin]');bb.wait_for_timeout(1500)
+    bb.click('#hamb');bb.click('[data-a=nav][data-v=settings]');bb.evaluate("document.querySelector('[data-a=sub][data-v=share]')||document.getElementById('setmore').click()");bb.click('[data-a=sub][data-v=share]');bb.fill('#shc',code);bb.click('[data-a=sharejoin]');bb.wait_for_timeout(1500)
     bb.click('#hamb');bb.click('[data-a=nav][data-v=list]');print('B items',bb.locator('.card[data-swk=i]').count())
     bb.fill('#dn','Brot');bb.click('[data-a=add]');bb.wait_for_timeout(1500)
     a.click('#hamb');a.click('[data-a=nav][data-v=list]');a.wait_for_timeout(6000);print('A items',a.locator('.card[data-swk=i]').count())

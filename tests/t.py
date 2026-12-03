@@ -23,7 +23,7 @@ with sync_playwright() as p:
         pg.click('[data-a=nav][data-v=%s]'%v);pg.wait_for_timeout(100)
     pg.click('#hamb');pg.click('[data-a=nav][data-v=settings]')
     for s in ['profil','look','lang','cats','favs','gps','stores','learn','price','ai','plan','tour','data']:
-        pg.click('[data-a=sub][data-v=%s]'%s);pg.click('[data-a=sub][data-v=main]')
+        pg.evaluate("document.querySelector('[data-a=sub][data-v=%s]')||document.getElementById('setmore').click()"%s);pg.click('[data-a=sub][data-v=%s]'%s);pg.click('[data-a=sub][data-v=main]')
     pg.click('[data-a=sub][data-v=cats]');pg.click('[data-a=mainadd]');pg.fill('#ncn','Basteln');pg.click('[data-a=nccol] >> nth=2');pg.click('[data-a=ncsave]');pg.locator('[data-drag]').nth(3).drag_to(pg.locator('.ordrow').nth(1));pg.screenshot(path='s2.png')
     pg.click('#hamb');pg.click('[data-a=nav][data-v=list]')
     pg.click('#hamb');pg.click('[data-a=nav][data-v=settings]');pg.click('[data-a=sub][data-v=tour]');pg.click('[data-a=tour][data-v=app]')
