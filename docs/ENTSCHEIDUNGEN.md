@@ -901,3 +901,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 04.12. (go): Einstellungen → Filialen → Eigene Läden: Name über die ganze Breite, Radius/Weg/✕ darunter; Feld «Name des Ladens» volle Breite.
 - 04.12.: Migros-Prospekt eingetragen: 6 Aktionen mit Preisen (10.–16.12. und 17.–24.12.). Nicht eingetragen: reine Prozent-Aktionen ohne Preis (z. B. «Alle Lindt Pralinés 20 %») und Tiefpreise ohne Vergleichspreis.
 - 04.12.: Umgesetzt (go): Kommende Aktionen erscheinen unter «Aktionen» mit «ab Datum», lösen aber erst ab dem ersten Tag den 🔥-Hinweis aus. Offen: reine Prozent-Aktionen ohne Preis.
+- 03.12.: Entscheid: Prozent-Aktionen ohne Preis werden nicht eingetragen (auch nicht für ganze Sortimente).
