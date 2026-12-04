@@ -906,3 +906,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 03.12.: Umgesetzt (go): Einstellungen aufgeräumt wie vorgeschlagen (9 Sparten oben, Rest unter «▸ Weitere Einstellungen»; Erinnerungen und Park-App in «Einkaufsliste» zuklappbar).
 - 04.12.: Coop-Prospekt 3.–9.12. eingetragen (74 Aktionen mit Preis; alte Coop-Aktionen ersetzt). Weggelassen: Superpreise ohne Vergleichspreis, reine Prozent-Aktionen, Superpunkte, «+10 % gratis».
 - 04.12.: Coop-Prospekt S. 16–18 ergänzt (31 Aktionen: Getränke, Drogerie, Tierfutter, Mozzarella, Mehl …).
+- 04.12.: Behoben (go): Mengen gingen bei geteilter Liste verloren (ganze Liste wurde vom anderen Handy überschrieben). Neu Abgleich je Produkt, eigene ungesendete Änderungen bleiben, Hinweis «⚠️ noch nicht gesendet». Echter Test mit zwei iPhones steht noch aus.

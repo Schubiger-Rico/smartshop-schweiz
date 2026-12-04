@@ -211,7 +211,8 @@ function load(){var d=DEF(),r=null;try{r=JSON.parse(localStorage.getItem(KEY))}c
  if(!r){try{var o=JSON.parse(localStorage.getItem(OLDKEY));if(o)r=migrate(o)}catch(e){}}
  if(r)Object.keys(d).forEach(function(k){if(k==='set'||k==='learn'||k==='ob')d[k]=Object.assign(d[k],r[k]||{});else if(r[k]!==undefined)d[k]=r[k]});
  return d}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say(t('Speicher voll. Lösche alte Fotos oder Einträge.'))}if(typeof pushSoon==='function')pushSoon()}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(typeof applying!=='undefined'&&!applying&&S.share&&S.share.code)S.share.dirty=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say(t('Speicher voll. Lösche alte Fotos oder Einträge.'))}if(typeof pushSoon==='function')pushSoon()}
 S=load();
 
 /* ===== Kategorien ===== */
@@ -763,6 +764,7 @@ var NEWS=[
  ['n32','🔎','Aktionen finden mit anderen Wörtern: «Pasta» findet jetzt auch Teigwaren-Aktionen, «Sahne» auch Rahm, «WC-Papier» auch Toilettenpapier.',null],
  ['n33','🔥','Aktionen antippen: Der Hinweis oben und das farbige 🔥 beim Produkt zeigen jetzt Preis, Laden und Datum der Aktion.',null],
  ['n34','🎨','Neue Kategorie: Beim Anlegen wählst du gleich Name und Farbe – auch direkt aus «Kategorie wählen» mit «＋ Eigene Kategorie».',null],
+ ['n36','🔗','Geteilte Liste: Was du änderst, geht nicht mehr verloren, auch wenn die andere Person gleichzeitig ändert. Klappt das Senden nicht, erscheint oben ein Hinweis.',null],
  ['n35','📅','Aktionen, die erst später beginnen, stehen unter «Aktionen» mit «ab Datum» – der 🔥-Hinweis kommt erst ab dem ersten Tag.',[['deals','#dlinks','Unter «Aktionen» siehst du auch kommende Aktionen mit «ab …».']]]];
 function newsBanner(){var n=S.ob.done&&S.set.news!==false?newsNew().length:0;if(!n)return'';return'<div class="ban" style="flex-wrap:nowrap;align-items:center"><span style="flex:1">✨ <b>'+t('Neu in sEBU')+'</b> · '+t(n===1?'1 neue Funktion':'{0} neue Funktionen',n)+'</span><button class="btn pri" data-a="newsopen">'+t('Ansehen')+'</button><button class="btn sq dealxb" data-a="newsok" aria-label="'+t('Ausblenden')+'">✕</button></div>'}
 function newsNew(){var i=-1;for(var k=0;k<NEWS.length;k++)if(NEWS[k][0]===S.set.newsSeen)i=k;return NEWS.slice(i+1)}
@@ -902,7 +904,7 @@ function addRow(real){var has=draft.type||draft.stores.length||draft.stext,id=fu
   +(on('urg')?'<button class="btn sq urgb'+(real&&draft.urg?' on':'')+'" data-a="urgtog" data-id="draft" aria-label="'+t('Dringend')+'">❗</button>':'')
   +'<button class="btn pri sq" data-a="add" aria-label="'+t('Hinzufügen')+'">＋</button></div>'}
 function vList(){
- var h=newsBanner()+banner()+locBanner()+remBanner()+typBanner()+openBanner()+alarm()+shopBar()+askBar(),nMore=S.items.filter(function(i){return i.type}).length,has=draft.type||draft.stores.length||draft.stext;
+ var h=newsBanner()+shareBanner()+banner()+locBanner()+remBanner()+typBanner()+openBanner()+alarm()+shopBar()+askBar(),nMore=S.items.filter(function(i){return i.type}).length,has=draft.type||draft.stores.length||draft.stext;
  if(nMore||ltab==='more')h+='<div class="seg" style="margin-bottom:.5em"><button class="btn'+(ltab==='food'?' sel':'')+'" data-a="ltab" data-v="food">'+t('Lebensmittel')+'</button><button class="btn'+(ltab==='more'?' sel':'')+'" data-a="ltab" data-v="more">'+t('Weitere')+' ('+nMore+')</button></div>';
  if(ax('axTiles')){h+='<div class="seg" style="margin-bottom:.5em"><button class="btn pri big tilego" data-a="tiles">🧱 '+t('Produkt wählen')+'</button><button class="btn big" data-a="typetog">⌨️ '+t(typeOpen?'Tippen schliessen':'Tippen')+'</button></div>'}
  if(!ax('axTiles')||typeOpen)h+=addRow(1)+'<div id="sug" class="sug">'+sugHtml()+'</div>';
@@ -1397,7 +1399,7 @@ SA('Smart-Lernen',[
  ss('learn','[data-a=lrnreset]','Hier löschst du alles Gelernte wieder.')]);
 SA('Liste teilen',[
  ss('share','row:Datenbank-Adresse','Für das Teilen brauchst du eine kostenlose Firebase-Datenbank. Hier trägst du deren Adresse ein.','Die Einrichtung dauert etwa 5 Minuten und steht unten auf der Seite. Geteilt wird nur die Einkaufsliste.'),
- ss('share','#app .seg','Starte eine geteilte Liste, oder tritt mit einem Code bei.')]);
+ ss('share','#app .seg','Starte eine geteilte Liste, oder tritt mit einem Code bei.','Ändern zwei Personen gleichzeitig, gleicht sEBU je Produkt ab: Deine noch nicht gesendeten Änderungen gehen nie verloren.\n<b>Wenn es nicht klappt:</b> Erscheint oben «⚠️ noch nicht gesendet», hat dein Handy keine Verbindung zur Datenbank. Prüfe Internet, Datenbank-Adresse und Regeln in Firebase.')]);
 SA('Ladentypen',[
  ss('types','#app .card','Ladentypen wie Baumarkt oder Apotheke für Dinge ohne Eile. Mit Haken schaltest du sie ein oder aus.','Ist ein passendes Geschäft in der Nähe, erscheint oben eine Zeile.'),
  ss('types','#tn','Eigener Ladentyp: Name und Suchwort im Ladennamen.')]);
@@ -1465,17 +1467,39 @@ var shareMsg='',pushT=null,lastJson='',pollT=null,applying=false;
 function shareOn(){return !!(S.share&&S.share.code&&S.set.fbUrl&&/^https:\/\//.test(S.set.fbUrl))}
 function shUrl(){return S.set.fbUrl.replace(/\/+$/,'')+'/lists/'+encodeURIComponent(S.share.code)+'.json'}
 function liveItems(){return S.items.filter(function(i){return !i.tour})}
-function pushSoon(){if(!shareOn()||applying)return;clearTimeout(pushT);pushT=setTimeout(pushNow,800)}
-function pushNow(cb){if(!shareOn())return;var it=liveItems(),j=JSON.stringify(it);if(j===lastJson){if(cb)cb();return}var t0=Date.now();
- fetch(shUrl(),{method:'PUT',body:JSON.stringify({items:it,t:t0,by:S.share.dev})}).then(function(r){if(!r.ok)throw r.status;lastJson=j;S.share.t=t0;shareMsg=t('Verbunden. Zuletzt gesendet {0}',new Date().toLocaleTimeString('de-CH'));if(cb)cb()}).catch(function(e){shareMsg=t('Senden fehlgeschlagen ({0}). Adresse und Regeln prüfen.',e)})}
-function remoteItems(d){var a=d&&d.items?(Array.isArray(d.items)?d.items:Object.keys(d.items).map(function(k){return d.items[k]})):[];
- return a.filter(Boolean).map(function(i){return{id:i.id||uid(),name:i.name,qty:i.qty>=0?i.qty:0,unit:i.unit||'',fire:!!i.fire,cat:i.cat||null,sub:i.sub||null,why:i.why||'',type:i.type||null,stores:i.stores||[],stext:i.stext||''}})}
+function pushSoon(){if(!shareOn()||applying)return;S.share.dirty=true;clearTimeout(pushT);pushT=setTimeout(pushNow,800)}
+var pushing=false,pushAgain=false,shareFail=false;
+/* Abgleich: eigene, noch nicht gesendete Änderungen gehen nie verloren (3-Wege-Abgleich je Produkt gegen den letzten gemeinsamen Stand S.share.base) */
+function canon(i){var o={};Object.keys(i||{}).sort().forEach(function(k){var v=i[k];if(v===null||v===undefined||v===''||v===false||(Array.isArray(v)&&!v.length)||(v&&typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))return;o[k]=v});return JSON.stringify(o)}
+function mergeItems(base,loc,rem){var B={},L={},Rm={},ids=[],out=[];base.forEach(function(i){B[i.id]=canon(i)});loc.forEach(function(i){L[i.id]=i});rem.forEach(function(i){Rm[i.id]=i});
+ loc.concat(rem).forEach(function(i){if(ids.indexOf(i.id)<0)ids.push(i.id)});
+ ids.forEach(function(id){var l=L[id],r=Rm[id],b=B[id],x;
+  if(b===undefined)x=l||r;
+  else{var lc=!l||canon(l)!==b,rc=!r||canon(r)!==b;x=!lc?r:(l||(rc?r:null))}
+  if(x)out.push(x)});return out}
+function remoteFull(d){var a=d&&d.items?(Array.isArray(d.items)?d.items:Object.keys(d.items).map(function(k){return d.items[k]})):[];
+ return a.filter(Boolean).map(function(i){return Object.assign({},i,{id:i.id||uid(),qty:i.qty>=0?i.qty:0,unit:i.unit||'',stores:i.stores||[]})})}
+function applyRemote(d){var rem=remoteFull(d),loc=liveItems(),items=S.share.dirty?mergeItems(S.share.base||[],loc,rem):rem;
+ applying=true;S.items=items;S.share.t=d.t;S.share.base=rem;if(canon({a:items.map(canon)})===canon({a:rem.map(canon)}))S.share.dirty=false;lastJson=S.share.dirty?'':JSON.stringify(liveItems());save();applying=false}
+function remoteNew(d){return !!(d&&d.by!==S.share.dev&&d.t!==S.share.t)}
+function pushNow(cb){if(!shareOn())return;if(pushing){pushAgain=true;return}pushing=true;
+ var fin=function(){pushing=false;if(pushAgain){pushAgain=false;pushSoon()}if(cb)cb()};
+ fetch(shUrl()).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+  if(remoteNew(d)){applyRemote(d);R()}
+  var it=liveItems(),j=JSON.stringify(it);if(d&&j===lastJson){S.share.dirty=false;store();return}
+  var t0=Date.now();
+  return fetch(shUrl(),{method:'PUT',body:JSON.stringify({items:it,t:t0,by:S.share.dev})}).then(function(r){if(!r.ok)throw r.status;
+   lastJson=j;S.share.t=t0;S.share.base=JSON.parse(j);if(JSON.stringify(liveItems())===j)S.share.dirty=false;var wf=shareFail;shareFail=false;store();shareMsg=t('Verbunden. Zuletzt gesendet {0}',new Date().toLocaleTimeString('de-CH'));if(wf)R()})
+ }).then(fin,function(e){var wf=shareFail;shareFail=true;shareMsg=t('Senden fehlgeschlagen ({0}). Adresse und Regeln prüfen.',e);if(!wf)R();fin()})}
+function remoteItems(d){return remoteFull(d)}
 function pollNow(){if(!shareOn()||document.hidden)return;
  fetch(shUrl()).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
   if(!d){lastJson='';pushNow();return}
-  if(d.by!==S.share.dev&&d.t>(S.share.t||0)){var a=document.activeElement,busy=sh||editId||tour||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));if(busy)return;
-   applying=true;S.items=remoteItems(d);S.share.t=d.t;lastJson=JSON.stringify(liveItems());save();applying=false;shareMsg=t('Verbunden. Aktualisiert {0}',new Date().toLocaleTimeString('de-CH'));R()}
+  if(remoteNew(d)){var a=document.activeElement,busy=sh||editId||tour||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));if(busy)return;
+   applyRemote(d);shareMsg=t('Verbunden. Aktualisiert {0}',new Date().toLocaleTimeString('de-CH'));R()}
+  if(S.share.dirty)pushSoon()
  }).catch(function(e){shareMsg=t('Keine Verbindung ({0})',e)})}
+function shareBanner(){if(!shareOn()||!S.share.dirty||!shareFail)return'';return'<div class="ban" id="sharewarn"><span>⚠️ '+t('Geteilte Liste: Deine Änderungen sind noch nicht gesendet (keine Verbindung). Sie bleiben gespeichert, sEBU versucht es weiter.')+'</span></div>'}
 function startShare(){clearInterval(pollT);if(shareOn()){pollNow();pollT=setInterval(pollNow,5000)}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pollNow()});
 function newCode(){var s='',c='abcdefghjkmnpqrstuvwxyz23456789';for(var i=0;i<14;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s}
