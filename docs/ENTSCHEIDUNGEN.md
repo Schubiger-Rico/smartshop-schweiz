@@ -925,3 +925,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Gebaut 05.12.: Mengen-Fenster: Titel «Menge und Einheit» näher an die Felder (weniger Abstand).
 - Gebaut 05.12.: Mengen-Fenster: statt «Menge und Einheit» nun «Menge» mittig über dem Mengenfeld und «Einheit» mittig über dem Einheitenfeld (gleiche Titelschrift).
 - Gebaut 05.12.: Drehräder verschieben, Breite bleibt: rechte Hand → Räder etwas nach links, grüne Felder mittig unter «Menge»; linke Hand → grüne Felder mittig unter «Einheit».
+- Gebaut 05.12.: Beide Daumen: Mengen-Rad wie rechte Hand (grünes Feld links, unter «Menge»), Einheiten-Rad wie linke Hand (grünes Feld rechts, unter «Einheit»). Führungstext angepasst.
