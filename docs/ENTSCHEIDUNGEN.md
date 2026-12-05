@@ -930,3 +930,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Fehler behoben 05.12.: Kategorien verschieben – nach unten um eins ging nicht (landete vor dem Ziel = gleicher Platz). Jetzt nach unten = hinter dem Ziel. Dazu: Ziel wird beim Ziehen grün umrandet, am Bildschirmrand scrollt es mit (`dragOver`). Test t43.
 - Gebaut 05.12.: «Kategorien und Reihenfolge» → «Kategorien + Reihenfolge» (passt auf eine Zeile), überall (Knopf, Titel).
 - Gebaut 05.12.: Sicherung als Datei (Einstellungen → Daten und Datenschutz: «💾 Als Datei speichern», «📂 Aus Datei laden»), ohne KI-Schlüssel, gratis. NEWS n37, Führung, Test t44.
+- Gebaut 05.12.: Einstellungen → Einkaufsliste: «⚡ Schnellstart-Knopf» ganz oben (auch in der Führung zuerst).
