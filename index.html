@@ -101,7 +101,7 @@ html.addwrap .add{display:grid;grid-template-columns:repeat(var(--n),auto) 1fr a
 .wheels.hz .wrow{position:relative;--ww:calc(var(--rh)*1.9)}.wheels.hz .wrow.wu{--ww:calc(var(--rh)*2.8)}
 .wtop{display:flex;gap:1em;margin:1.2em 0 1.6em}.wtc .wh{font-family:Quicksand,"Trebuchet MS",sans-serif;font-size:1.15em;font-weight:700}.wtc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.2em}.wtc .wl{font-size:.9em;color:var(--mute)}
 .wtc .wf{width:100%;box-sizing:border-box;text-align:center;font-size:1.5em;font-weight:800;color:var(--grn);padding:.15em .4em}
-.wheels.hz .wrow{margin-bottom:.8em}.wheels.hz.right .wrow{width:62%;margin-left:auto}.wheels.hz.left .wrow{width:62%;margin-right:auto}
+.wheels.hz .wrow{margin-bottom:.8em}.wheels.hz.right .wrow{width:62%;margin-left:max(0px,calc((100% - 1em)/4 - var(--ww)/2))}.wheels.hz.left .wrow{width:62%;margin-left:auto;margin-right:max(0px,calc((100% - 1em)/4 - var(--ww)/2))}
 .wheels.hz .bsel{position:absolute;top:0;bottom:0;left:calc(50% - var(--ww)/2);width:var(--ww)}
 .wheels.hz.right .wheel .o{scroll-snap-align:start}.wheels.hz.right .wheel .sp:first-child{width:0}.wheels.hz.right .wheel .sp:last-child{width:calc(100% - var(--ww))}
 .wheels.hz.left .wheel .o{scroll-snap-align:end}.wheels.hz.left .wheel .sp:first-child{width:calc(100% - var(--ww))}.wheels.hz.left .wheel .sp:last-child{width:0}
