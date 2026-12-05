@@ -917,3 +917,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Wunsch 05.12. (nicht gebaut): Menge/Einheit-Fenster: Titel «Menge» bzw. «Einheit» mittig im Bildschirm, darunter das Feld mit der Zahl (mittig, grösser, grün), dann etwas Abstand, dann das Rad (bleibt auf der Hand-Seite).
   - Ergänzung: Position der Räder (links/rechts je nach Hand) bleibt unverändert.
   - Ergänzung: OK-Knopf bleibt, wo er ist.
+- 05.12.: Umgesetzt (go): Titel und Zahl mittig über dem Rad, Zahl gross und grün, Abstand zum Rad; Räder und OK-Knopf unverändert.
