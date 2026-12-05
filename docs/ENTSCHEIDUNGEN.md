@@ -924,3 +924,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Gebaut 05.12.: Mengen-Fenster: nur noch Titel «Menge und Einheit» (mittig), die kleinen Beschriftungen «Menge»/«Einheit» über den Feldern weg.
 - Gebaut 05.12.: Mengen-Fenster: Titel «Menge und Einheit» näher an die Felder (weniger Abstand).
 - Gebaut 05.12.: Mengen-Fenster: statt «Menge und Einheit» nun «Menge» mittig über dem Mengenfeld und «Einheit» mittig über dem Einheitenfeld (gleiche Titelschrift).
+- Wunsch 05.12. (nicht gebaut): Drehräder verschieben, Breite bleibt: rechte Hand → Räder etwas nach links, grüne Felder mittig unter «Menge»; linke Hand → grüne Felder mittig unter «Einheit».
