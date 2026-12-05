@@ -928,3 +928,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Gebaut 05.12.: Beide Daumen: Mengen-Rad wie rechte Hand (grünes Feld links, unter «Menge»), Einheiten-Rad wie linke Hand (grünes Feld rechts, unter «Einheit»). Führungstext angepasst.
 - Gebaut 05.12.: Menü-Knopf ⋮ eine Zeile höher neben «smarter EinkaufsBerater», wenn er sonst allein auf einer Zeile stünde (ab Schrift 24, `hambUp`); bis 23 unverändert.
 - Fehler behoben 05.12. (gebaut, noch nicht live): Kategorien verschieben – nach unten um eins ging nicht (landete vor dem Ziel = gleicher Platz). Jetzt nach unten = hinter dem Ziel. Dazu: Ziel wird beim Ziehen grün umrandet, am Bildschirmrand scrollt es mit (`dragOver`). Test t43.
+- Wunsch 05.12. (nicht gebaut): «Kategorien und Reihenfolge» → «Kategorien + Reihenfolge» (passt auf eine Zeile), überall (Knopf, Titel).
