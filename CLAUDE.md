@@ -77,7 +77,7 @@ Besitzer: Rico Schubiger (GitHub `Schubiger-Rico`), Schweiz, Deutsch. Er arbeite
 - Strichcode: 📷 → Wahl «Strichcode»/«Ratgeber» (`camwhich`), Sheet `scan`: Kamera (BarcodeDetector, sonst ZXing von jsdelivr `@zxing/library@0.21.3`, nachgeladen), Foto, Nummer von Hand; Daten von Open Food Facts API v2.
 - iPhone-Homescreen-App hat eigenen Speicher (Backup/Restore über Text in den Einstellungen).
 - Sicherung als Datei (Einstellungen → Daten, `#bkf`): «Als Datei speichern» (`bkfile`: `bakData()` ohne apiKey → `sEBU-Sicherung-JJJJ-MM-TT.json`, Teilen-Menü mit Datei, sonst Download), «Aus Datei laden» (Label mit verstecktem `#bkfin`, change-Ereignis → gleiche Rückfrage `doimport` wie `bkload`). NEWS n37.
-- Kategorien verschieben: `reorderTo` setzt beim Ziehen nach unten hinter das Ziel; Ziel beim Ziehen umrandet (`dragOver`, `.ordrow.dov`), Mitscrollen am Bildschirmrand.
+- Kategorien verschieben: auf dem Handy über Touch-Ereignisse (`tDrag`, touchstart/touchmove mit preventDefault, damit Safari nicht scrollt und abbricht), Maus über Pointer; Ablegen `dragDrop`; gezogene Zeile blass (`.ddrag`); `reorderTo` setzt beim Ziehen nach unten hinter das Ziel; Ziel beim Ziehen umrandet (`dragOver`, `.ordrow.dov`), Mitscrollen am Bildschirmrand.
 - Die Umgebung hat evtl. kein Internet für pip/npm; Fonts (Baloo 2) sind nicht lokal installierbar.
 
 ## Offene Punkte (Stand 21.11.2026)
