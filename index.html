@@ -27,7 +27,7 @@ h1{font-size:1.3em;line-height:1.1}h2{font-size:1.15em;margin:1.2em 0 .5em}h3{fo
 header{display:flex;align-items:center;justify-content:space-between;position:relative;margin-bottom:.6em;gap:.5em}
 button,input,select,textarea{font:inherit;color:inherit}
 .brand{font-size:1.6em;color:#39FF14;-webkit-text-stroke:.09em #0a5c00;paint-order:stroke fill;font-weight:800;font-style:italic;letter-spacing:.02em;font-family:"Baloo 2","Trebuchet MS",Quicksand,sans-serif}
-.ttl{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.5em}.ttl.hup{flex:1;align-items:center}.hupb{margin-left:auto}.hrow.hgone{display:none}.sub{font:italic 700 .95em "Baloo 2","Trebuchet MS",Quicksand,sans-serif;color:var(--dg);display:inline}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub{color:#39FF14}}:root[data-theme=dark] .sub{color:#39FF14}
+.ttl{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.5em}.ttl.hup{flex:1}.hupb{margin-left:auto;align-self:center}.hrow.hgone{display:none}.sub{font:italic 700 .95em "Baloo 2","Trebuchet MS",Quicksand,sans-serif;color:var(--dg);display:inline}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub{color:#39FF14}}:root[data-theme=dark] .sub{color:#39FF14}
 .btn{min-height:var(--rh);min-width:var(--rh);padding:0 .8em;border:1px solid var(--line);background:var(--card);border-radius:.7em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.3em}
 .btn.sq{width:var(--rh);height:var(--rh);padding:0;flex:none}
 .btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--accd)}
@@ -773,6 +773,7 @@ var NEWS=[
  ['n32','🔎','Aktionen finden mit anderen Wörtern: «Pasta» findet jetzt auch Teigwaren-Aktionen, «Sahne» auch Rahm, «WC-Papier» auch Toilettenpapier.',null],
  ['n33','🔥','Aktionen antippen: Der Hinweis oben und das farbige 🔥 beim Produkt zeigen jetzt Preis, Laden und Datum der Aktion.',null],
  ['n34','🎨','Neue Kategorie: Beim Anlegen wählst du gleich Name und Farbe – auch direkt aus «Kategorie wählen» mit «＋ Eigene Kategorie».',null],
+ ['n38','⚖️','Drehrad bei Gramm und Milliliter: Die Menge läuft in 50er-Schritten bis 2000 – so sind 400 g schnell eingestellt.',null],
  ['n37','💾','Sicherung als Datei: Einstellungen und Listen als Datei speichern (z. B. in iCloud Drive) und auf dem neuen Handy wieder laden.',[['settings','#bkf','Unter Einstellungen → Daten und Datenschutz: «Als Datei speichern» und auf dem neuen Handy «Aus Datei laden».',{sub:'data'}]]],
  ['n36','🔗','Geteilte Liste: Was du änderst, geht nicht mehr verloren, auch wenn die andere Person gleichzeitig ändert. Klappt das Senden nicht, erscheint oben ein Hinweis.',null],
  ['n35','📅','Aktionen, die erst später beginnen, stehen unter «Aktionen» mit «ab Datum» – der 🔥-Hinweis kommt erst ab dem ersten Tag.',[['deals','#dlinks','Unter «Aktionen» siehst du auch kommende Aktionen mit «ab …».']]]];
@@ -1004,17 +1005,21 @@ function sheetHtml(){if(!sh)return'';var b='';
  switch(sh.t){case'cat':b=shCat();break;case'store':b=shStore();break;case'hedit':b=shHedit();break;case'confirm':b=shConfirm();break;case'delcat':b=shDelcat();break;case'qty':b=shQty();break;case'shopsel':b=shShop();break;case'emoji':b=shEmoji();break;case'deal':b=shDeal();break;case'dealconf':b=shDealConf();break;case'scan':b=shScan();break;case'voice':b=shVoice();break;case'remask':b=shRemAsk();break;case'photo':b=shPhoto();break;case'newcat':b=shNewCat();break;case'card':b=shCard();break;case'tiles':b=shTiles();break;case'listpick':b=shListPick();break;case'geointro':b=shGeoIntro();break;case'lochelp':b=shLocHelp();break;case'price':b=shPrice();break;case'news':b=shNews();break;case'camwhich':b=shCamWhich();break}
  return'<div class="sheet'+((S.set.hand||'right')==='right'?' rh':'')+'" data-a="shclose"><div>'+b+'</div></div>'}
 
+/* Mengen-Rad: bei g und ml in 50er-Schritten bis 2000, sonst 0–99 */
+function qVals(u){var v=[],k;if(u==='g'||u==='ml'){for(k=0;k<=2000;k+=50)v.push(k)}else{for(k=0;k<100;k++)v.push(k)}return v}
+function qOpts(vals,rv){var h='<div class="sp"></div>';(rv?vals.slice().reverse():vals).forEach(function(n){h+='<div class="o">'+n+'</div>'});return h+'<div class="sp"></div>'}
+function qNear(vals,x){var b=0;for(var k=0;k<vals.length;k++)if(Math.abs(vals[k]-x)<Math.abs(vals[b]-x))b=k;return b}
+function qVal(w){var v=w._vals||qVals('');return v[Math.min(v.length-1,Math.max(0,wIdx(w)))]}
+function qRebuild(u){var q=$('#wq');if(!q)return;var nv=qVals(u);if(q._vals&&q._vals.length===nv.length)return;var qe=$('#qm'),cur=num(qe&&qe.value,0);q._vals=nv;q.innerHTML=qOpts(nv,wRev(q));wheelT=Date.now();var i=qNear(nv,cur);wSet(q,i);q._last=i;wheelMark(q,i)}
 function shQty(){var us=allUnits(),hd=S.set.hand||'right',bo=hd==='both',rv=hd==='left',rvu=rv||bo,sel='<div class="band"><div class="bsel"></div></div>';
  var h='<div class="wtop"><label class="wtc"><span class="wh">'+t('Menge')+'</span><input class="field wf" id="qm" inputmode="text" maxlength="9" value="'+esc(sh.q)+'" placeholder="'+t('z. B. 3x500')+'"></label>'
  +'<label class="wtc"><span class="wh">'+t('Einheit')+'</span><input class="field wf" id="um" value="'+esc(sh.u)+'" placeholder="'+t('Eigene')+'"></label></div>'
- +'<div class="wheels hz '+(bo?'right':hd)+'"><div class="wrow wq" aria-label="'+t('Menge')+'"><div class="wheel'+(rv?' rev':'')+'" id="wq"><div class="sp"></div>';
- for(var i=0;i<100;i++){var n=rv?99-i:i;h+='<div class="o">'+n+'</div>'}
- h+='<div class="sp"></div></div>'+sel+'</div>'+(bo?'</div><div class="wheels hz left">':'')+'<div class="wrow wu" aria-label="'+t('Einheit')+'"><div class="wheel'+(rvu?' rev':'')+'" id="wu"><div class="sp"></div>';
+ +'<div class="wheels hz '+(bo?'right':hd)+'"><div class="wrow wq" aria-label="'+t('Menge')+'"><div class="wheel'+(rv?' rev':'')+'" id="wq">'+qOpts(qVals(sh.u),rv)+'</div>'+sel+'</div>'+(bo?'</div><div class="wheels hz left">':'')+'<div class="wrow wu" aria-label="'+t('Einheit')+'"><div class="wheel'+(rvu?' rev':'')+'" id="wu"><div class="sp"></div>';
  (rvu?us.slice().reverse():us).forEach(function(u){h+='<div class="o">'+esc(u)+'</div>'});
  h+='<div class="sp"></div></div>'+sel+'</div></div>'
  +'<div class="seg" style="margin-top:.6em"><button class="btn pri big" data-a="qtyok">OK</button><button class="btn" data-a="shclose">'+t('Abbrechen')+'</button></div>';return h}
 function wheelInit(){var q=$('#wq'),u=$('#wu');if(!q||!u||!sh||sh.t!=='qty')return;var us=allUnits(),ui=us.indexOf(sh.u);
- wSet(q,Math.min(99,Math.max(0,Math.round(num(sh.q,0)))));wSet(u,Math.max(0,ui));wheelT=Date.now();[q,u].forEach(function(w){w._last=wIdx(w);wheelMark(w,w._last)})}
+ q._vals=qVals(sh.u);wSet(q,qNear(q._vals,num(sh.q,0)));wSet(u,Math.max(0,ui));wheelT=Date.now();[q,u].forEach(function(w){w._last=wIdx(w);wheelMark(w,w._last)})}
 function wHz(w){return !!(w.closest&&w.closest('.hz'))}
 function wSz(w){var o=w.querySelector('.o');if(!o)return 1;var r=o.getBoundingClientRect();return (wHz(w)?r.width:r.height)||(wHz(w)?o.offsetWidth:o.offsetHeight)||1}/* genaue Breite (mit Nachkommastellen), sonst summiert sich der Rundungsfehler über viele Felder */
 function wRev(w){return !!(w.classList&&w.classList.contains('rev'))}
@@ -1286,7 +1291,7 @@ AREAS.push(['Eingabeseite',[
  st('list','#dn','Das ist die Eingabeseite. In dieses Feld schreibst du, was du brauchst, zum Beispiel «Milch».','Beim Tippen erscheinen darunter Vorschläge aus deinen bisherigen Produkten – was du am häufigsten schreibst, steht zuerst.\nMehrfachpackungen schreibst du einfach dazu, zum Beispiel «Mehl 3x500g» – sEBU trennt die Menge vom Namen. Ein Tipp auf einen Vorschlag übernimmt ihn.',{ro:1}),
  st('list','.topbar','Die kleinen Knöpfe zeigen nur Symbole. Bleib 2 Sekunden auf einem Knopf, dann erklärt die App, wofür er ist.','<b>Lieber mit Text?</b> Einstellungen → Darstellung → «Knöpfe mit Text».\n<b>Stört die Erklärung?</b> Dort «Erklärung beim Gedrückthalten» ausschalten.\n<b>Wenn es nicht klappt:</b> Finger ruhig halten und nicht verschieben, sonst zählt es als Wischen.',{ro:1}),
  st('list','#catb','Links zeigt das Symbol das Produkt oder die Kategorie. Die App erkennt es beim Schreiben selbst, auch in zusammengesetzten Wörtern: «Paprikapulver» bekommt 🫑. Antippen wählt die Kategorie von Hand.','Gedrückt halten auf dem Symbol eines Produkts zeigt, wohin es gehört, zum Beispiel «Vorräte › Öl & Essig».\nKategorie-Auswahl: oben suchen (zum Beispiel «Asia») oder bei einer Hauptkategorie ▸ antippen, dann erscheinen die Unterkategorien.\nEigenes Symbol: Symbol antippen, dann «Eigenes Symbol für das Produkt». Die App merkt es sich.\nWenn das Symbol nicht passt: dort «Wieder automatisch» oder ein anderes wählen.\nEigene Kategorien legst du in den Einstellungen an.',{ro:1}),
- st('list','.add .qu','Menge und Einheit: Die Menge hat drei Ziffern und beginnt bei 0. Eigene Einheiten kannst du einfach hineinschreiben.','Tippe darauf: Zwei grosse Räder erscheinen, eines für die Menge, eines für die Einheit. Sie laufen waagrecht – nach links oder rechts wischen. Jeder Schritt rastet ein und macht «klick».\nFür welche Hand die Räder liegen, stellst du unter «Favoriten und Letzte Produkte» ein.\nDer Klick lässt sich unter Einstellungen → «Favoriten und Letzte Produkte» ausschalten.',{ro:1}),
+ st('list','.add .qu','Menge und Einheit: Die Menge hat drei Ziffern und beginnt bei 0. Bei g und ml läuft das Rad in 50er-Schritten bis 2000. Eigene Einheiten kannst du einfach hineinschreiben.','Tippe darauf: Zwei grosse Räder erscheinen, eines für die Menge, eines für die Einheit. Sie laufen waagrecht – nach links oder rechts wischen. Jeder Schritt rastet ein und macht «klick».\nFür welche Hand die Räder liegen, stellst du unter «Favoriten und Letzte Produkte» ein.\nDer Klick lässt sich unter Einstellungen → «Favoriten und Letzte Produkte» ausschalten.',{ro:1}),
  st('list','[data-a=shopsel][data-id=draft]','🏪: Wähle, wo du das Produkt kaufst, oder einen Ladentyp wie Baumarkt.','Produkte mit festem Laden erscheinen in der Liste erst, wenn du dort bist. Du findest sie immer unter «Geschäfte».\nOben im Fenster ist ein Suchfeld: Tippe ein paar Buchstaben, dann bleiben nur passende Geschäfte stehen.\n<b>Wenn dein Geschäft fehlt:</b> unten von Hand eintippen oder unter Einstellungen → Filialen eine Kette hinzufügen.',{ro:1}),
  st('list','.qkb','⚡ Schnellstart: Dieser Knopf öffnet direkt deinen Lieblingsbereich.','Welcher Bereich, wählst du unter Einstellungen → Einkaufsliste → Schnellstart-Knopf.\n<b>Mit «Einkaufslisten»:</b> Neben 📋 steht klein, welche Liste gerade aktiv ist. Antippen öffnet die Auswahl deiner Listen.\n<b>Wenn ein Produkt fehlt:</b> Es steht wohl in einer anderen Liste – die Zahl in Klammern zeigt, wie viele dort sind.',{ro:1}),
  st('list','.parkb','🅿️ Park-App: Ein Tipp öffnet deine Park-App, um das Parkieren zu starten.',0,{ro:1}),
@@ -1572,11 +1577,19 @@ function hGo(e){var g=e.go;menu=false;more=false;if(g.v==='settings'){view='sett
 function menuHtml(){var m=S.set.mode;return'<div class="menu '+(m==='minimal'?'min':m==='gross'?'big':'')+'"><input class="field" id="msq" placeholder="🔎 '+t('Was suchst du?')+'" autocomplete="off" style="width:100%;margin-bottom:.3em"><div id="msres"></div>'+NAV.filter(function(n){return !(n[0]==='deals'&&S.set.dm==='off')&&!(n[0]==='favs'&&!on('fav'))}).map(navBtn).join('')+'<button data-a="more"><span>⋯</span><span class="ml">'+t('Mehr')+'</span></button>'+(more?MORE.map(navBtn).join(''):'')+'</div>'}
 function head(){return'<header><div class="ttl"><div class="brand">sEBU</div><span class="sub">'+t('smarter EinkaufsBerater')+'</span></div>'+(S.shop?cardBtn()+parkBtn()+'<button class="btn stop" data-a="shopend" aria-label="'+t('Einkauf beenden')+'">⏹ '+esc(S.shop.store)+'</button>':'')+'</header><div class="hrow"><span class="mute"></span>'+greetHtml()+'<div style="position:relative"><button class="btn sq" data-a="menu" id="hamb" aria-label="'+t('Menü')+'">⋮</button>'+(menu?menuHtml():'')+'</div></div>'}
 /* 4 Knöpfe neben «Hallo …», wenn Platz; sonst bleiben sie in eigener Zeile */
+/* Untertitel bei grosser Schrift etwas kleiner, damit «sEBU» und Untertitel auf eine Zeile passen */
+function subFit(){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.querySelector('.brand');if(!sb||!br)return;sb.style.fontSize='';
+ var low=function(){return sb.offsetTop>br.offsetTop+br.offsetHeight/2};if(!low())return;
+ for(var f=.85;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!low())return}sb.style.fontSize=''}
 function barUp(){var tb=$('.topbar'),hr=$('.hrow');if(view!=='list'||!tb||!hr)return;var mk=document.createElement('span');mk.style.display='none';tb.parentNode.insertBefore(mk,tb);
  hr.insertBefore(tb,hr.lastElementChild);tb.classList.add('up');
  if(hr.scrollWidth>hr.clientWidth+1){tb.classList.remove('up');mk.parentNode.insertBefore(tb,mk);hambUp(hr)}mk.parentNode.removeChild(mk)}
-function hambUp(hr){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.querySelector('.brand'),hw=hr.lastElementChild;if(!sb||!br||!hw||!hw.querySelector('#hamb'))return;if(sb.offsetTop<br.offsetTop+br.offsetHeight/2)return;
- tt.classList.add('hup');tt.appendChild(hw);hw.classList.add('hupb');if(hw.offsetTop>sb.offsetTop+sb.offsetHeight/2){tt.classList.remove('hup');hw.classList.remove('hupb');hr.appendChild(hw);return}hr.classList.add('hgone')}
+function hambUp(hr){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.querySelector('.brand'),hw=hr.lastElementChild;if(!sb||!br||!hw||!hw.querySelector('#hamb'))return;
+ var mid=function(e){return e.offsetTop+e.offsetHeight/2},line1=function(e){var m=mid(e);return m>br.offsetTop&&m<br.offsetTop+br.offsetHeight};
+ tt.classList.add('hup');tt.appendChild(hw);hw.classList.add('hupb');
+ for(var f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(line1(sb)&&line1(hw)){hr.classList.add('hgone');return}}
+ for(f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!line1(sb)&&Math.abs(mid(hw)-mid(sb))<sb.offsetHeight){hr.classList.add('hgone');return}}sb.style.fontSize='';
+ tt.classList.remove('hup');hw.classList.remove('hupb');hr.appendChild(hw);subFit()}
 function hlTour(keep){if(!tour)return;var s=tour.steps[tour.i];if(!s)return;var e=tourEl(s.sel);if(e){e.classList.add('hl');if(!keep&&e.scrollIntoView){e.scrollIntoView({block:'start'});window.scrollBy(0,-60)}}tourPos(e)}
 /* Erklärfeld unter das leuchtende Feld setzen (passt es nicht, darüber; sonst unten mit Scrollen) */
 function tourPos(e){var tc=$('.tc');if(!tc)return;var c=tc.firstElementChild,H=window.innerHeight;tc.style.top='';tc.style.bottom='';if(c){c.style.maxHeight='';c.style.overflowY=''}
@@ -1591,7 +1604,7 @@ function R(){applyLook();var a=$('#app');if(!a)return;
  var tw=['ideas','events','stamm','kipro'].indexOf(view)>-1||(view==='settings'&&(sub==='plan'||sub==='lang'));if(tw)b=testBan()+b;else if(view==='deals')b=testBan(1)+b;
  document.documentElement.classList.toggle('touring',!!tour);
  a.innerHTML=head()+b+sheetHtml()+tourCard()+undoHtml();
- barUp();
+ subFit();barUp();
  if(sh&&sh.t==='scan'&&!sh.res){if(scan.st)scanAttach();else setTimeout(scanStart,0)}else if(scan.st)scanStop();
  if(rec&&(!sh||sh.t!=='voice'||sh.st!=='hear')){try{rec.abort()}catch(e){}rec=null}save();hlTour(tour&&tour.keep);if(tour)tour.keep=false;wheelInit()}
 function nav(v){dealOpen=null;if(view==='advice'&&v!=='advice')kiReset();view=v;sub='main';if(v==='lists'){view='settings';sub='lists'}menu=false;more=false;sh=null;window.scrollTo(0,0);R()}
@@ -1763,7 +1776,7 @@ function act(a,el){var D=el.dataset,i,it;
  case'dealphoto':{var f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.onchange=function(){if(f.files[0])resize(f.files[0],function(d){ki.img=d;kiDeal()})};f.click();return}
  case'dealclose':dealOpen=null;break;
  case'qty':{if(D.id==='draft')sh={t:'qty',id:'draft',q:draft.q,u:draft.u};else{var qi=findItem(D.id);if(qi)sh={t:'qty',id:qi.id,q:String(qi.qty),u:qi.unit}}break}
- case'qtyok':{var wq0=$('#wq'),wu0=$('#wu'),qe=$('#qm'),ue=$('#um');if(wq0&&wq0._touched&&qe&&!qe.dataset.typed)qe.value=Math.min(99,Math.max(0,wIdx(wq0)));if(wu0&&wu0._touched&&ue&&!ue.dataset.typed){var aus=allUnits();ue.value=aus[Math.min(aus.length-1,Math.max(0,wIdx(wu0)))]}
+ case'qtyok':{var wq0=$('#wq'),wu0=$('#wu'),qe=$('#qm'),ue=$('#um');if(wq0&&wq0._touched&&qe&&!qe.dataset.typed)qe.value=qVal(wq0);if(wu0&&wu0._touched&&ue&&!ue.dataset.typed){var aus=allUnits();ue.value=aus[Math.min(aus.length-1,Math.max(0,wIdx(wu0)))]}
  var qmv=fval('qm'),pm=/^\s*(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*$/.exec(qmv),umv=fval('um'),qq=Math.min(999,Math.max(0,num(pm?pm[1]:qmv,0))),uu=pm?packU(pm[2],/^×/.test(umv)?'':umv):(/^×/.test(umv)?umv:fixU(umv));rememberUnit(uu);if(sh.id==='draft'){draft.q=String(qq);draft.u=uu}else{var q2=findItem(sh.id);if(q2){q2.qty=qq;q2.unit=uu}}sh=null;break}
 case'bkcopy':{var j=JSON.stringify(S),ta=$('#bk');ta.value=j;ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok&&navigator.clipboard)navigator.clipboard.writeText(j).catch(function(){});say(t('Sicherung kopiert. Falls nicht, den markierten Text selbst kopieren.'));return}
  case'bkfile':{var bd=bakData();bd.set.apiKey='';var js=JSON.stringify(bd),fn='sEBU-Sicherung-'+new Date().toISOString().slice(0,10)+'.json',bl=new Blob([js],{type:'application/json'}),fl=null;try{fl=new File([bl],fn,{type:'application/json'})}catch(e){}
@@ -1911,11 +1924,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){deal
 
 document.addEventListener('scroll',function(e){var w=e.target;if(!w.classList||!w.classList.contains('wheel'))return;var o0=w.querySelector('.o');if(o0){var li=wIdx(w);if(li!==w._last){w._last=li;wheelMark(w,li);if(Date.now()-wheelT>=400)tick()}}if(Date.now()-wheelT<400)return;clearTimeout(w._t);
  w._t=setTimeout(function(){var o=w.querySelector('.o');if(!o)return;var i=wIdx(w);
-  var f0=$(w.id==='wq'?'#qm':'#um');if(!f0||f0.dataset.typed)return;if(w.id==='wq')f0.value=Math.min(99,Math.max(0,i));else{var u=allUnits()[Math.min(allUnits().length-1,Math.max(0,i))];f0.value=u}},120)},true);
+  var f0=$(w.id==='wq'?'#qm':'#um');if(!f0||f0.dataset.typed)return;if(w.id==='wq')f0.value=qVal(w);else{var u=allUnits()[Math.min(allUnits().length-1,Math.max(0,i))];f0.value=u;qRebuild(u)}},120)},true);
 /* Drehrad angefasst: «OK» liest dann den Wert direkt vom Rad (auch wenn es noch nachläuft); Getipptes im Feld hat Vorrang, bis das Rad wieder angefasst wird */
 function wTouch(e){var w=e.target.closest&&e.target.closest('.wheel');if(!w)return;w._touched=true;var f=$(w.id==='wq'?'#qm':'#um');if(f)delete f.dataset.typed}
 ['touchstart','pointerdown','wheel'].forEach(function(ev){document.addEventListener(ev,wTouch,{passive:true,capture:true})});
-document.addEventListener('input',function(e){var f=e.target;if(f&&(f.id==='qm'||f.id==='um'))f.dataset.typed='1'},true);
+document.addEventListener('input',function(e){var f=e.target;if(f&&(f.id==='qm'||f.id==='um'))f.dataset.typed='1';if(f&&f.id==='um')qRebuild(f.value.trim())},true);
 document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.wheel .o');if(o){var w=o.parentNode;w._touched=true;var w0=w,i=Array.prototype.indexOf.call(w.querySelectorAll('.o'),o);if(wRev(w))i=wN(w)-1-i;wheelT=0;wSet(w,i,true)}});
 /* ===== Start ===== */
 function addStdCats(){var ms=mains(true),ord=ms.length?Math.max.apply(null,ms.map(function(m){return m.sortOrder})):0,ub=cat('m13');
