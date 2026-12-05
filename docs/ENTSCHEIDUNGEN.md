@@ -915,3 +915,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - 05.12.: Umgesetzt (go): Drehräder neu gestaltet: Beschriftung mittig, Feld unter jedem Rad, grünes Auswahlfeld bei rechter Hand ganz links mit Verlauf nach rechts (linke Hand gespiegelt). Die Umkehr der Zahlen bei rechter Hand fällt weg (Auswahlfeld steht jetzt am Rand, die nächsten Zahlen stehen rechts daneben).
 - Wunsch 05.12. (nicht gebaut): «Beide Daumen»: ein Rad links, eines rechts. Rückfrage offen (welches wo).
 - Wunsch 05.12. (nicht gebaut): Menge/Einheit-Fenster: Titel «Menge» bzw. «Einheit» mittig im Bildschirm, darunter das Feld mit der Zahl (mittig, grösser, grün), dann etwas Abstand, dann das Rad (bleibt auf der Hand-Seite).
+  - Ergänzung: Position der Räder (links/rechts je nach Hand) bleibt unverändert.
