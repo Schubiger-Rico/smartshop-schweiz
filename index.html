@@ -99,8 +99,9 @@ html.addwrap .add{display:grid;grid-template-columns:repeat(var(--n),auto) 1fr a
 .ic.ph{padding:0;overflow:hidden}.ic.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .wheels.hz{display:block;margin:.3em 0}.wheels.hz .wl{font-size:.85em;color:var(--mute);margin:.3em 0 .1em}
 .wheels.hz .wrow{position:relative;--ww:calc(var(--rh)*1.9)}.wheels.hz .wrow.wu{--ww:calc(var(--rh)*2.8)}
-.wheels.hz .wg{margin-bottom:.9em}.wheels.hz.right .wrow{width:62%;margin-left:auto}.wheels.hz.left .wrow{width:62%;margin-right:auto}.wheels.hz .wl{text-align:center}
-.wheels.hz .wf{display:block;width:min(9em,70%);box-sizing:border-box;margin:.15em auto .8em;text-align:center;font-size:1.5em;font-weight:800;color:var(--grn);padding:.15em .4em}
+.wtop{display:flex;gap:1em;margin:.2em 0 1.6em}.wtc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.2em}.wtc .wl{font-size:.9em;color:var(--mute)}
+.wtc .wf{width:100%;box-sizing:border-box;text-align:center;font-size:1.5em;font-weight:800;color:var(--grn);padding:.15em .4em}
+.wheels.hz .wrow{margin-bottom:.8em}.wheels.hz.right .wrow{width:62%;margin-left:auto}.wheels.hz.left .wrow{width:62%;margin-right:auto}
 .wheels.hz .bsel{position:absolute;top:0;bottom:0;left:calc(50% - var(--ww)/2);width:var(--ww)}
 .wheels.hz.right .wheel .o{scroll-snap-align:start}.wheels.hz.right .wheel .sp:first-child{width:0}.wheels.hz.right .wheel .sp:last-child{width:calc(100% - var(--ww))}
 .wheels.hz.left .wheel .o{scroll-snap-align:end}.wheels.hz.left .wheel .sp:first-child{width:calc(100% - var(--ww))}.wheels.hz.left .wheel .sp:last-child{width:0}
@@ -1003,12 +1004,13 @@ function sheetHtml(){if(!sh)return'';var b='';
  return'<div class="sheet'+((S.set.hand||'right')==='right'?' rh':'')+'" data-a="shclose"><div>'+b+'</div></div>'}
 
 function shQty(){var us=allUnits(),hd=S.set.hand||'right',rv=hd==='left',sel='<div class="band"><div class="bsel"></div></div>';
- var h='<h2>'+t('Menge und Einheit')+'</h2><div class="wheels hz '+hd+'"><div class="wg"><div class="wl">'+t('Menge')+'</div><input class="field wf" id="qm" inputmode="text" maxlength="9" value="'+esc(sh.q)+'" placeholder="'+t('Menge, z. B. 3x500')+'"><div class="wrow wq"><div class="wheel'+(rv?' rev':'')+'" id="wq"><div class="sp"></div>';
+ var h='<h2>'+t('Menge und Einheit')+'</h2><div class="wtop"><label class="wtc"><span class="wl">'+t('Menge')+'</span><input class="field wf" id="qm" inputmode="text" maxlength="9" value="'+esc(sh.q)+'" placeholder="'+t('z. B. 3x500')+'"></label>'
+ +'<label class="wtc"><span class="wl">'+t('Einheit')+'</span><input class="field wf" id="um" value="'+esc(sh.u)+'" placeholder="'+t('Eigene')+'"></label></div>'
+ +'<div class="wheels hz '+hd+'"><div class="wrow wq" aria-label="'+t('Menge')+'"><div class="wheel'+(rv?' rev':'')+'" id="wq"><div class="sp"></div>';
  for(var i=0;i<100;i++){var n=rv?99-i:i;h+='<div class="o">'+n+'</div>'}
- h+='<div class="sp"></div></div>'+sel+'</div></div>'
- +'<div class="wg"><div class="wl">'+t('Einheit')+'</div><input class="field wf" id="um" value="'+esc(sh.u)+'" placeholder="'+t('Eigene Einheit')+'"><div class="wrow wu"><div class="wheel'+(rv?' rev':'')+'" id="wu"><div class="sp"></div>';
+ h+='<div class="sp"></div></div>'+sel+'</div><div class="wrow wu" aria-label="'+t('Einheit')+'"><div class="wheel'+(rv?' rev':'')+'" id="wu"><div class="sp"></div>';
  (rv?us.slice().reverse():us).forEach(function(u){h+='<div class="o">'+esc(u)+'</div>'});
- h+='<div class="sp"></div></div>'+sel+'</div></div></div>'
+ h+='<div class="sp"></div></div>'+sel+'</div></div>'
  +'<div class="seg" style="margin-top:.6em"><button class="btn pri big" data-a="qtyok">OK</button><button class="btn" data-a="shclose">'+t('Abbrechen')+'</button></div>';return h}
 function wheelInit(){var q=$('#wq'),u=$('#wu');if(!q||!u||!sh||sh.t!=='qty')return;var us=allUnits(),ui=us.indexOf(sh.u);
  wSet(q,Math.min(99,Math.max(0,Math.round(num(sh.q,0)))));wSet(u,Math.max(0,ui));wheelT=Date.now();[q,u].forEach(function(w){w._last=wIdx(w);wheelMark(w,w._last)})}
