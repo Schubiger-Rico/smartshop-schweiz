@@ -1746,7 +1746,8 @@ function act(a,el){var D=el.dataset,i,it;
  case'dealphoto':{var f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.onchange=function(){if(f.files[0])resize(f.files[0],function(d){ki.img=d;kiDeal()})};f.click();return}
  case'dealclose':dealOpen=null;break;
  case'qty':{if(D.id==='draft')sh={t:'qty',id:'draft',q:draft.q,u:draft.u};else{var qi=findItem(D.id);if(qi)sh={t:'qty',id:qi.id,q:String(qi.qty),u:qi.unit}}break}
- case'qtyok':{var qmv=fval('qm'),pm=/^\s*(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*$/.exec(qmv),umv=fval('um'),qq=Math.min(999,Math.max(0,num(pm?pm[1]:qmv,0))),uu=pm?packU(pm[2],/^×/.test(umv)?'':umv):(/^×/.test(umv)?umv:fixU(umv));rememberUnit(uu);if(sh.id==='draft'){draft.q=String(qq);draft.u=uu}else{var q2=findItem(sh.id);if(q2){q2.qty=qq;q2.unit=uu}}sh=null;break}
+ case'qtyok':{var wq0=$('#wq'),wu0=$('#wu'),qe=$('#qm'),ue=$('#um');if(wq0&&wq0._touched&&qe&&!qe.dataset.typed)qe.value=Math.min(99,Math.max(0,wIdx(wq0)));if(wu0&&wu0._touched&&ue&&!ue.dataset.typed){var aus=allUnits();ue.value=aus[Math.min(aus.length-1,Math.max(0,wIdx(wu0)))]}
+ var qmv=fval('qm'),pm=/^\s*(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*$/.exec(qmv),umv=fval('um'),qq=Math.min(999,Math.max(0,num(pm?pm[1]:qmv,0))),uu=pm?packU(pm[2],/^×/.test(umv)?'':umv):(/^×/.test(umv)?umv:fixU(umv));rememberUnit(uu);if(sh.id==='draft'){draft.q=String(qq);draft.u=uu}else{var q2=findItem(sh.id);if(q2){q2.qty=qq;q2.unit=uu}}sh=null;break}
 case'bkcopy':{var j=JSON.stringify(S),ta=$('#bk');ta.value=j;ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok&&navigator.clipboard)navigator.clipboard.writeText(j).catch(function(){});say(t('Sicherung kopiert. Falls nicht, den markierten Text selbst kopieren.'));return}
  case'bkload':{var tx2=fval('bk').trim(),r2;try{r2=JSON.parse(tx2)}catch(e){}if(!r2||!Array.isArray(r2.items)){say(t('Das ist keine gültige Sicherung.'));return}impData=r2;sh={t:'confirm',title:t('Sicherung laden'),text:t('Die Daten auf diesem Gerät werden durch die Sicherung ersetzt. Fortfahren?'),ok:'doimport'};break}
  case'bakrest':{var bl=bakList()[+D.v];if(!bl)break;impData=bl.d;sh={t:'confirm',title:t('Zwischenkopie wiederherstellen'),text:t('Die Daten werden durch die Kopie vom {0} ersetzt. Fortfahren?',fdt(bl.t)),ok:'doimport'};break}
@@ -1881,8 +1882,12 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){deal
 
 document.addEventListener('scroll',function(e){var w=e.target;if(!w.classList||!w.classList.contains('wheel'))return;var o0=w.querySelector('.o');if(o0){var li=wIdx(w);if(li!==w._last){w._last=li;wheelMark(w,li);if(Date.now()-wheelT>=400)tick()}}if(Date.now()-wheelT<400)return;clearTimeout(w._t);
  w._t=setTimeout(function(){var o=w.querySelector('.o');if(!o)return;var i=wIdx(w);
-  if(w.id==='wq')$('#qm').value=Math.min(99,Math.max(0,i));else{var u=allUnits()[Math.min(allUnits().length-1,Math.max(0,i))];$('#um').value=u}},120)},true);
-document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.wheel .o');if(o){var w=o.parentNode,i=Array.prototype.indexOf.call(w.querySelectorAll('.o'),o);if(wRev(w))i=wN(w)-1-i;wheelT=0;wSet(w,i,true)}});
+  var f0=$(w.id==='wq'?'#qm':'#um');if(!f0||f0.dataset.typed)return;if(w.id==='wq')f0.value=Math.min(99,Math.max(0,i));else{var u=allUnits()[Math.min(allUnits().length-1,Math.max(0,i))];f0.value=u}},120)},true);
+/* Drehrad angefasst: «OK» liest dann den Wert direkt vom Rad (auch wenn es noch nachläuft); Getipptes im Feld hat Vorrang, bis das Rad wieder angefasst wird */
+function wTouch(e){var w=e.target.closest&&e.target.closest('.wheel');if(!w)return;w._touched=true;var f=$(w.id==='wq'?'#qm':'#um');if(f)delete f.dataset.typed}
+['touchstart','pointerdown','wheel'].forEach(function(ev){document.addEventListener(ev,wTouch,{passive:true,capture:true})});
+document.addEventListener('input',function(e){var f=e.target;if(f&&(f.id==='qm'||f.id==='um'))f.dataset.typed='1'},true);
+document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.wheel .o');if(o){var w=o.parentNode;w._touched=true;var w0=w,i=Array.prototype.indexOf.call(w.querySelectorAll('.o'),o);if(wRev(w))i=wN(w)-1-i;wheelT=0;wSet(w,i,true)}});
 /* ===== Start ===== */
 function addStdCats(){var ms=mains(true),ord=ms.length?Math.max.apply(null,ms.map(function(m){return m.sortOrder})):0,ub=cat('m13');
  STD.forEach(function(m,i){var id='m'+i;if(!cat(id))S.cats.push({id:id,name:m[1],parentId:null,icon:m[0],color:null,sortOrder:ub?ub.sortOrder-0.5+i/1000:++ord,custom:false,hidden:false});
