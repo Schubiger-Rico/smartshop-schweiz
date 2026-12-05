@@ -919,3 +919,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
   - Ergänzung: OK-Knopf bleibt, wo er ist.
 - 05.12.: Umgesetzt (go): Titel und Zahl mittig über dem Rad, Zahl gross und grün, Abstand zum Rad; Räder und OK-Knopf unverändert.
 - Wunsch 05.12. (nicht gebaut): Mehr Abstand zwischen dem Block «Menge» und dem Block «Einheit».
+- Wunsch 05.12. (Skizze, nicht gebaut): Oben nebeneinander «Menge» (links) und «Einheit» (rechts), darunter je das Feld (2 | Stk.); Abstand; dann die zwei Räder untereinander auf der Hand-Seite ohne eigene Beschriftung; OK unten wie bisher.
