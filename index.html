@@ -1004,8 +1004,8 @@ function sheetHtml(){if(!sh)return'';var b='';
  return'<div class="sheet'+((S.set.hand||'right')==='right'?' rh':'')+'" data-a="shclose"><div>'+b+'</div></div>'}
 
 function shQty(){var us=allUnits(),hd=S.set.hand||'right',rv=hd==='left',sel='<div class="band"><div class="bsel"></div></div>';
- var h='<h2>'+t('Menge und Einheit')+'</h2><div class="wtop"><label class="wtc"><span class="wl">'+t('Menge')+'</span><input class="field wf" id="qm" inputmode="text" maxlength="9" value="'+esc(sh.q)+'" placeholder="'+t('z. B. 3x500')+'"></label>'
- +'<label class="wtc"><span class="wl">'+t('Einheit')+'</span><input class="field wf" id="um" value="'+esc(sh.u)+'" placeholder="'+t('Eigene')+'"></label></div>'
+ var h='<h2 style="text-align:center">'+t('Menge und Einheit')+'</h2><div class="wtop"><label class="wtc"><input aria-label="'+t('Menge')+'" class="field wf" id="qm" inputmode="text" maxlength="9" value="'+esc(sh.q)+'" placeholder="'+t('z. B. 3x500')+'"></label>'
+ +'<label class="wtc"><input aria-label="'+t('Einheit')+'" class="field wf" id="um" value="'+esc(sh.u)+'" placeholder="'+t('Eigene')+'"></label></div>'
  +'<div class="wheels hz '+hd+'"><div class="wrow wq" aria-label="'+t('Menge')+'"><div class="wheel'+(rv?' rev':'')+'" id="wq"><div class="sp"></div>';
  for(var i=0;i<100;i++){var n=rv?99-i:i;h+='<div class="o">'+n+'</div>'}
  h+='<div class="sp"></div></div>'+sel+'</div><div class="wrow wu" aria-label="'+t('Einheit')+'"><div class="wheel'+(rv?' rev':'')+'" id="wu"><div class="sp"></div>';
