@@ -15,9 +15,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Quicksand:wght@600;700&family=Baloo+2:wght@700;800&display=swap">
 <style>
-:root{--bg:#f2f5f3;--card:#fff;--ink:#14231e;--mute:#5d6e67;--line:#d9e1dd;--red:#c8453b;--yel:#c99a12;--grn:#2e9e57;--acc:#39FF14;--accd:#0a5c00;--onacc:#fff;--fs:18px;--rh:calc(var(--fs)*1.67);--lg:#bff0cc;--dg:#0a5c00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--card:#1a2622;--ink:#e8f0ec;--mute:#93a59d;--line:#6fae86;--red:#e5766d;--yel:#e3b93f;--grn:#5dc783}}
-:root[data-theme="dark"]{--bg:#0f1815;--card:#1a2622;--ink:#e8f0ec;--mute:#93a59d;--line:#6fae86;--red:#e5766d;--yel:#e3b93f;--grn:#5dc783}
+:root{--bg:#f2f5f3;--card:#fff;--ink:#14231e;--mute:#5d6e67;--line:#d9e1dd;--red:#c8453b;--yel:#c99a12;--grn:#2e9e57;--acc:#39FF14;--accd:#0a5c00;--onacc:#fff;--fs:18px;--rh:calc(var(--fs)*1.67);--lg:#bff0cc;--dg:#0a5c00;--lnk:#0a6e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--card:#1a2622;--ink:#e8f0ec;--mute:#93a59d;--line:#6fae86;--red:#e5766d;--yel:#e3b93f;--grn:#5dc783;--lnk:#39FF14}}
+:root[data-theme="dark"]{--bg:#0f1815;--card:#1a2622;--ink:#e8f0ec;--mute:#93a59d;--line:#6fae86;--red:#e5766d;--yel:#e3b93f;--grn:#5dc783;--lnk:#39FF14}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{padding-top:env(safe-area-inset-top,0px)}
@@ -65,7 +65,12 @@ header .stop{}
 .ic{width:var(--rh);height:var(--rh);flex:none;display:inline-grid;place-items:center;background:transparent;border:clamp(1px,calc(var(--rh)*.08),3px) solid var(--dg);border-radius:20%;padding:0;font-size:.95em;line-height:1;cursor:pointer;box-shadow:none;animation:none;color:var(--ink)}
 .card{display:flex;align-items:center;gap:.4em;min-height:var(--rh);padding:.25em .4em .25em .35em;margin-bottom:.4em;background:var(--card);border:1px solid var(--line);border-radius:.7em;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .card.blk{display:block;user-select:text;-webkit-user-select:text;touch-action:auto}
-.card .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.card .nm{flex:1;min-width:0;overflow-wrap:break-word}
+/* Produktzeile: Wörter nie mitten trennen – passt der Name nicht, rücken Menge und Knöpfe in eine zweite Zeile (rechts) */
+.card[data-swk=i]{flex-wrap:wrap;justify-content:flex-end}.card[data-swk=i] .nm{flex:1 1 0;min-width:min-content;max-width:100%}.card[data-swk=i] .q{margin-left:auto}
+/* Grössere Tippfläche für die kleinen Knöpfe in der Zeile (unsichtbar, Aussehen bleibt) */
+.card .btn.sq,.card .ic{position:relative}.card .btn.sq::after,.card .ic::after{content:'';position:absolute;inset:-6px -3px}
+.topbar .btn{position:relative}.topbar .btn::after{content:'';position:absolute;inset:-7px -2px}#hamb::after{content:'';position:absolute;inset:-8px 0 -8px -10px}.topbar:not(.up){padding-top:7px;padding-bottom:7px;margin-top:-7px;margin-bottom:-7px}
 .card .q{color:var(--mute);white-space:nowrap}
 .card.done .nm{color:var(--mute)}
 .fire{font-size:.95em}
@@ -103,7 +108,7 @@ html.compact .card{min-height:0;padding:1px .3em;margin-bottom:.2em;gap:.3em;lin
 .catm{display:flex;gap:.4em;align-items:center}.catpk{display:flex;align-items:center;gap:.6em;width:100%;text-align:left;font:inherit;font-size:1.1em;padding:.35em .6em;margin:.2em 0;border:1px solid var(--line);border-radius:.7em;background:var(--card);color:var(--ink);cursor:pointer}.catpk .ci{font-size:1.4em;line-height:1}.catpk.sub{width:calc(100% - 1.6em);margin-left:1.6em;font-size:1em}.catpk.cur{outline:2px solid var(--acc)}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:.5em;margin:-.2em 0 .5em;flex-wrap:nowrap}.hrow>span{white-space:nowrap;flex:1 1 auto}.topbar.up{flex:0 0 auto;margin:0!important;overflow:visible;align-items:center}
 .btn.sq.dealxb{width:calc(var(--rh)*1.2);height:calc(var(--rh)*1.2);font-size:1.35em;font-weight:700;flex:0 0 auto;margin-left:.4em}
-.btn.sq#hamb{overflow:hidden;min-width:0;width:calc(var(--rh)*.8);font-size:1.5em;font-weight:900;line-height:1;padding:0}
+.btn.sq#hamb{overflow:visible;min-width:0;width:calc(var(--rh)*.8);font-size:1.5em;font-weight:900;line-height:1;padding:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ic{border-color:color-mix(in srgb,var(--acc) 92%,var(--bg))}}:root[data-theme=dark] .ic{border-color:color-mix(in srgb,var(--acc) 92%,var(--bg))}
 .ic.ph{padding:0;overflow:hidden}.ic.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .wheels.hz{display:block;margin:.3em 0}.wheels.hz .wl{font-size:.85em;color:var(--mute);margin:.3em 0 .1em}
@@ -154,7 +159,7 @@ html.bigb{--rh:calc(var(--fs)*2.4)}html.bigb .seg{gap:.6em}html.bigb .card{margi
 .pulse{animation:pu 1.4s 1}
 #toast{position:fixed;left:50%;bottom:calc(1.5em + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5em 1em;border-radius:.7em;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
-a{color:var(--acc)}
+a{color:var(--lnk)}
 details summary{cursor:pointer;padding:.3em 0}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.pulse{animation:none}}
 </style>
@@ -1005,12 +1010,12 @@ function vList(){
  else if((S.set.swipeN||0)<3&&!ax('axNoSw'))h+='<p class="mute small" style="margin:0 0 .4em">'+t('Zum Löschen ein Produkt nach links wischen.')+'</p>';
  function row(i){return card(i)+(dealOpen===i.id?dealPanel(i):'')}
  if(ltab==='food'){var vis=mineI.filter(function(i){return i.urg||curMatch(i)||i.today===ld()}),nh=mineI.length-vis.length;vis.forEach(function(i){h+=row(i)});
-  if(nh)h+='<p class="small mute" style="margin:.3em 0 .6em">🏪 '+t('{0} Produkte warten auf ihren Laden.',nh)+' <button class="chip" data-a="nav" data-v="shops">'+t('Anzeigen')+'</button></p>'}
+  if(nh)h+='<p class="small mute" style="margin:.3em 0 .6em">🏪 '+(nh===1?t('1 Produkt wartet auf seinen Laden.'):t('{0} Produkte warten auf ihren Laden.',nh))+' <button class="chip" data-a="nav" data-v="shops">'+t('Anzeigen')+'</button></p>'}
  else S.types.forEach(function(tp){var l=mineI.filter(function(i){return(typeOf(i.type)?i.type:'sonst')===tp.id});if(!l.length)return;h+='<h3>'+tp.icon+' '+esc(tname(tp))+'</h3>';l.forEach(function(i){h+=row(i)})});
  if(!on('recent'))return h;
  h+='<div class="row" style="border:0;margin-top:1em"><h2 style="margin:0">'+t('Letzte Produkte')+'</h2></div>';
  var rl=recList();
- if(!rl.length)h+='<div class="empty">'+t('Abgehakte Produkte erscheinen hier und lassen sich zurückholen.')+'</div>';
+ if(!rl.length)h+='<p class="small mute" style="margin:.2em 0 .6em">'+t('Abgehakte Produkte erscheinen hier und lassen sich zurückholen.')+'</p>';
  rl.forEach(function(i){h+='<div class="card done"><span class="ic'+(photoOf(i)?' ph':'')+'" style="cursor:default">'+icHtml(i)+'</span><span class="nm">'+esc(i.name)+'</span><span class="q">'+esc(fmt(i))+'</span><button class="btn sq" data-a="back" data-id="'+i.id+'" aria-label="'+t('Wieder auf die Liste holen')+'">↩</button></div>'});
  return h}
 
