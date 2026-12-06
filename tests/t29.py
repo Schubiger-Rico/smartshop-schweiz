@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     c=b.new_context(viewport={'width':390,'height':800});pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{newsSeen:'n17',greet:'off'},items:[{id:'a',name:'Thon',qty:1,unit:'Stk.',stext:'Aligro'}]}))");pg.reload()
-    pg.click('[data-a=shopsel][data-id=draft]')
+    pg.click('#dn');pg.click('[data-a=shopsel][data-id=draft]')
     print('heading','Geschäfte' in pg.inner_text('.sheet'),'old gone','Lebensmittel-Läden' not in pg.inner_text('.sheet'))
     pg.type('#shq','al')
     vis=pg.evaluate("Array.from(document.querySelectorAll('.sheet [data-a=shtog]')).filter(function(e){return e.offsetParent}).map(function(e){return e.textContent})")
