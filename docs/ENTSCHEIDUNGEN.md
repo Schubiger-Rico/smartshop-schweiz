@@ -935,4 +935,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Gebaut 06.12.: Menü-Knopf ⋮ auch in allen anderen Ansichten (Einstellungen usw.) neben «smarter EinkaufsBerater», wenn er sonst allein auf einer Zeile stünde (bisher nur Einkaufsliste).
 - Gebaut 05.12.: Mengen-Rad bei g/ml in 50er-Schritten bis 2000 (NEWS n38, Test t45). Kopf: Untertitel wird bei grosser Schrift kleiner, damit er mit «sEBU» (und ⋮) auf eine Zeile passt.
 - Gebaut 06.12.: Test & Feedback – «✉️ Rückmeldung senden» öffnet eine fertige E-Mail an Rico (mailto, Adresse wie Antwort-Seite), «Text kopieren» bleibt als Rückfall. NEWS n39, Test t46.
-- Wunsch 06.12. (nicht gebaut): Drehräder: grünes Band bis ganz an den Rand (rechte Hand bis rechts, linke Hand bis links), grünes Feld bleibt unter Menge/Einheit – sonst muss man zu weit in die Mitte greifen.
+- Gebaut 06.12.: Drehräder: grünes Band bis ganz an den Rand (rechte Hand bis rechts, linke Hand bis links), grünes Feld bleibt unter Menge/Einheit – sonst muss man zu weit in die Mitte greifen.
