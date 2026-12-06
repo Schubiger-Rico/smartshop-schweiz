@@ -1475,7 +1475,7 @@ SA('Darstellung',[
  ss('look','row:Hinweise wie','Kleine Hinweise wie «Zum Löschen nach links wischen» verschwinden von selbst, wenn du es ein paar Mal gemacht hast.','<b>Wieder anzeigen:</b> Mit diesem Knopf erscheinen sie wieder, zum Beispiel wenn jemand anderes die App benutzt.'),
  ss('look','row:Zeilenhöhe','Zeilenhöhe der Produkte: Kompakt oder Normal.','<b>Kompakt:</b> schmale Zeilen, mehr Produkte auf dem Bildschirm.\n<b>Normal:</b> grössere Zeilen und Knöpfe, gut für grosse Finger oder unterwegs.\n<b>Wenn du oft daneben tippst:</b> Wähle «Normal» oder mache die Schrift grösser.'),
  ss('look','row:Test-Hinweise anzeigen','Gelbe «👷💦 Ist noch im Bau»-Schilder in Bereichen, die noch nicht fertig sind, und das gelbe Schild «Testphase» unter dem Titel (antippen öffnet «Test & Feedback»).','Wofür geeignet: Eingeschaltet weisst du, wo noch gebaut wird. Ausgeschaltet ist die App ruhiger.\nWenn dich die Schilder stören: Schalte sie hier aus.')]);
-SA('Sprache',[ss('lang','#app .seg','Zurzeit gibt es Deutsch. Weitere Sprachen folgen.')]);
+SA('Sprache',[ss('lang','[data-a=lang]','Zurzeit gibt es Deutsch. Weitere Sprachen folgen.')]);
 SA('Favoriten und Letzte Produkte',[
  ss('favs','row:Automatisch Favorit nach','Nach wie vielen Käufen ein Produkt automatisch Favorit wird.'),
  ss('favs','row:Letzte Produkte anzeigen','Wie viele letzte Produkte unter der Liste stehen.'),
@@ -1653,7 +1653,12 @@ function hFind(q){q=hU(norm(q)).replace(/[^a-z0-9éèàç ]+/g,' ').trim();if(q.
  return out.sort(function(a,b){return a[0]-b[0]}).slice(0,lim).map(function(x){return x[1]})}
 var hRes=[];
 function hRender(v){hRes=hFind(v);var b=$('#msres');if(!b)return;b.innerHTML=!norm(v).trim()?'':hRes.length?hRes.map(function(e,i){return'<button class="hres" data-a="hgo" data-i="'+i+'"><span>'+e.ic+'</span><span><b>'+esc(e.ti)+'</b><br><span class="small mute">'+esc(e.wh)+'</span></span></button>'}).join(''):'<p class="small mute" style="margin:.3em">'+t('Nichts gefunden. Versuche ein anderes Wort, zum Beispiel «Laden», «Schrift» oder «Erinnerung». Mit «abstellen» siehst du alles, was sich abschalten lässt.')+'</p>'}
-function hGo(e){var g=e.go;menu=false;more=false;if(g.v==='settings'){view='settings';sub=g.sub||'main'}else if(g.v)view=g.v;if(g.v==='lists'){view='settings';sub='lists'}
+function hGo(e){var g=e.go;menu=false;more=false;
+ /* Ziel ist ausgeblendet (z. B. 🎤 Sprechen aus): zur Einstellung springen, mit der man es einschaltet */
+ var hk=g.sel&&g.v==='list'&&NEED[g.sel],hv=hk&&VEL.filter(function(x){return x[0]===hk})[0];
+ if(hv&&!on(hk)){view='settings';sub='liste';R();window.scrollTo(0,0);say(t('«{0}» ist ausgeblendet. Hier kannst du es einschalten.',t(hv[2])));
+  setTimeout(function(){var cb=$('[data-chk=v_'+hk+']'),el=cb&&(cb.closest('.row')||cb);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('hl','hflash');setTimeout(function(){el.classList.remove('hl','hflash')},3500)}},150);return}
+if(g.v==='settings'){view='settings';sub=g.sub||'main'}else if(g.v)view=g.v;if(g.v==='lists'){view='settings';sub='lists'}
  R();window.scrollTo(0,0);if(g.menu){menu=true;if(g.more)more=true;R()}
  if(g.sel){setTimeout(function(){var el=tourEl(g.sel);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('hl','hflash');setTimeout(function(){el.classList.remove('hl','hflash')},2600)}},120)}}
 function menuHtml(){var m=S.set.mode;return'<div class="menu '+(m==='minimal'?'min':m==='gross'?'big':'')+'"><input class="field" id="msq" placeholder="🔎 '+t('Was suchst du?')+'" autocomplete="off" style="width:100%;margin-bottom:.3em"><div id="msres"></div>'+NAV.filter(function(n){return !(n[0]==='deals'&&S.set.dm==='off')&&!(n[0]==='favs'&&!on('fav'))}).map(navBtn).join('')+'<button data-a="more"><span>⋯</span><span class="ml">'+t('Mehr')+'</span></button>'+(more?MORE.map(navBtn).join(''):'')+'</div>'}
