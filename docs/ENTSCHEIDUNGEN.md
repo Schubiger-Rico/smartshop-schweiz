@@ -947,3 +947,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Rückbau-Punkt 06.12.: Stand vor der neuen Eingabe = Commit b3aa657 (bei Bedarf genau so zurück).
 - Gebaut 06.12.: Offene Eingabe ohne Titel «Produkt eingeben» (war doppelt), Kacheln in 2 Zeilen à 3, «Fertig» als 6. Kachel unten rechts (✓).
 - Gebaut 06.12.: Offene Eingabe niedriger und beim Tippen nach oben geschoben, damit die iPhone-Tastatur keine Kacheln verdeckt.
+- Gebaut 06.12. (go): Rezept auf die Liste ohne KI-Schlüssel: Menü «📋 Zutaten einfügen» – Zutatenliste (PDF, Webseite, Foto mit Live-Text) kopieren, einfügen, sEBU macht pro Zeile ein Produkt mit Menge (EL/TL/Prise ohne Menge), kontrollieren, «＋ auf die Liste». Mehrere Zeilen direkt ins Eingabefeld eingefügt öffnet das Fenster ebenfalls. Mit KI-Schlüssel PDF direkt lesen: nicht gebaut (kostet pro Rezept).
