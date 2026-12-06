@@ -36,15 +36,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .field{height:var(--rh);padding:0 .6em;border:1px solid var(--line);background:var(--card);border-radius:.7em;min-width:0}
 textarea.field{height:8em;padding:.6em;width:100%}
-.addw{margin-bottom:.5em}.addhd,.addtiles,.addw .addb{display:none}
+.addw{margin-bottom:.5em}.addtiles,.addw .addb{display:none}
 .addln{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}.addln .nm{flex:1 1 9em;min-width:0;height:calc(var(--rh)*1.15);font-size:1.05em}.addln .micb{flex:none;height:calc(var(--rh)*1.15);white-space:nowrap}
 .addw.open{background:var(--card);border:2px solid var(--acc);border-radius:1em;padding:.6em;box-shadow:0 8px 22px rgba(0,0,0,.28)}
-.addw.open .addhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5em}.addw.open .addhd b{font-size:1.05em;white-space:nowrap}.addw.open .addln{flex-wrap:nowrap}
+.addw.open .addln{flex-wrap:nowrap}
 .addw.open .micb{display:none}.addw.open .addb{display:inline-flex;height:calc(var(--rh)*1.3);width:calc(var(--rh)*1.3);font-size:1.5em}.addw.open .nm{height:calc(var(--rh)*1.3);font-size:1.2em}
-.addw.open .addtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6em,1fr));gap:.55em;margin-top:.6em}
+.addw.open .addtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin-top:.6em}
 .addtiles .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;width:auto;max-width:none;height:auto;min-height:calc(var(--rh)*2.1);padding:.4em .3em;border-radius:.9em;border:1px solid var(--line);background:var(--bg);box-shadow:0 4px 10px rgba(0,0,0,.22);overflow:hidden}
 .addtiles .tile .ti{font-size:1.5em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.addtiles .tile .tl{font-size:.8em;color:var(--mute);font-weight:600}
-.addtiles .tile img{width:2.2em!important;height:2.2em!important;border-radius:.4em}.addtiles .urgb.on{background:var(--red);color:#fff}.addtiles .urgb.on .tl{color:#fff}
+.addtiles .tile img{width:2.2em!important;height:2.2em!important;border-radius:.4em}.addtiles .qu .ti{font-size:1.15em}.addtiles .addok .ti{color:var(--grn);font-weight:800}.addtiles .urgb.on{background:var(--red);color:#fff}.addtiles .urgb.on .tl{color:#fff}
 .add .qty{width:calc(3ch + 1.6em);text-align:center;padding:0;flex:none}
 .add .un{flex:none}
 .sug{display:flex;gap:.4em;flex-wrap:wrap;margin-bottom:.6em;min-height:0}
@@ -919,7 +919,6 @@ var inOpen=false,dnFocus=false;
 function addRow(real,forceOpen){var has=draft.type||draft.stores.length||draft.stext,id=function(x){return real?' id="'+x+'"':''},op=forceOpen||inOpen;
  var tl=function(inner,lbl){return inner.replace('>📸<input','><span class="ti">📸</span><input').replace(/^<(button|label) class="/,'<$1 class="tile ').replace(/<\/(button|label)>$/,'<span class="tl">'+lbl+'</span></$1>')};
  return'<div class="add addw'+(op?' open':'')+'">'
-  +'<div class="addhd"><b>'+t('Produkt eingeben')+'</b><button class="btn" data-a="addclose">'+t('Fertig')+'</button></div>'
   +'<div class="addln">'+(on('voice')?'<button class="btn big'+(real?' micb':'')+'" data-a="voice" aria-label="'+t('Sprache')+'">🎤 '+t('Sprechen')+'</button>':'')
   +'<input class="field nm"'+id('dn')+' placeholder="'+t('Produkt eingeben')+'" value="'+(real?esc(draft.n):'')+'" autocomplete="off" enterkeyhint="done"'+(real?'':' tabindex="-1"')+'>'
   +'<button class="btn pri sq addb" data-a="add" aria-label="'+t('Hinzufügen')+'">＋</button></div>'
@@ -930,6 +929,7 @@ function addRow(real,forceOpen){var has=draft.type||draft.stores.length||draft.s
   +(on('shop')?tl('<button class="btn sq" data-a="shopsel" data-id="draft" aria-label="'+t('Wo kaufst du das?')+'"><span class="ti" style="'+(has?'':'opacity:.45')+'">'+shopLbl()+'</span></button>',t('Laden')):'')
   +(on('photo')?tl(phLabel('photodraft','draft',real&&draft.photo,real?' phb':''),t('Foto')):'')
   +(on('urg')?tl('<button class="btn sq urgb'+(real&&draft.urg?' on':'')+'" data-a="urgtog" data-id="draft" aria-label="'+t('Dringend')+'"><span class="ti">❗</span></button>',t('Dringend')):'')
+  +tl('<button class="btn sq addok" data-a="addclose" aria-label="'+t('Fertig')+'"><span class="ti">✓</span></button>',t('Fertig'))
   +'</div></div>'}
 function vList(){
  var h=newsBanner()+shareBanner()+banner()+locBanner()+remBanner()+typBanner()+openBanner()+alarm()+shopBar()+askBar(),nMore=S.items.filter(function(i){return i.type}).length,has=draft.type||draft.stores.length||draft.stext;
