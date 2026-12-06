@@ -736,6 +736,17 @@ function parseRecipe(tx){var out=[];
   if(!r)return;
   (q?[r]:r.split(/\s+(?:und|&)\s+/)).forEach(function(n){n=n.trim();if(n&&!out.some(function(o){return o.n.toLowerCase()===n.toLowerCase()}))out.push({n:n.charAt(0).toUpperCase()+n.slice(1),q:q,u:u})})});
  return out}
+/* Zwischenablage lesen: reiner Text, sonst formatierter Text (HTML) aus PDF/Webseite */
+function htmlTxt(h){var d=document.createElement('div');d.innerHTML=String(h).replace(/<(br|\/p|\/li|\/div|\/tr|\/h\d)[^>]*>/gi,'$&\n');return(d.textContent||'').replace(/\u00a0/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
+function clipText(cb){var cl=navigator.clipboard;if(!cl){cb('');return}
+ function viaRead(){if(!cl.readText){cb('');return}cl.readText().then(function(x){cb((x||'').trim())}).catch(function(){cb('')})}
+ if(!cl.read){viaRead();return}
+ cl.read().then(function(items){var img=false,jobs=[];(items||[]).forEach(function(it){var ty=it.types||[];if(ty.some(function(x){return/^image\//.test(x)}))img=true;
+   if(ty.indexOf('text/plain')>-1)jobs.push(it.getType('text/plain').then(function(b){return b.text()}));
+   else if(ty.indexOf('text/html')>-1)jobs.push(it.getType('text/html').then(function(b){return b.text()}).then(htmlTxt));
+   else if(ty.indexOf('text/uri-list')>-1)jobs.push(it.getType('text/uri-list').then(function(b){return b.text()}))});
+  if(!jobs.length){if(img){cb('',true);return}viaRead();return}
+  Promise.all(jobs).then(function(r){var x=r.join('\n').trim();if(x)cb(x);else viaRead()}).catch(viaRead)}).catch(viaRead)}
 function pasteOpen(tx){sh={t:'voice',st:'paste',src:'paste',tx:tx||''};if(tx){sh.l=parseRecipe(tx);sh.st='done'}R()}
 var rec=null;
 function voiceStart(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;sh={t:'voice',st:SR?'hear':'none'};R();if(!SR)return;
@@ -1704,7 +1715,7 @@ function act(a,el){var D=el.dataset,i,it;
  case'paste':menu=false;pasteOpen();return;
  case'pastego':{var ptx=fval('pastetx');if(!ptx.trim()){say(t('Bitte zuerst eine Zutatenliste einfügen.'));return}pasteOpen(ptx);return}
  case'pasteedit':sh.st='paste';R();return;
- case'pasteclip':navigator.clipboard.readText().then(function(x){var ta=$('#pastetx');if(!x){say(t('Die Zwischenablage ist leer. Kopiere zuerst die Zutaten im Rezept.'));return}if(sh&&sh.src==='paste')sh.tx=x;if(ta)ta.value=x;else R()}).catch(function(){var ta=$('#pastetx');if(ta)ta.focus();say(t('Einfügen nicht erlaubt – tippe lange ins Feld und wähle «Einsetzen».'))});return;
+ case'pasteclip':clipText(function(x,img){var ta=$('#pastetx');if(!x){if(ta)ta.focus();say(t(img?'In der Zwischenablage ist ein Bild, kein Text. Markiere im Rezept den Text und kopiere ihn.':'sEBU findet keinen Text in der Zwischenablage. Tippe lange ins Feld und wähle «Einsetzen».'));return}if(sh&&sh.src==='paste')sh.tx=x;if(ta)ta.value=x;else R()});return;
  case'vdel':if(sh&&sh.l){sh.l.splice(+D.v,1)}break;
  case'voiceadd':{var vl=(sh&&sh.l||[]).filter(function(x){return String(x.n).trim()});sh=null;vl.forEach(function(x){addItem(x.n,x.q,x.u)});say(t('{0} Produkte hinzugefügt.',vl.length));break}
  case'fsdn':case'fsup':S.set.fs=Math.max(10,Math.min(40,(+S.set.fs||18)+(a==='fsup'?1:-1)));break;
@@ -1909,7 +1920,7 @@ document.addEventListener('focusin',function(e){if(e.target.id==='dq'||e.target.
  if(e.target.id==='dn'&&!tour)setTimeout(addScroll,350)});
 /* Eingabe offen: Bereich nach oben schieben, damit die Tastatur keine Kacheln verdeckt */
 function addScroll(){var w=$('.addw.open');if(!w||document.activeElement!==$('#dn'))return;var y=w.getBoundingClientRect().top+window.scrollY-6;if(Math.abs(y-window.scrollY)>4)window.scrollTo(0,Math.max(0,y))}
-document.addEventListener('paste',function(e){if(e.target&&e.target.id==='dn'&&e.clipboardData){var px=e.clipboardData.getData('text')||'';if(/\n.*\S/.test(px.trim())){e.preventDefault();var d0=$('#dn');if(d0)d0.blur();pasteOpen(px);return}}
+document.addEventListener('paste',function(e){if(e.target&&e.target.id==='dn'&&e.clipboardData){var px=e.clipboardData.getData('text')||'';if(!px.trim()){var ph=e.clipboardData.getData('text/html');if(ph)px=htmlTxt(ph)}if(/\n.*\S/.test(px.trim())){e.preventDefault();var d0=$('#dn');if(d0)d0.blur();pasteOpen(px);return}}
  if(view!=='cards'||!e.clipboardData)return;var fs=e.clipboardData.files;for(var i=0;i<(fs?fs.length:0);i++)if(/^image\//.test(fs[i].type)){e.preventDefault();cardDraft.name=fval('cdn');cardDraft.store=fval('cds');cardImg(fs[i]);return}});
 document.addEventListener('change',function(e){var t0=e.target,D=t0.dataset||{},k=D.chg;
  if(k==='photodraft'||k==='photoitem'){var pf=t0.files&&t0.files[0];if(!pf)return;shrinkPhoto(pf,function(u){S.photos=S.photos||{};
