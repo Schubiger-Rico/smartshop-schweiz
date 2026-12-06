@@ -27,7 +27,7 @@ h1{font-size:1.3em;line-height:1.1}h2{font-size:1.15em;margin:1.2em 0 .5em}h3{fo
 header{display:flex;align-items:center;justify-content:space-between;position:relative;margin-bottom:.6em;gap:.5em}
 button,input,select,textarea{font:inherit;color:inherit}
 .brand{font-size:1.6em;color:#39FF14;-webkit-text-stroke:.09em #0a5c00;paint-order:stroke fill;font-weight:800;font-style:italic;letter-spacing:.02em;font-family:"Baloo 2","Trebuchet MS",Quicksand,sans-serif}
-.ttl{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.5em}.ttl.hup{flex:1}.hupb{margin-left:auto;align-self:center}.hrow.hgone{display:none}.sub{font:italic 700 .95em "Baloo 2","Trebuchet MS",Quicksand,sans-serif;color:var(--dg);display:inline}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub{color:#39FF14}}:root[data-theme=dark] .sub{color:#39FF14}
+.ttl{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.5em}.ttl.hup{flex:1}.hupb{margin-left:auto;align-self:center}.hrow.hgone{height:0;min-height:0;margin:0;overflow:visible}.sub{font:italic 700 .95em "Baloo 2","Trebuchet MS",Quicksand,sans-serif;color:var(--dg);display:inline}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub{color:#39FF14}}:root[data-theme=dark] .sub{color:#39FF14}
 .btn{min-height:var(--rh);min-width:var(--rh);padding:0 .8em;border:1px solid var(--line);background:var(--card);border-radius:.7em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.3em}
 .btn.sq{width:var(--rh);height:var(--rh);padding:0;flex:none}
 .btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--accd)}
@@ -1581,7 +1581,7 @@ function head(){return'<header><div class="ttl"><div class="brand">sEBU</div><sp
 function subFit(){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.querySelector('.brand');if(!sb||!br)return;sb.style.fontSize='';
  var low=function(){return sb.offsetTop>br.offsetTop+br.offsetHeight/2};if(!low())return;
  for(var f=.85;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!low())return}sb.style.fontSize=''}
-function barUp(){var tb=$('.topbar'),hr=$('.hrow');if(view!=='list'||!tb||!hr)return;var mk=document.createElement('span');mk.style.display='none';tb.parentNode.insertBefore(mk,tb);
+function barUp(){var tb=$('.topbar'),hr=$('.hrow');if(!hr)return;if(view!=='list'||!tb){hambUp(hr);return}var mk=document.createElement('span');mk.style.display='none';tb.parentNode.insertBefore(mk,tb);
  hr.insertBefore(tb,hr.lastElementChild);tb.classList.add('up');
  if(hr.scrollWidth>hr.clientWidth+1){tb.classList.remove('up');mk.parentNode.insertBefore(tb,mk);hambUp(hr)}mk.parentNode.removeChild(mk)}
 function hambUp(hr){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.querySelector('.brand'),hw=hr.lastElementChild;if(!sb||!br||!hw||!hw.querySelector('#hamb'))return;

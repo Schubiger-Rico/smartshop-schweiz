@@ -932,5 +932,5 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Gebaut 05.12.: Sicherung als Datei (Einstellungen → Daten und Datenschutz: «💾 Als Datei speichern», «📂 Aus Datei laden»), ohne KI-Schlüssel, gratis. NEWS n37, Führung, Test t44.
 - Gebaut 05.12.: Einstellungen → Einkaufsliste: «⚡ Schnellstart-Knopf» ganz oben (auch in der Führung zuerst).
 - Fehler behoben 05.12. (2.): Verschieben ging auf dem iPhone weiterhin nicht – Safari brach das Ziehen ab (Seite scrollte, pointercancel). Jetzt Touch-Ereignisse mit preventDefault; t43 prüft auch den Abbruch.
-- Wunsch 05.12. (nicht gebaut): Menü-Knopf ⋮ auch in allen anderen Ansichten (Einstellungen usw.) neben «smarter EinkaufsBerater», wenn er sonst allein auf einer Zeile stünde (bisher nur Einkaufsliste).
+- Gebaut 06.12.: Menü-Knopf ⋮ auch in allen anderen Ansichten (Einstellungen usw.) neben «smarter EinkaufsBerater», wenn er sonst allein auf einer Zeile stünde (bisher nur Einkaufsliste).
 - Gebaut 05.12.: Mengen-Rad bei g/ml in 50er-Schritten bis 2000 (NEWS n38, Test t45). Kopf: Untertitel wird bei grosser Schrift kleiner, damit er mit «sEBU» (und ⋮) auf eine Zeile passt.
