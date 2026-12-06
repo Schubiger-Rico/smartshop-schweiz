@@ -958,3 +958,12 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
 - Behoben 06.12.: Hilfe-Suche alle 125 Treffer durchgeprüft. Behoben: Menü-Punkte unter «Mehr» (Ratgeber, Anlässe, Premium-KI, Test und Feedback) öffnen jetzt «Mehr»; Zeilen mit Symbol vorne (👋 Begrüssung, ⚡ Schnellstart-Knopf) werden gefunden; Verlauf (`#histh`) und Kategorie ausblenden (`[data-a=hide]`) markiert; bedingte Knöpfe (🅿️, 💳, ⚡, 🧱) springen zur zugehörigen Einstellung mit Hinweis (`HCOND`, `needOk`); Ziel nicht vorhanden → Hinweis «erscheint erst, wenn es gebraucht wird» (`hFlash`); Suchwörter «Sortierung», «Tour», «Anleitung» finden jetzt etwas (`HSYN`).
 - Behoben 06.12.: Banner «Für andere Läden noch» war gequetscht (Text ein Wort pro Zeile neben den Knöpfen). Jetzt Text oben in voller Breite mit ✕, Knöpfe 🧭/🔕 darunter (`.remban`).
 - Erstellt 06.12.: Instagram-Reel (29 s, 1080×1920, ohne Musik): Sprechen, Rezept, Laden erkennen, Aktionen, Teilen, Kundenkarten, Schluss mit QR-Code. Aufnahmen per Playwright, Film aus HTML-Animation (nicht im Repo).
+
+### Gewünscht, noch nicht gebaut – UX-Prüfung 06.12.2026
+Geprüft: Liste, Eingabe, Menü, Einstellungen, Favoriten, Geschäfte, Aktionen, Kundenkarten; iPhone 13, Schrift 18 und 26 (Tippflächen, Kontrast, Schriftgrösse, Umbruch). Wartet auf Ricos Entscheid.
+1. **Tippflächen in der Liste zu klein:** ❗, Produkt-Symbol, 🔥, ☆, ✓ sind bei Schrift 18 nur 21×21 px (Apple empfiehlt 44×44), Kopf-Knöpfe 🛒📍🔄📷 30×30, ⋮ 24×30. Vorschlag: unsichtbar grössere Tippfläche (Rand um das Symbol), Aussehen bleibt gleich.
+2. **Wort mitten getrennt bei grosser Schrift:** Schrift 26, dringendes Produkt «Tomaten» → «Tom/aten». Vorschlag: Namen nur zwischen Wörtern umbrechen, sonst kürzen mit «…».
+3. **Händler-Links unter Aktionen schwer lesbar:** Neon-Grün auf Weiss (Kontrast 1.4:1, nötig 4.5:1). Vorschlag: dunkelgrüne Schrift (#0a5c00) wie der Titel-Rand.
+4. **Grammatik:** «1 Produkte warten auf ihren Laden» → «1 Produkt wartet auf seinen Laden».
+5. **Leere Box «Letzte Produkte»** nimmt bei neuer Liste viel Platz. Vorschlag: nur Überschrift mit einer Zeile Hinweis.
+In Ordnung: keine waagrechte Verschiebung (Seite passt in die Breite), Schrift überall ≥13 px, übrige Texte genug Kontrast.
