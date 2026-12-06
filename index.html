@@ -1019,7 +1019,7 @@ function vFavs(){
  var h='<h2>'+t('Favoriten')+'</h2>';
  if(!S.favs.length)h+='<div class="empty">'+t('Noch keine Favoriten. Markiere Produkte mit ☆. Automatisch entstehen Favoriten nach {0} Käufen (einstellbar).',S.set.favAfter==='off'?'–':S.set.favAfter)+'</div>';
  S.favs.slice().sort(function(a,b){return abc(a.name,b.name)}).forEach(function(i){h+='<div class="card"><span class="ic'+(photoOf(i)?' ph':'')+'" style="cursor:default">'+icHtml(i)+'</span><span class="nm">'+esc(i.name)+'</span><span class="q">'+esc(fmt(i))+'</span><button class="btn pri" data-a="favadd" data-id="'+i.id+'">＋ '+t('Liste')+'</button><button class="btn sq" data-a="favdel" data-id="'+i.id+'" aria-label="'+t('Entfernen')+'">✕</button></div>'});
- h+='<div class="row" style="border:0;margin-top:1em"><h2 style="margin:0">'+t('Verlauf')+'</h2>'+(S.hist.length?'<button class="btn" data-a="clearh">'+t('Alles leeren')+'</button>':'')+'</div>';
+ h+='<div class="row" id="histh" style="border:0;margin-top:1em"><h2 style="margin:0">'+t('Verlauf')+'</h2>'+(S.hist.length?'<button class="btn" data-a="clearh">'+t('Alles leeren')+'</button>':'')+'</div>';
  if(!S.hist.length)h+='<div class="empty">'+t('Der Verlauf füllt sich, sobald du Produkte abhakst.')+'</div>';
  else h+='<p class="mute small" style="margin:0 0 .4em">'+t('Antippen zum Bearbeiten, nach links wischen zum Löschen.')+'</p>';
  S.hist.slice(0,100).forEach(function(i){h+='<div class="card done" data-sw="'+i.id+'" data-swk="h"><span class="ic'+(photoOf(i)?' ph':'')+'" style="cursor:default">'+icHtml(i)+'</span><span class="nm" data-a="hedit" data-id="'+i.id+'">'+esc(i.name)+'</span><span class="q small">'+esc(fmt(i))+' · '+esc(new Date(i.date).toLocaleDateString('de-CH'))+(i.store?' · '+esc(i.store):'')+'</span></div>'});
@@ -1418,7 +1418,7 @@ AREAS.push(['Kategorien',[
  st('settings','[data-ccol]','Farbe: Tippe auf den Farbpunkt und wähle frei eine Farbe für die Kategorie.','Die Farbe erscheint als Streifen links an jedem Produkt dieser Kategorie. Unterkategorien nehmen die Farbe der Hauptkategorie, ausser du gibst ihnen eine eigene.\nWenn du keine Farben willst: Einstellungen → Einkaufsliste → «Kategorie-Farben» ausschalten.',{sub:'cats'}),
  st('settings','[data-ren]','Namen lassen sich direkt ändern, auch bei Standard-Kategorien.',0,{sub:'cats'}),
  st('settings','[data-a=mainadd]','Hier legst du eigene Hauptkategorien an. Unterkategorien gibt es bei jeder Kategorie.',0,{sub:'cats'}),
- st('settings','.ordrow .btn:last-child','Standard-Kategorien blendest du aus, eigene löschst du. Dann fragt die App, wohin die Produkte gehen.',0,{sub:'cats'})]]);
+ st('settings','.ordrow [data-a=hide]','Standard-Kategorien blendest du aus, eigene löschst du. Dann fragt die App, wohin die Produkte gehen.',0,{sub:'cats'})]]);
 AREAS.push(['Aktionen',[
  st('deals','[data-a=dealphoto]','Fotografiere ein Aktionsschild. Die App liest es, du bestätigst, erst dann wird es gespeichert.','Die Zahlen prüfst du selbst. Gespeichert wird nichts ohne deine Bestätigung.'),
  st('deals','#dlinks','Aktionen der Händler: Ein Tipp auf Migros, Coop, Denner, Aldi, Lidl, Volg, Spar, Aligro oder Otto\'s öffnet deren aktuelle Aktionen im Internet.','Gratis und ohne Konto. Die Suche führt zur offiziellen Aktionsseite.\n<b>Wenn es nicht klappt:</b> Internetverbindung prüfen. Öffnet sich nichts, den Link etwas länger gedrückt halten und «Öffnen» wählen.'),
@@ -1430,7 +1430,7 @@ AREAS.push(['Läden',[
  st('list','[data-a=shopsel][data-id=draft]','Ein Produkt einem Laden zuordnen: Tippe auf 🏪, wenn du es aufschreibst.','Du kannst mehrere Läden wählen oder von Hand einen Namen schreiben, zum Beispiel für Kleider.')]]);
 AREAS.push(['Favoriten und Verlauf',[
  st('favs','#app h2','Favoriten holst du mit einem Tipp auf die Liste.'),
- st('favs','#app h2:nth-of-type(2)','Im Verlauf steht alles, was du abgehakt hast. Antippen bearbeitet, nach links wischen löscht.'),
+ st('favs','#histh','Im Verlauf steht alles, was du abgehakt hast. Antippen bearbeitet, nach links wischen löscht.'),
  st('favs','#app','Favoriten entstehen auch automatisch. Wie oft, stellst du in den Einstellungen ein.')]]);
 AREAS.push(['Filialen',[
  st('settings','select[data-chg=gps]','Hier schaltest du die Filialerkennung ein: Aus, Nachfragen oder Automatisch.','Die Erkennung läuft nur beim Öffnen der App oder mit 🔄. Dein Standort wird nicht gespeichert. Während eines Einkaufs schlägt die App keinen anderen Laden vor, erst wenn du den Einkauf beendest. Wenn es nicht klappt: Prüfe, ob der Standort für Safari erlaubt ist, und tippe auf 🔄.',{sub:'gps'}),
@@ -1528,14 +1528,15 @@ var OOPS=['Hoppla, hier noch nicht. Tippe auf das leuchtende Feld.','Netter Vers
 var OOPS2=['Wieder daneben! Das Leuchtende, mein Freund, das Leuchtende.','Soll ich dir eine Taschenlampe leihen?','Dein Finger hat einen eigenen Kopf, oder?','Das Feld leuchtet doch extra für dich. Sei nett zu ihm.','Noch einmal daneben, und die Tomate wird beleidigt.','Du tippst wie ein Profi, nur leider ins Nichts.','Die Brotscheibe schüttelt den Kopf.','Ich glaube, du machst das mit Absicht.','Die App seufzt leise. Leuchtendes Feld, bitte!','Treffer verfehlt. Versenkt wurde: nichts.','Hier ist kein Schatz vergraben. Nur das Leuchten.','Das war jetzt wirklich frech von deinem Finger.'];
 var ENDS=['Einkaufs-Profi','Listen-Legende','Meister der Regale','Rabatt-Jäger*in'],oopsN=0,lastOops=-1;
 var NEED={'.recb':'recipe','#catb':'cat','.card[data-swk=i] .ic':'cat','.card [data-fire]':'fire','.card [data-a=fav]':'fav','#shopbtn':'bar','[data-a=gpsrefresh]':'bar','.camb':'cam','row:Letzte Produkte':'recent','[data-a=shopsel][data-id=draft]':'shop','.menu [data-v=favs]':'fav','.navb':'nav','#noloc':'','.tilego':'axtiles','.cardb':'cardb','.parkb':'parkb','.qkb':'quick','.phb':'photo','.micb':'voice','#remh':'remind','[data-ccol]':'catcol','[data-a=urgtog][data-id=draft]':'urg'};
-function tourSteps(w){return tourSteps0(w).filter(function(s){var n=s.v==='favs'?'fav':NEED[s.sel];return !n||(n==='parkb'?!!(S.set.park&&(cur||S.shop)):n==='cardb'?!!cardFor():n==='axtiles'?ax('axTiles'):n==='quick'?!!quickNav():n==='lists'?S.lists&&S.lists.length>1:n==='cam'?on('cam')||on('scan'):on(n))})}
+function needOk(n){return !n||(n==='parkb'?!!(S.set.park&&(cur||S.shop)):n==='cardb'?!!cardFor():n==='axtiles'?ax('axTiles'):n==='quick'?!!quickNav():n==='lists'?S.lists&&S.lists.length>1:n==='cam'?on('cam')||on('scan'):on(n))}
+function tourSteps(w){return tourSteps0(w).filter(function(s){return needOk(s.v==='favs'?'fav':NEED[s.sel])})}
 function tourSteps0(w){var A=AREAS;if(w&&typeof w==='object')return w.steps||[];
  if(w==='all')return[].concat.apply([],A.map(function(a){return a[1]}));
  if(w==='app')return[].concat.apply([],A.filter(function(a){return !a[2]}).map(function(a){return a[1]}));
  if(w==='set')return[].concat.apply([],A.filter(function(a){return a[2]}).map(function(a){return a[1]}));
  return A[+w][1]}
 var LIMORE=['#remoth','#remh','#parkh'];
-function tourEl(sel){if(!sel)return null;if(sel.indexOf('row:')===0){var l=t(sel.slice(4)),rs=Array.prototype.slice.call(document.querySelectorAll('#app .row'));for(var i=0;i<rs.length;i++){var f=rs[i].firstElementChild;if(f&&f.textContent.trim().indexOf(l)===0)return rs[i]}return null}var e0=$(sel);if(!e0&&LIMORE.indexOf(sel)>-1&&!liMore){liMore=true;R();e0=$(sel)}if(e0&&e0.closest&&e0.closest('.addw')&&!e0.offsetParent){inOpen=!inOpen;R();e0=$(sel)}return e0}
+function tourEl(sel){if(!sel)return null;if(sel.indexOf('row:')===0){var l=t(sel.slice(4)),rs=Array.prototype.slice.call(document.querySelectorAll('#app .row'));for(var i=0;i<rs.length;i++){var f=rs[i].firstElementChild;var ft=f&&f.textContent.trim();if(ft&&(ft.indexOf(l)===0||ft.replace(/^[^A-Za-zÄÖÜäöü«]+/,'').indexOf(l)===0))return rs[i]}return null}var e0=$(sel);if(!e0&&LIMORE.indexOf(sel)>-1&&!liMore){liMore=true;R();e0=$(sel)}if(e0&&e0.closest&&e0.closest('.addw')&&!e0.offsetParent){inOpen=!inOpen;R();e0=$(sel)}return e0}
 function tourStart(w,i){tour={w:w,steps:tourSteps(w),i:i||0,more:false};oopsN=0;
  if(!S.items.length){S.items.push({id:'tour',name:t('Beispiel Milch'),qty:1,unit:'lt',fire:false,cat:'m1',sub:'m1s0',why:'',tour:true})}
  menu=false;sh=null;tourShow()}
@@ -1636,13 +1637,13 @@ function hIndex(){if(HIDX)return HIDX;var r=[];
  NAV.concat(MORE).forEach(function(n){r.push({ic:n[1],ti:t(n[2]),wh:t('Menü'),go:{v:n[0]},k:norm(t(n[2]))})});
  SUBS.forEach(function(x){r.push({ic:x[1],ti:t(x[2]),wh:t('Einstellungen'),go:{v:'settings',sub:x[0]},k:norm(t(x[2]))})});
  AREAS.forEach(function(a){(a[1]||[]).forEach(function(st0){if(!st0||!st0.x||st0.sel==='#msq')return;var sv=st0.v==='settings',sb=sv&&SUBS.filter(function(x){return x[0]===st0.sub})[0];
-  r.push({ic:sv?'⚙️':'🧭',ti:hTitle(st0.x),wh:sv?t('Einstellungen')+(sb?' › '+t(sb[2]):''):t(a[0]),go:{v:st0.v,sub:st0.sub,sel:st0.sel,menu:st0.menu},k:norm(t(a[0])+' '+hStrip(t(st0.x))+' '+hStrip(t(st0.m||'')))})})});
+  r.push({ic:sv?'⚙️':'🧭',ti:hTitle(st0.x),wh:sv?t('Einstellungen')+(sb?' › '+t(sb[2]):''):t(a[0]),go:{v:st0.v,sub:st0.sub,sel:st0.sel,menu:st0.menu,more:st0.more},k:norm(t(a[0])+' '+hStrip(t(st0.x))+' '+hStrip(t(st0.m||'')))})})});
  return HIDX=r}
 function hU(x){return String(x).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u')}
 var HSTOP=' wie wo was kann ich man mich mir du die der das den dem ein eine einen einem und oder mit von fur bei im in am an auf zu ist sind gibt es bitte mal noch ganz soll will mochte wird geht finde finden suche suchen '.split(' '),
  HACT='abstellen ausstellen ausschalten abschalten deaktivieren weg wegmachen ausblenden verstecken stoppen stopp aus einstellen einschalten anstellen aktivieren anschalten andern ein'.split(' ');
 function hFind(q){q=hU(norm(q)).replace(/[^a-z0-9éèàç ]+/g,' ').trim();if(q.length<2)return[];var all=q.split(/\s+/),ws=all.filter(function(w){return w&&HSTOP.indexOf(w)<0&&HACT.indexOf(w)<0}),act=all.some(function(w){return HACT.indexOf(w)>-1}),seen={},out=[],lim=8;
- var HSYN={schriftgross:'textgross',schriftgrosse:'textgross',buchstabengross:'textgross',dunkelmodus:'dunkel',nachtmodus:'dunkel',darkmode:'dunkel',design:'dunkel',ton:'klick',vibration:'vibr',laut:'klick',spruch:'spruch',spruche:'spruch',witze:'witz'};
+ var HSYN={schriftgross:'textgross',schriftgrosse:'textgross',buchstabengross:'textgross',dunkelmodus:'dunkel',nachtmodus:'dunkel',darkmode:'dunkel',design:'dunkel',ton:'klick',vibration:'vibr',laut:'klick',spruch:'spruch',spruche:'spruch',witze:'witz',sortierung:'sortier',sortieren:'sortier',reihenfolge:'reihenfolg',tour:'fuhrung',anleitung:'fuhrung'};
  ws=ws.map(function(w){w=HSYN[w]||w;return w.length>5?w.replace(/(en|er|e|n|s)$/,''):w});
  if(!ws.length){if(!act)return[];lim=40}
  hIndex().forEach(function(e){var k=' '+hU(e.k).replace(/[^a-z0-9éèàç]+/g,' ');
@@ -1653,14 +1654,22 @@ function hFind(q){q=hU(norm(q)).replace(/[^a-z0-9éèàç ]+/g,' ').trim();if(q.
  return out.sort(function(a,b){return a[0]-b[0]}).slice(0,lim).map(function(x){return x[1]})}
 var hRes=[];
 function hRender(v){hRes=hFind(v);var b=$('#msres');if(!b)return;b.innerHTML=!norm(v).trim()?'':hRes.length?hRes.map(function(e,i){return'<button class="hres" data-a="hgo" data-i="'+i+'"><span>'+e.ic+'</span><span><b>'+esc(e.ti)+'</b><br><span class="small mute">'+esc(e.wh)+'</span></span></button>'}).join(''):'<p class="small mute" style="margin:.3em">'+t('Nichts gefunden. Versuche ein anderes Wort, zum Beispiel «Laden», «Schrift» oder «Erinnerung». Mit «abstellen» siehst du alles, was sich abschalten lässt.')+'</p>'}
+/* Ziele, die nur unter Bedingungen erscheinen: dorthin springen, wo man sie einstellt */
+var HCOND={parkb:['settings','liste','#parkh','🅿️ erscheint oben, wenn ein Laden erkannt ist oder ein Einkauf läuft. Hier wählst du deine Park-App.'],
+ cardb:['cards','','','💳 erscheint oben, wenn du in einem Laden bist, zu dem du eine Kundenkarte gespeichert hast. Hier legst du Karten an.'],
+ quick:['settings','liste','row:Schnellstart-Knopf','⚡ Der Schnellstart-Knopf ist aus. Hier wählst du, was er öffnen soll.'],
+ axtiles:['settings','easy','[data-chk=axTiles]','🧱 «Produkt wählen» erscheint mit «Grosse Kacheln statt Tippen». Hier schaltest du es ein.']};
+function hFlash(sel,ms){setTimeout(function(){var el=tourEl(sel);if(el){if(el.matches&&el.matches('input')&&el.closest('.row'))el=el.closest('.row');el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('hl','hflash');setTimeout(function(){el.classList.remove('hl','hflash')},ms||2600)}else if(sel.indexOf('.menu')<0)say(t('Das erscheint erst, wenn es gebraucht wird – zum Beispiel, wenn Einträge vorhanden sind.'))},150)}
 function hGo(e){var g=e.go;menu=false;more=false;
+ var hc=g.sel&&NEED[g.sel],hd=hc&&HCOND[hc];
+ if(hd&&!needOk(hc)){view=hd[0];sub=hd[1]||'main';R();window.scrollTo(0,0);say(t(hd[3]));if(hd[2])hFlash(hd[2],3500);return}
  /* Ziel ist ausgeblendet (z. B. 🎤 Sprechen aus): zur Einstellung springen, mit der man es einschaltet */
  var hk=g.sel&&g.v==='list'&&NEED[g.sel],hv=hk&&VEL.filter(function(x){return x[0]===hk})[0];
  if(hv&&!on(hk)){view='settings';sub='liste';R();window.scrollTo(0,0);say(t('«{0}» ist ausgeblendet. Hier kannst du es einschalten.',t(hv[2])));
   setTimeout(function(){var cb=$('[data-chk=v_'+hk+']'),el=cb&&(cb.closest('.row')||cb);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('hl','hflash');setTimeout(function(){el.classList.remove('hl','hflash')},3500)}},150);return}
 if(g.v==='settings'){view='settings';sub=g.sub||'main'}else if(g.v)view=g.v;if(g.v==='lists'){view='settings';sub='lists'}
  R();window.scrollTo(0,0);if(g.menu){menu=true;if(g.more)more=true;R()}
- if(g.sel){setTimeout(function(){var el=tourEl(g.sel);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('hl','hflash');setTimeout(function(){el.classList.remove('hl','hflash')},2600)}},120)}}
+ if(g.sel)hFlash(g.sel)}
 function menuHtml(){var m=S.set.mode;return'<div class="menu '+(m==='minimal'?'min':m==='gross'?'big':'')+'"><input class="field" id="msq" placeholder="🔎 '+t('Was suchst du?')+'" autocomplete="off" style="width:100%;margin-bottom:.3em"><div id="msres"></div>'+NAV.filter(function(n){return !(n[0]==='deals'&&S.set.dm==='off')&&!(n[0]==='favs'&&!on('fav'))}).map(navBtn).join('')+'<button data-a="more"><span>⋯</span><span class="ml">'+t('Mehr')+'</span></button>'+(more?MORE.map(navBtn).join(''):'')+'</div>'}
 function head(){return'<header><div class="ttl"><div class="brand">sEBU</div><span class="sub">'+t('smarter EinkaufsBerater')+'</span></div>'+(S.shop?cardBtn()+parkBtn()+'<button class="btn stop" data-a="shopend" aria-label="'+t('Einkauf beenden')+'">⏹ '+esc(S.shop.store)+'</button>':'')+'</header>'+(S.set.testBan!==false?'<div class="tph"><button class="tbadge" data-a="nav" data-v="test">'+t('Testphase')+'</button></div>':'')+'<div class="hrow"><span class="mute"></span>'+greetHtml()+'<div style="position:relative"><button class="btn sq" data-a="menu" id="hamb" aria-label="'+t('Menü')+'">⋮</button>'+(menu?menuHtml():'')+'</div></div>'}
 /* 4 Knöpfe neben «Hallo …», wenn Platz; sonst bleiben sie in eigener Zeile */
