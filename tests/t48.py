@@ -40,4 +40,9 @@ with sync_playwright() as p:
     pg.click('[data-a=pasteclip]');pg.wait_for_timeout(300);print('html clip',repr(pg.input_value('#pastetx')))
     pg.evaluate('''()=>{navigator.clipboard.read=function(){return Promise.resolve([{types:['image/png'],getType:function(){}}])}}''')
     pg.fill('#pastetx','');pg.click('[data-a=pasteclip]');pg.wait_for_timeout(300);print('image hint',pg.locator('text=ein Bild, kein Text').count())
+    # Einsetzen ins Textfeld: RTF und leere Zwischenablage
+    pg.fill('#pastetx','');pg.evaluate('''()=>{var d=document.querySelector('#pastetx');var dt=new DataTransfer();dt.setData('text/rtf','{\\\\rtf1\\\\ansi{\\\\fonttbl\\\\f0 Helvetica;}\\\\f0 15g Butter\\\\par 25g Schalotte\\\\par}');d.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}))}''')
+    print('rtf paste',repr(pg.input_value('#pastetx')))
+    pg.fill('#pastetx','');pg.evaluate('''()=>{var d=document.querySelector('#pastetx');var dt=new DataTransfer();dt.setData('application/x-recipe','x');d.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}))}''')
+    pg.wait_for_timeout(100);print('no text hint',pg.locator('text=kein lesbarer Text').count())
     print(errs)
