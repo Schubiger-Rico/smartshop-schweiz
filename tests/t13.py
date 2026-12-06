@@ -15,9 +15,10 @@ with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':800})
     c.route('https://test-default-rtdb.firebaseio.com/**',fb);c.route('https://world.openfoodfacts.org/**',off)
     pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{fbUrl:'https://test-default-rtdb.firebaseio.com'}}))");pg.reload()
+    pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{greet:'off',fbUrl:'https://test-default-rtdb.firebaseio.com'}}))");pg.reload()
     # Rückgängig
     for n in ['Brot','Käse']:pg.fill('#dn',n);pg.click('[data-a=add]')
+    pg.wait_for_timeout(500)
     print('before',[i['name'] for i in st(pg)['items']])
     box=pg.locator('.card[data-swk=i]').first.bounding_box();y=box['y']+box['height']/2
     pg.mouse.move(box['x']+box['width']-20,y);pg.mouse.down();pg.mouse.move(box['x']+20,y,steps=8);pg.mouse.up();pg.wait_for_timeout(500)

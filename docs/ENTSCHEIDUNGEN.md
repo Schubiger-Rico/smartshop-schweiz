@@ -946,3 +946,4 @@ Stand heute: 1 gebaut; 2 teilweise (Aktionen, aber ohne echte Datenquelle); 3 te
   - Ergänzung 06.12.: Am Anfang nur zwei Dinge: «🎤 Sprechen» und «Produkt eingeben» (Feld). Erst danach erscheinen die passenden Knöpfe (Sprechen → bestehendes Sprach-Fenster; Produkt → grosser Eingabe-Bereich mit Kacheln). Vorschlag: Eingabe-Bereich bleibt nach dem Hinzufügen offen, «Fertig» schliesst.
 - Rückbau-Punkt 06.12.: Stand vor der neuen Eingabe = Commit b3aa657 (bei Bedarf genau so zurück).
 - Gebaut 06.12.: Offene Eingabe ohne Titel «Produkt eingeben» (war doppelt), Kacheln in 2 Zeilen à 3, «Fertig» als 6. Kachel unten rechts (✓).
+- Gebaut 06.12.: Offene Eingabe niedriger und beim Tippen nach oben geschoben, damit die iPhone-Tastatur keine Kacheln verdeckt.
