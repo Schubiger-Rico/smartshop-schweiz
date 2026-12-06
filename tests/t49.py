@@ -30,7 +30,7 @@ with sync_playwright() as p:
     else:c.add_init_script(MOCK)
     pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{greet:'off',news:false}}))");pg.reload()
-    pg.click('#hamb');pg.click('.menu [data-a=paste]');print('real' if REAL else 'mock','button',pg.locator('#ocrb').count())
+    pg.click('.recb');print('real' if REAL else 'mock','button',pg.locator('#ocrb').count())
     pg.set_input_files('#ocrb input',img);pg.wait_for_timeout(300);print('reading shown',pg.locator('#ocrst').count()>0 or pg.locator('input[data-f=n]').count()>0)
     pg.wait_for_selector('input[data-f=n]',timeout=120000)
     l=pg.evaluate("Array.from(document.querySelectorAll('input[data-f=n]')).map(function(e){var i=e.dataset.vi;return e.value+'|'+document.querySelector('input[data-vi=\"'+i+'\"][data-f=q]').value+'|'+document.querySelector('input[data-vi=\"'+i+'\"][data-f=u]').value})")

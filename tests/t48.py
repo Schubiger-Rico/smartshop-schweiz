@@ -18,7 +18,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();errs=[]
     c=b.new_context(**p.devices['iPhone 13']);pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{greet:'off',news:false}}))");pg.reload()
-    pg.click('#hamb');pg.click('.menu [data-a=paste]');print('sheet',pg.locator('#pastetx').count())
+    pg.click('.recb');print('sheet',pg.locator('#pastetx').count())
     pg.click('[data-a=pastego]');print('empty stays',pg.locator('#pastetx').count())
     pg.fill('#pastetx',REZ);pg.click('[data-a=pastego]')
     l=pg.evaluate("Array.from(document.querySelectorAll('input[data-f=n]')).map(function(e){var i=e.dataset.vi;return e.value+'|'+document.querySelector('input[data-vi=\"'+i+'\"][data-f=q]').value+'|'+document.querySelector('input[data-vi=\"'+i+'\"][data-f=u]').value})")
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(200);print('paste sheet',pg.locator('input[data-f=n]').count(),pg.input_value('input[data-vi="0"][data-f=n]'),pg.input_value('input[data-vi="1"][data-f=n]'),pg.input_value('input[data-vi="0"][data-f=q]'),pg.input_value('input[data-vi="0"][data-f=u]'))
     # Text bleibt beim Neuzeichnen (z. B. Ladenerkennung nach Rückkehr)
     pg.mouse.click(5,5);pg.wait_for_timeout(200)
-    pg.click('#hamb');pg.click('.menu [data-a=paste]');pg.fill('#pastetx','Butter\nMehl');pg.evaluate("window.scrollTo(0,0)")
+    pg.click('.recb');pg.fill('#pastetx','Butter\nMehl');pg.evaluate("window.scrollTo(0,0)")
     pg.evaluate("var b=document.createElement('button');b.dataset.a='ltab';b.dataset.v='food';b.id='zzb';document.querySelector('.sheet').appendChild(b)");pg.click('#zzb');pg.wait_for_timeout(200);print('redrawn',pg.locator('#zzb').count()==0)
     print('kept after redraw',repr(pg.input_value('#pastetx')))
     # Knopf «Einfügen»: Zwischenablage nur mit formatiertem Text (HTML, wie aus einem PDF)
