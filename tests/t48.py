@@ -30,4 +30,9 @@ with sync_playwright() as p:
     # mehrere Zeilen direkt ins Feld einfügen
     pg.click('#dn');pg.evaluate("t=>{var d=document.querySelector('#dn');var dt=new DataTransfer();dt.setData('text/plain',t);d.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}))}","Butter 250 g\n2 Zitronen")
     pg.wait_for_timeout(200);print('paste sheet',pg.locator('input[data-f=n]').count(),pg.input_value('input[data-vi="0"][data-f=n]'),pg.input_value('input[data-vi="1"][data-f=n]'),pg.input_value('input[data-vi="0"][data-f=q]'),pg.input_value('input[data-vi="0"][data-f=u]'))
+    # Text bleibt beim Neuzeichnen (z. B. Ladenerkennung nach Rückkehr)
+    pg.mouse.click(5,5);pg.wait_for_timeout(200)
+    pg.click('#hamb');pg.click('.menu [data-a=paste]');pg.fill('#pastetx','Butter\nMehl');pg.evaluate("window.scrollTo(0,0)")
+    pg.evaluate("var b=document.createElement('button');b.dataset.a='ltab';b.dataset.v='food';b.id='zzb';document.querySelector('.sheet').appendChild(b)");pg.click('#zzb');pg.wait_for_timeout(200);print('redrawn',pg.locator('#zzb').count()==0)
+    print('kept after redraw',repr(pg.input_value('#pastetx')))
     print(errs)

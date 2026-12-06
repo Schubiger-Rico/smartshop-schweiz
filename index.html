@@ -1704,7 +1704,7 @@ function act(a,el){var D=el.dataset,i,it;
  case'paste':menu=false;pasteOpen();return;
  case'pastego':{var ptx=fval('pastetx');if(!ptx.trim()){say(t('Bitte zuerst eine Zutatenliste einfügen.'));return}pasteOpen(ptx);return}
  case'pasteedit':sh.st='paste';R();return;
- case'pasteclip':navigator.clipboard.readText().then(function(x){var ta=$('#pastetx');if(ta&&x){ta.value=x;sh.tx=x}}).catch(function(){say(t('Einfügen nicht erlaubt – tippe lange ins Feld und wähle «Einsetzen».'))});return;
+ case'pasteclip':navigator.clipboard.readText().then(function(x){var ta=$('#pastetx');if(!x){say(t('Die Zwischenablage ist leer. Kopiere zuerst die Zutaten im Rezept.'));return}if(sh&&sh.src==='paste')sh.tx=x;if(ta)ta.value=x;else R()}).catch(function(){var ta=$('#pastetx');if(ta)ta.focus();say(t('Einfügen nicht erlaubt – tippe lange ins Feld und wähle «Einsetzen».'))});return;
  case'vdel':if(sh&&sh.l){sh.l.splice(+D.v,1)}break;
  case'voiceadd':{var vl=(sh&&sh.l||[]).filter(function(x){return String(x.n).trim()});sh=null;vl.forEach(function(x){addItem(x.n,x.q,x.u)});say(t('{0} Produkte hinzugefügt.',vl.length));break}
  case'fsdn':case'fsup':S.set.fs=Math.max(10,Math.min(40,(+S.set.fs||18)+(a==='fsup'?1:-1)));break;
@@ -1985,7 +1985,7 @@ document.addEventListener('scroll',function(e){var w=e.target;if(!w.classList||!
 /* Drehrad angefasst: «OK» liest dann den Wert direkt vom Rad (auch wenn es noch nachläuft); Getipptes im Feld hat Vorrang, bis das Rad wieder angefasst wird */
 function wTouch(e){var w=e.target.closest&&e.target.closest('.wheel');if(!w)return;w._touched=true;var f=$(w.id==='wq'?'#qm':'#um');if(f)delete f.dataset.typed}
 ['touchstart','pointerdown','wheel'].forEach(function(ev){document.addEventListener(ev,wTouch,{passive:true,capture:true})});
-document.addEventListener('input',function(e){var f=e.target;if(f&&(f.id==='qm'||f.id==='um'))f.dataset.typed='1';if(f&&f.id==='um')qRebuild(f.value.trim())},true);
+document.addEventListener('input',function(e){var f=e.target;if(f&&f.id==='pastetx'&&sh&&sh.src==='paste')sh.tx=f.value;if(f&&(f.id==='qm'||f.id==='um'))f.dataset.typed='1';if(f&&f.id==='um')qRebuild(f.value.trim())},true);
 document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.wheel .o');if(o){var w=o.parentNode;w._touched=true;var w0=w,i=Array.prototype.indexOf.call(w.querySelectorAll('.o'),o);if(wRev(w))i=wN(w)-1-i;wheelT=0;wSet(w,i,true)}});
 /* ===== Start ===== */
 function addStdCats(){var ms=mains(true),ord=ms.length?Math.max.apply(null,ms.map(function(m){return m.sortOrder})):0,ub=cat('m13');
