@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-07",
  "deals": [
   {
    "chain": "Otto's",
@@ -1860,6 +1860,486 @@
    "unit": "lt",
    "from": "2026-12-03",
    "to": "2026-12-09"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Meridol Zahnpasta 2×75 ml",
+   "price": 7.25,
+   "normal": 10.4,
+   "qty": 150,
+   "unit": "ml",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Meridol Zahnpasta Sanftes Weiss 2×75 ml",
+   "price": 7.8,
+   "normal": 11.2,
+   "qty": 150,
+   "unit": "ml",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Meridol Zahnbürsten Duo-Pack",
+   "price": 5.95,
+   "normal": 8.6,
+   "qty": 2,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Meridol Mundspülung 2×400 ml",
+   "price": 9.95,
+   "normal": 13.9,
+   "qty": 800,
+   "unit": "ml",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Brillance Coloration",
+   "price": 5.95,
+   "normal": 8.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Duschdas Duschmittel 3×225 ml",
+   "price": 3.75,
+   "normal": 7.5,
+   "qty": 675,
+   "unit": "ml",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Carefree Slipeinlagen",
+   "price": 3.6,
+   "normal": 4.8,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "The Pink Stuff Bodenreinigungstücher 20 Stk.",
+   "price": 3.5,
+   "normal": 4.7,
+   "qty": 20,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "The Pink Stuff Reinigungstücher 72 Stk.",
+   "price": 3.5,
+   "normal": 4.9,
+   "qty": 72,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "WC Frisch Reiniger 2×750 ml",
+   "price": 4.95,
+   "normal": 7.9,
+   "qty": 1.5,
+   "unit": "lt",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "WC Frisch Einhänger 4×50 g",
+   "price": 7.95,
+   "normal": 14.0,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Woolite Feinwaschmittel 2×3 l",
+   "price": 19.95,
+   "normal": 35.8,
+   "qty": 6,
+   "unit": "lt",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Woolite Color Protection Tücher 3×12",
+   "price": 9.95,
+   "normal": 23.85,
+   "qty": 36,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Comfort Weichspüler 80 WG",
+   "price": 5.95,
+   "normal": 12.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gerber L'Original Fondue 2×800 g",
+   "price": 19.95,
+   "normal": 29.9,
+   "qty": 1.6,
+   "unit": "kg",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gerber Moitié-Moitié Fondue 800 g",
+   "price": 13.5,
+   "normal": 15.95,
+   "qty": 800,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gerber Fondue Microwave 200 g",
+   "price": 4.25,
+   "normal": 4.95,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Barilla Emiliane Tagliatelle oder Fettuccine 500 g",
+   "price": 3.45,
+   "normal": 4.95,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Barilla Sauce Napoletana oder Basilico 3×400 g",
+   "price": 5.95,
+   "normal": 10.5,
+   "qty": 1.2,
+   "unit": "kg",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Barilla Teigwaren Collezione 10×500 g",
+   "price": 14.95,
+   "normal": 28.65,
+   "qty": 5,
+   "unit": "kg",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Mulino Bianco Baiocchi Pistacchio 168 g",
+   "price": 2.75,
+   "normal": 3.95,
+   "qty": 168,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Incarom Original 2×400 g",
+   "price": 11.95,
+   "normal": 18.8,
+   "qty": 800,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Chicco d'Oro Kaffee Bohnen Tradition 1 kg",
+   "price": 13.95,
+   "normal": 19.9,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Kambly Les Ficelles 2×100 g",
+   "price": 5.95,
+   "normal": 7.9,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Knoppers 24×25 g",
+   "price": 6.95,
+   "normal": 9.9,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Valser Mineralwasser prickelnd 6×1,5 l",
+   "price": 3.95,
+   "normal": 6.95,
+   "qty": 9,
+   "unit": "lt",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Red Bull Original oder Sugarfree 24×25 cl",
+   "price": 23.95,
+   "normal": 40.8,
+   "qty": 6,
+   "unit": "lt",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "American Tourister Koffer",
+   "price": 109.0,
+   "normal": 150.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Samsonite Koffer",
+   "price": 109.0,
+   "normal": 209.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Birra Moretti Bier 24×33 cl",
+   "price": 20.95,
+   "normal": 39.6,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gaultier Le Mâle EdT 125 ml",
+   "price": 69.9,
+   "normal": 139.0,
+   "qty": 125,
+   "unit": "ml",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Coca-Cola Classic, Zero oder Vanilla 24×33 cl",
+   "price": 12.95,
+   "normal": 26.0,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Toblerone Schokolade 5×100 g",
+   "price": 8.95,
+   "normal": 16.5,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lindt Lindor Kugeln 600 g",
+   "price": 17.95,
+   "normal": 31.9,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Le Dragon Jasmin-Reis 10 kg",
+   "price": 16.95,
+   "normal": 25.9,
+   "qty": 10,
+   "unit": "kg",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tempo Toilettenpapier 30 Rollen",
+   "price": 16.95,
+   "normal": 35.0,
+   "qty": 30,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tempo Toilettenpapier Classic 30 Rollen",
+   "price": 16.95,
+   "normal": 34.5,
+   "qty": 30,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tempo Toilettenpapier Deluxe 24 Rollen",
+   "price": 16.95,
+   "normal": 30.65,
+   "qty": 24,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tempo Feuchttücher 4×42 Stk.",
+   "price": 6.95,
+   "normal": 13.2,
+   "qty": 168,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tempo Taschentücher 56er-Pack",
+   "price": 8.95,
+   "normal": 16.2,
+   "qty": 56,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tempo Taschentücher Box 3×100",
+   "price": 6.95,
+   "normal": 13.05,
+   "qty": 300,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Oral-B Aufsteckbürsten Pro Precision Clean 8 Stk.",
+   "price": 23.95,
+   "normal": 39.9,
+   "qty": 8,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ausziehtisch Pamela",
+   "price": 299.0,
+   "normal": 549.0,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lenor Waschmittel Pods 2×38 WG",
+   "price": 23.95,
+   "normal": 53.2,
+   "qty": 76,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lenor Waschmittel flüssig 100 WG",
+   "price": 23.95,
+   "normal": 52.5,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Selected femme Sweatshirt Tenny",
+   "price": 34.95,
+   "normal": 69.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Calvin Klein Boxershorts 3er-Pack",
+   "price": 39.95,
+   "normal": 49.95,
+   "qty": 3,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tom Tailor Strickjacke",
+   "price": 49.95,
+   "normal": 89.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-07",
+   "to": "2026-12-19"
   }
  ]
 }
