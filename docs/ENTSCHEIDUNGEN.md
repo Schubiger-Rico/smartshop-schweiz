@@ -977,4 +977,5 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 ### Gewünscht, noch nicht gebaut – Ketten für andere Länder (07.12.2026)
 - Wunsch Rico: Geschäftsketten auch für andere Länder (Europa, USA, Kanada). Standard bleibt Schweiz.
 - Heute: eine feste Liste `CHB` mit 46 Schweizer Ketten.
-- Offen: Wie wird das Land gewählt (Einstellung, automatisch per Standort oder beides)? Welche Länder genau (alle EU-Länder oder die wichtigsten)?
+- Entscheid Rico: automatisch nach Standort. In Deutschland erscheinen die deutschen Ketten (nicht nur die Schweizer). Zu Hause bzw. ohne Standort gilt die Schweiz.
+- Offen: wie viele Ketten pro Land.
