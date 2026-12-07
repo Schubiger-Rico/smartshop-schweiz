@@ -973,3 +973,8 @@ In Ordnung: keine waagrechte Verschiebung (Seite passt in die Breite), Schrift �
 Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Cookies, keine persönlichen Daten), Zählskript nur auf GitHub Pages (nicht bei file://), abschaltbar unter Einstellungen → Daten («Anonym mitzählen», Standard an), Satz zur Erklärung. Wartet auf den GoatCounter-Code von Rico (Konto legt Rico selbst an, z. B. sebu.goatcounter.com).
 - **Gebaut 07.12.:** `gcCount()` meldet einmal pro Tag und Gerät `https://sebu.goatcounter.com/count?p=/app` (Bild-Anfrage, kein fremdes Skript, nichts Persönliches), nicht bei file://, Schalter «📊 Anonym mitzählen» unter Einstellungen → Daten (`S.set.stats`, Standard an, `S.set.statDay`). Einstellungen-Führung + NEWS n43, Test t51. Code `GC='sebu'` – Rico muss das GoatCounter-Konto mit genau diesem Code anlegen (sonst Code in `GC` ändern).
 - 07.12.: GoatCounter-Konto «sebu» angelegt (sebu.goatcounter.com), Zähler aktiv. Der Hinweis «No data received / add JavaScript» dort ist zu ignorieren – sEBU zählt per Bild-Anfrage, die Meldung verschwindet mit dem ersten Besuch.
+
+### Gewünscht, noch nicht gebaut – Ketten für andere Länder (07.12.2026)
+- Wunsch Rico: Geschäftsketten auch für andere Länder (Europa, USA, Kanada). Standard bleibt Schweiz.
+- Heute: eine feste Liste `CHB` mit 46 Schweizer Ketten.
+- Offen: Wie wird das Land gewählt (Einstellung, automatisch per Standort oder beides)? Welche Länder genau (alle EU-Länder oder die wichtigsten)?
