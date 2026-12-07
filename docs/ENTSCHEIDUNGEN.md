@@ -974,8 +974,10 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - **Gebaut 07.12.:** `gcCount()` meldet einmal pro Tag und Gerät `https://sebu.goatcounter.com/count?p=/app` (Bild-Anfrage, kein fremdes Skript, nichts Persönliches), nicht bei file://, Schalter «📊 Anonym mitzählen» unter Einstellungen → Daten (`S.set.stats`, Standard an, `S.set.statDay`). Einstellungen-Führung + NEWS n43, Test t51. Code `GC='sebu'` – Rico muss das GoatCounter-Konto mit genau diesem Code anlegen (sonst Code in `GC` ändern).
 - 07.12.: GoatCounter-Konto «sebu» angelegt (sebu.goatcounter.com), Zähler aktiv. Der Hinweis «No data received / add JavaScript» dort ist zu ignorieren – sEBU zählt per Bild-Anfrage, die Meldung verschwindet mit dem ersten Besuch.
 
-### Gewünscht, noch nicht gebaut – Ketten für andere Länder (07.12.2026)
+### Gebaut – Ketten für andere Länder (07.12.2026)
 - Wunsch Rico: Geschäftsketten auch für andere Länder (Europa, USA, Kanada). Standard bleibt Schweiz.
 - Heute: eine feste Liste `CHB` mit 46 Schweizer Ketten.
 - Entscheid Rico: automatisch nach Standort. In Deutschland erscheinen die deutschen Ketten (nicht nur die Schweizer). Zu Hause bzw. ohne Standort gilt die Schweiz.
-- Offen: wie viele Ketten pro Land.
+- Entscheid: 15–20 grösste Ketten pro Land (Lebensmittel, Drogerie, Baumarkt, Elektronik).
+- Gebaut: `CTRY` mit 30 Ländern (DE, AT, FR, IT, NL, BE, LU, ES, PT, GB, IE, DK, SE, NO, FI, IS, PL, CZ, SK, HU, SI, HR, GR, RO, BG, EE, LV, LT, US, CA); Liechtenstein = Schweiz. Land kommt aus derselben Overpass-Abfrage (`is_in` → Land mit `ISO3166-1`, `ctrySet`, `S.set.ctryDet`), Hinweis beim Wechsel. Im Ausland: Ketten des Landes plus Schweizer Ketten. Einstellung «🌍 Land der Ketten» unter Filialen (`S.set.ctry`: auto/fest). Kurze Kettennamen (≤3 Buchstaben, z. B. ICA, BM) nur als ganzes Wort erkannt. NEWS n44, Tour, Test t52.
+- Grenzen: Griechische/Bulgarische Läden mit Namen nur in eigener Schrift werden evtl. nicht erkannt. Kleinstaaten (Malta, Zypern, Andorra …) fehlen.
