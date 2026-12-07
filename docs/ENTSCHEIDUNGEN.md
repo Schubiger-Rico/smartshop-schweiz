@@ -971,3 +971,4 @@ In Ordnung: keine waagrechte Verschiebung (Seite passt in die Breite), Schrift �
 
 ### Gewünscht 07.12.2026 – Besucherzähler («go» erteilt)
 Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Cookies, keine persönlichen Daten), Zählskript nur auf GitHub Pages (nicht bei file://), abschaltbar unter Einstellungen → Daten («Anonym mitzählen», Standard an), Satz zur Erklärung. Wartet auf den GoatCounter-Code von Rico (Konto legt Rico selbst an, z. B. sebu.goatcounter.com).
+- **Gebaut 07.12.:** `gcCount()` meldet einmal pro Tag und Gerät `https://sebu.goatcounter.com/count?p=/app` (Bild-Anfrage, kein fremdes Skript, nichts Persönliches), nicht bei file://, Schalter «📊 Anonym mitzählen» unter Einstellungen → Daten (`S.set.stats`, Standard an, `S.set.statDay`). Einstellungen-Führung + NEWS n43, Test t51. Code `GC='sebu'` – Rico muss das GoatCounter-Konto mit genau diesem Code anlegen (sonst Code in `GC` ändern).
