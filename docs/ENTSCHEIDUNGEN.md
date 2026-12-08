@@ -990,4 +990,4 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Wunsch Rico: ganze App auf Englisch, Französisch, Portugiesisch.
 - Stand: Übersetzungstabelle `T` und `t()` sind vorhanden (ca. 700 Texte), Sprachwahl zeigt andere Sprachen als «bald verfügbar».
 - Aufwand: Oberfläche + Führung + Neuheiten + Sprüche gut machbar. Schwierig: Produkterkennung (Kategorien-Stichwörter, Symbole, Sprach- und Rezept-Erkennung) ist auf Deutsch gebaut und bräuchte eigene Wortlisten je Sprache.
-- Offen: Umfang (zuerst nur Oberfläche oder auch Produkterkennung).
+- Offen: Umfang (zuerst nur Oberfläche oder auch Produkterkennung). Rico 08.12.: «Warten» – zurückgestellt.
