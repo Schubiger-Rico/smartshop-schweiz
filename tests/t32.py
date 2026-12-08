@@ -12,5 +12,8 @@ with sync_playwright() as p:
     pg.fill('#msq','');pg.type('#msq','Schrift');pg.click('#msres .hres >> nth=0');pg.wait_for_timeout(500)
     print('went to',pg.inner_text('h2'),'highlight',pg.locator('.hl').count())
     pg.screenshot(path='/tmp/claude-0/shots/s38.png')
+    pg.click('#hamb')
+    for q in ['speichern','abspeichern','backup']:
+        pg.fill('#msq','');pg.type('#msq',q);pg.wait_for_timeout(200);print(q,'→ Sicherung zuerst:','Sicherung' in pg.locator('#msres .hres').first.inner_text())
     c.close();b.close()
 print(errs)

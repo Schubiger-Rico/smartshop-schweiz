@@ -1693,12 +1693,13 @@ var HSTOP=' wie wo was kann ich man mich mir du die der das den dem ein eine ein
 function hFind(q){q=hU(norm(q)).replace(/[^a-z0-9éèàç ]+/g,' ').trim();if(q.length<2)return[];var all=q.split(/\s+/),ws=all.filter(function(w){return w&&HSTOP.indexOf(w)<0&&HACT.indexOf(w)<0}),act=all.some(function(w){return HACT.indexOf(w)>-1}),seen={},out=[],lim=8;
  var HSYN={schriftgross:'textgross',schriftgrosse:'textgross',buchstabengross:'textgross',dunkelmodus:'dunkel',nachtmodus:'dunkel',darkmode:'dunkel',design:'dunkel',ton:'klick',vibration:'vibr',laut:'klick',spruch:'spruch',spruche:'spruch',witze:'witz',sortierung:'sortier',sortieren:'sortier',reihenfolge:'reihenfolg',tour:'fuhrung',anleitung:'fuhrung'};
  ws=ws.map(function(w){w=HSYN[w]||w;return w.length>5?w.replace(/(en|er|e|n|s)$/,''):w});
+ var HALT={speicher:['sicher','backup'],sicher:['speicher','backup'],sicherung:['speicher','backup'],backup:['sicher','speicher'],datensicherung:['sicher','backup'],abspeicher:['sicher','speicher']};
  if(!ws.length){if(!act)return[];lim=40}
  hIndex().forEach(function(e){var k=' '+hU(e.k).replace(/[^a-z0-9éèàç]+/g,' ');
-  if(ws.length){if(!ws.every(function(w){return k.indexOf(' '+w)>-1||k.indexOf(w)>-1}))return}
+  if(ws.length){if(!ws.every(function(w){return[w].concat(HALT[w]||[]).some(function(v){return k.indexOf(v)>-1})}))return}
   else if(!(e.go.v==='settings'&&e.go.sel&&/ ausschalt| abschalt| aus | aus$| abstell| ausblend| wenn es (stort|nervt)/.test(k)))return;
   var key=e.ti+'|'+e.wh;if(seen[key])return;seen[key]=1;
-  var sc=(ws.length&&hU(norm(e.ti)).indexOf(ws[0])>-1?0:1)+(e.go.sel?0:0.5)+(act&&e.go.v==='settings'?-0.3:0);out.push([sc,e])});
+  var tn=hU(norm(e.ti)),sc=(ws.length&&[ws[0]].concat(HALT[ws[0]]||[]).some(function(v){return tn.indexOf(v)>-1})?0:1)+(ws.some(function(w){return HALT[w]})&&/sicher/.test(tn)?-1:0)+(e.go.sel?0:0.5)+(act&&e.go.v==='settings'?-0.3:0);out.push([sc,e])});
  return out.sort(function(a,b){return a[0]-b[0]}).slice(0,lim).map(function(x){return x[1]})}
 var hRes=[];
 function hRender(v){hRes=hFind(v);var b=$('#msres');if(!b)return;b.innerHTML=!norm(v).trim()?'':hRes.length?hRes.map(function(e,i){return'<button class="hres" data-a="hgo" data-i="'+i+'"><span>'+e.ic+'</span><span><b>'+esc(e.ti)+'</b><br><span class="small mute">'+esc(e.wh)+'</span></span></button>'}).join(''):'<p class="small mute" style="margin:.3em">'+t('Nichts gefunden. Versuche ein anderes Wort, zum Beispiel «Laden», «Schrift» oder «Erinnerung». Mit «abstellen» siehst du alles, was sich abschalten lässt.')+'</p>'}
@@ -1938,7 +1939,7 @@ case'bkcopy':{var j=JSON.stringify(S),ta=$('#bk');ta.value=j;ta.select();var ok=
  case'bakcloud':cloudBak(true,function(ok,m){say(ok?t('Gesichert.'):t('Sicherung fehlgeschlagen.')+' '+(m||t('Prüfe die Datenbank-Adresse unter «Liste teilen».')));R()});return;
  case'bakget':{var bc=fval('bkc').trim();if(!bc||!fbSet()){say(t('Code eingeben und unter «Liste teilen» die Datenbank-Adresse eintragen.'));return}
   fetch(bakUrl(bc)).then(function(r){return r.json()}).then(function(j){var d=null;try{d=JSON.parse(j.j)}catch(e){}if(!d||!Array.isArray(d.items)){say(t('Keine Sicherung zu diesem Code gefunden.'));return}impData=d;sh={t:'confirm',title:t('Sicherung holen'),text:t('Die Daten auf diesem Gerät werden durch die Sicherung vom {0} ersetzt. Fortfahren?',fdt(j.t)),ok:'doimport'};R()}).catch(function(){say(t('Keine Verbindung. Prüfe das Internet.'))});return}
- case'doimport':{snap(true);var dd=DEF();Object.keys(dd).forEach(function(k){if(k==='set'||k==='learn'||k==='ob')dd[k]=Object.assign(dd[k],impData[k]||{});else if(impData[k]!==undefined)dd[k]=impData[k]});S=dd;impData=null;sh=null;view='list';sub='main';say(t('Sicherung geladen.'));break}
+ case'doimport':{snap(true);var myDev=S.share&&S.share.dev,dd=DEF();Object.keys(dd).forEach(function(k){if(k==='set'||k==='learn'||k==='ob')dd[k]=Object.assign(dd[k],impData[k]||{});else if(impData[k]!==undefined)dd[k]=impData[k]});S=dd;S.share=S.share||{};S.share.dev=myDev||uid();impData=null;sh=null;view='list';sub='main';say(t('Sicherung geladen.'));break}
  case'gpsrefresh':needGeo(function(){declined={};say(t('Suche Filiale …'));gpsDetect(true)});return;
  case'ltab':ltab=D.v;break;
  case'other':showOther=!showOther;break;
