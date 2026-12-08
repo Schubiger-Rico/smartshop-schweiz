@@ -985,3 +985,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - 08.12.: Hilfe-Suche: «speichern», «abspeichern», «Backup» finden jetzt die Sicherung (Wortalternativen `HALT` in `hFind`, Sicherung zuerst). Wunsch Rico: «Speichern und Sicherung ist gleich».
 - 08.12.: Sicherung laden: Teilen-Verknüpfung (Listen-Code, Datenbank-Adresse) bleibt erhalten, aber das Gerät behält seine eigene Kennung (`S.share.dev` in `doimport`), damit zwei Handys mit derselben Sicherung sich nicht verwechseln. Entscheid Rico «Ja, so machen, go». Test t53.
 - 08.12.: Aldi-Prospekt 10.–16.12.26 eingetragen: 37 Aktionen mit Vergleichspreis (Weihnachtsdeals 10.–12.12. und 14.–16.12., Superdeals 10.–16.12., «Aktionen ab Mo 14.12.» bis 16.12. angenommen). Dauerhaftes Sortiment und Preise ohne Vergleich weggelassen. Unsicher gelesen: Grana Padano Vergleichspreis 3.69.
+
+### Gewünscht, noch nicht gebaut – Übersetzung (08.12.2026)
+- Wunsch Rico: ganze App auf Englisch, Französisch, Portugiesisch.
+- Stand: Übersetzungstabelle `T` und `t()` sind vorhanden (ca. 700 Texte), Sprachwahl zeigt andere Sprachen als «bald verfügbar».
+- Aufwand: Oberfläche + Führung + Neuheiten + Sprüche gut machbar. Schwierig: Produkterkennung (Kategorien-Stichwörter, Symbole, Sprach- und Rezept-Erkennung) ist auf Deutsch gebaut und bräuchte eigene Wortlisten je Sprache.
+- Offen: Umfang (zuerst nur Oberfläche oder auch Produkterkennung).
