@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "deals": [
   {
    "chain": "Otto's",
@@ -2340,6 +2340,376 @@
    "unit": "Stk.",
    "from": "2026-12-07",
    "to": "2026-12-19"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Lachsfilets 250 g (tiefgekühlt)",
+   "price": 2.89,
+   "normal": 5.95,
+   "qty": 250,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Nutella 1 kg",
+   "price": 5.29,
+   "normal": 6.6,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-10",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Felix Katzenfutter in Gelée 60×85 g",
+   "price": 14.99,
+   "normal": 19.95,
+   "qty": 5.1,
+   "unit": "kg",
+   "from": "2026-12-10",
+   "to": "2026-12-12"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Fondue Chinoise Rind 400 g",
+   "price": 13.89,
+   "normal": 19.89,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Fondue Chinoise Schwein 400 g",
+   "price": 10.39,
+   "normal": 14.89,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Fondue Chinoise Poulet 400 g",
+   "price": 10.99,
+   "normal": 15.89,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Fondue Chinoise Truten 400 g",
+   "price": 9.69,
+   "normal": 13.89,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Crevetten 720 g (tiefgekühlt)",
+   "price": 6.99,
+   "normal": 11.59,
+   "qty": 720,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Prosecco Superiore Valdobbiadene DOCG 75 cl",
+   "price": 4.79,
+   "normal": 7.99,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Käsefondue-Mischung 2×400 g",
+   "price": 4.49,
+   "normal": 7.49,
+   "qty": 800,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Panettone 1 kg",
+   "price": 4.79,
+   "normal": 6.95,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Glühwein 1 l",
+   "price": 1.49,
+   "normal": 2.39,
+   "qty": 1,
+   "unit": "lt",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "St. Saphorin Lavaux AOC Weisswein 70 cl",
+   "price": 7.99,
+   "normal": 10.99,
+   "qty": 0.7,
+   "unit": "lt",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Saint-Émilion Grand Cru AOP Rotwein 75 cl",
+   "price": 8.79,
+   "normal": 10.99,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Bio-Kiwi Gold",
+   "price": 0.79,
+   "normal": 1.19,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Mango",
+   "price": 1.35,
+   "normal": 1.99,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Avocado 700 g",
+   "price": 1.85,
+   "normal": 2.49,
+   "qty": 700,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Bio-Randen 500 g",
+   "price": 1.49,
+   "normal": 1.99,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Ostschweizer Rahmkäse 250 g",
+   "price": 2.59,
+   "normal": 3.25,
+   "qty": 250,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Grana Padano gerieben 150 g",
+   "price": 2.29,
+   "normal": 3.69,
+   "qty": 150,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Quarkspätzli 500 g",
+   "price": 1.95,
+   "normal": 3.25,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Knorr Beutelsuppe (z. B. Minestrone)",
+   "price": 1.49,
+   "normal": 2.19,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Bio-Apfelmus 370 ml",
+   "price": 0.89,
+   "normal": 1.39,
+   "qty": 370,
+   "unit": "ml",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Bio-Honig 500 g",
+   "price": 3.45,
+   "normal": 4.95,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Mini-Elisen-Lebkuchen 200 g",
+   "price": 2.79,
+   "normal": 3.49,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Wintermandeln 200 g",
+   "price": 2.29,
+   "normal": 2.99,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Fleischkäse zum Backen 600 g",
+   "price": 4.49,
+   "normal": 5.89,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Bratwurst 440 g",
+   "price": 2.49,
+   "normal": 3.29,
+   "qty": 440,
+   "unit": "g",
+   "from": "2026-12-10",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Borettane-Zwiebeln 240 g",
+   "price": 3.59,
+   "normal": 4.5,
+   "qty": 240,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "San Pellegrino Mineralwasser 24×0,5 l",
+   "price": 10.95,
+   "normal": 22.8,
+   "qty": 12,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Coca-Cola Original oder Zero 12×150 ml",
+   "price": 6.29,
+   "normal": 8.95,
+   "qty": 1.8,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Vittel Mineralwasser 6×1,5 l",
+   "price": 2.99,
+   "normal": 6.5,
+   "qty": 9,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Corona Extra Bier 18×33 cl",
+   "price": 16.49,
+   "normal": 27.9,
+   "qty": 5.94,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Feldschlösschen Bier Original 24×50 cl",
+   "price": 27.59,
+   "normal": 46.0,
+   "qty": 12,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Findus Gemüsemix Royal 600 g",
+   "price": 5.79,
+   "normal": 8.3,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Findus Rahmspinat 750 g",
+   "price": 4.79,
+   "normal": 5.95,
+   "qty": 750,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
+  },
+  {
+   "chain": "Aldi",
+   "product": "Heinz Ketchup Zero 400 ml",
+   "price": 3.49,
+   "normal": 4.85,
+   "qty": 400,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-16"
   }
  ]
 }
