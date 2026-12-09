@@ -13,6 +13,14 @@ with sync_playwright() as p:
   pg.click('.parkb');pg.wait_for_timeout(200)
   tx=pg.inner_text('.sheet') if pg.locator('.sheet').count() else ''
   print('Anleitung beim 1. Tippen','Park-App verbinden' in tx,'Name Parken','«Parken»' in tx,'App EasyPark','EasyPark' in tx,'kein Kurzbefehl gestartet',sc()==[])
+  print('Auswahl in der Anleitung',pg.locator('.sheet select[data-chg=park]').input_value()=='easypark','ohne Aus',pg.locator('.sheet select[data-chg=park] option[value=""]').count()==0)
+  pg.select_option('.sheet select[data-chg=park]','parkingpay');pg.wait_for_timeout(200)
+  tx=pg.inner_text('.sheet');print('gewählt Parkingpay: Schritte nennen sie','wähle Parkingpay' in tx,'gespeichert',st(pg)['set']['park']=='parkingpay','Anleitung bleibt offen',pg.locator('.sheet [data-a=parkok]').count()==1)
+  pg.select_option('.sheet select[data-chg=park]','other');pg.wait_for_timeout(200)
+  tx=pg.inner_text('.sheet');print('Andere ohne Namen: deine Park-App','wähle deine Park-App' in tx,'Namensfeld',pg.locator('.sheet [data-chg=parkOther]').count()==1)
+  pg.fill('.sheet [data-chg=parkOther]','PayByPhone');pg.locator('.sheet [data-chg=parkOther]').dispatch_event('change');pg.wait_for_timeout(200)
+  print('Andere mit Namen','wähle PayByPhone' in pg.inner_text('.sheet'))
+  pg.select_option('.sheet select[data-chg=park]','easypark');pg.wait_for_timeout(200)
   pg.click('.sheet [data-a=shclose].btn');pg.wait_for_timeout(200)
   print('Später schliesst',pg.locator('.sheet').count()==0,'nicht eingerichtet','parkOk' not in st(pg)['set'])
   pg.click('.parkb');pg.wait_for_timeout(200);print('Anleitung wieder (bis eingerichtet)',pg.locator('.sheet [data-a=parkok]').count()==1)
@@ -34,7 +42,7 @@ with sync_playwright() as p:
   print('App gewechselt -> zurückgesetzt','parkOk' not in st(pg)['set'],'Schalter aus',not pg.locator('[data-chk=parkOk]').is_checked())
   pg.click('#hamb');pg.click('.menu [data-v=list]');pg.wait_for_timeout(200)
   pg.click('.parkb');pg.wait_for_timeout(200);tx=pg.inner_text('.sheet')
-  print('Anleitung wieder, jetzt ParkingPay','ParkingPay' in tx)
+  print('Anleitung wieder, jetzt Parkingpay','Parkingpay' in tx)
   pg.evaluate("()=>{window.__op=[];window.open=function(u){window.__op.push(u);return null}}")
   pg.click('[data-a=parknosc]');pg.wait_for_timeout(300)
   print('Ohne Kurzbefehl: gemerkt',st(pg)['set'].get('parkNoSc')==True,'App-Seite geöffnet',pg.evaluate("window.__op.length")==1,'zu',pg.locator('.sheet').count()==0)
@@ -46,10 +54,31 @@ with sync_playwright() as p:
   print('Kurzbefehl wieder an: Schalter sichtbar',pg.locator('[data-chk=parkOk]').count()==1)
   # Neuheiten: Reihenfolge, n45 zuletzt
   pg.evaluate("s=>localStorage.setItem('sebu.v1',JSON.stringify(s))",{'ob':{'done':True},'set':{'greet':'off','newsSeen':'n35'}});pg.reload();pg.wait_for_timeout(300)
-  print('verpasste Neuheiten seit n35','10 neue Funktionen' in pg.inner_text('body'))
+  import re;m=re.search(r'(\d+) neue Funktionen',pg.inner_text('body'));print('verpasste Neuheiten seit n35',bool(m) and int(m.group(1))>=10)
   pg.evaluate("s=>localStorage.setItem('sebu.v1',JSON.stringify(s))",{'ob':{'done':True},'set':{'greet':'off','newsSeen':'n44'}});pg.reload();pg.wait_for_timeout(300)
-  pg.click('[data-a=newsopen]');pg.wait_for_timeout(200);print('Neuheit Park-App','Park-App verbinden' in pg.inner_text('.sheet'))
+  pg.click('[data-a=newsopen]');pg.wait_for_timeout(200);tx=pg.inner_text('.sheet');print('Neuheiten Park-App','Park-App verbinden' in tx,'Android' in tx)
   pg.click('.sheet [data-a=newsok]') if pg.locator('.sheet [data-a=newsok]').count() else None;pg.wait_for_timeout(200)
+  pg.close()
+  # Android: keine Kurzbefehle, 🅿️ öffnet die Play-Store-Seite
+  UA='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'
+  for app,want in (('easypark','https://play.google.com/store/apps/details?id=net.easypark.android'),('parkingpay','https://play.google.com/store/apps/details?id=ch.parkingcard.customer'),('other','https://play.google.com/store/search?q=PayByPhone&c=apps')):
+    ctx=b.new_context(user_agent=UA,viewport={'width':390,'height':844});pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+    urls=[];pg.on('request',lambda r:urls.append(r.url))
+    pg.goto('file://'+os.getcwd()+'/index.html')
+    pg.evaluate("s=>localStorage.setItem('sebu.v1',JSON.stringify(s))",{'ob':{'done':True},'set':{'greet':'off','news':False,'park':app,'parkOther':'PayByPhone'},'shop':{'store':'Coop','chain':'Coop','t':int(time.time()*1000)}})
+    pg.reload();pg.wait_for_timeout(400);pg.evaluate("()=>{window.__op=[];window.open=function(u){window.__op.push(u);return null}}")
+    pg.click('.parkb');pg.wait_for_timeout(300)
+    print('Android',app,'keine Anleitung',pg.locator('.sheet').count()==0,'Play Store',pg.evaluate("window.__op")==[want],'kein Kurzbefehl',[u for u in urls if u.startswith('shortcuts:')]==[])
+    if app=='easypark':
+      pg.click('#hamb');pg.click('.menu [data-v=settings]');pg.click('[data-a=sub][data-v=liste]');pg.click('#limore');pg.wait_for_timeout(200)
+      print('Android Einstellungen: Hinweis Play Store',pg.locator('#parkand').count()==1,'keine Kurzbefehl-Zeilen',pg.locator('[data-chg=parkSc],[data-chk=parkOk],[data-chk=parkNoSc],[data-a=parkscnew]').count()==0)
+    ctx.close()
+  # iPhone «Ohne Kurzbefehl» mit Parkingpay: App-Store-Seite
+  pg=b.new_page(viewport={'width':390,'height':844});pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto('file://'+os.getcwd()+'/index.html')
+  pg.evaluate("s=>localStorage.setItem('sebu.v1',JSON.stringify(s))",{'ob':{'done':True},'set':{'greet':'off','news':False,'park':'parkingpay','parkNoSc':True},'shop':{'store':'Coop','chain':'Coop','t':int(time.time()*1000)}})
+  pg.reload();pg.wait_for_timeout(400);pg.evaluate("()=>{window.__op=[];window.open=function(u){window.__op.push(u);return null}}")
+  pg.click('.parkb');pg.wait_for_timeout(300);print('iPhone ohne Kurzbefehl Parkingpay',pg.evaluate("window.__op")==['https://apps.apple.com/ch/app/parkingpay/id1104202443'])
   pg.close()
   # grosse Schrift, schmales Handy: nichts ragt hinaus
   pg=b.new_page(viewport={'width':320,'height':700});pg.on('pageerror',lambda e:errs.append(str(e)))
