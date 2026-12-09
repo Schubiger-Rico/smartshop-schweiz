@@ -1086,3 +1086,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Ehrlicher Hinweis: Unter Darstellung gibt es schon «Kontrast» und «Stil». Ein dritter Schalter macht es unübersichtlich; «Kontrast: Stark» bringt die Rahmen schon zurück.
 - Vorschlag: «Stil» auf drei Werte erweitern: Klassisch (wie früher) / Modern (Standard) / Modern 3D. Kontrast gilt dann nur für Modern.
 - **«Go» 09.12., umgesetzt:** «🧊 Stil» steht jetzt vor «Kontrast» mit Klassisch (wie früher) / Modern / Modern 3D (`S.set.depth` classic/flat/3d, Standard flat). Klasse `html.classic` (`applyLook`); die Blöcke «Moderne Knöpfe» (`:where(html:not(.classic))`) und «Moderne Flächen»/Kontrast (`:not(.classic)`) gelten dann nicht → Aussehen wie vor dem 09.12. (mit alter Version verglichen: gleich). Kontrast bei Klassisch ausgegraut mit «(nur bei Modern)». NEWS n53, Führung «Stil» und «Kontrast» ergänzt, Test t63.
+
+### «Modern 3D» deutlicher (Rückmeldung 09.12.2026, noch nicht gebaut)
+- Rico 09.12.: «3d gewölbt sieh man kaum etwas».
+- Grund: Im dunklen Modus ist die Wölbung zu schwach (dunkler Schatten auf dunklem Grund). Ausserdem bleibt die Kachel «Kategorie» bei der Eingabe flach (Regel für Symbol-Kästchen `.ic` überdeckt sie). Das wird mitbehoben.
+- Vergleichsbilder gezeigt: Heute / Deutlich / Sehr deutlich (obere Hälfte heller wie Glas, dickere Kante unten, im Dunkeln hellgrüne Lichtseite).
+- Frage an Rico: welche Stärke (Vorschlag «Sehr deutlich»).
