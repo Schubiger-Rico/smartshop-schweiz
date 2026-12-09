@@ -1054,7 +1054,7 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Rico 09.12.: «Ist das eine moderne, lesbare Schrift?» → Ja: Fliesstext Atkinson Hyperlegible (Braille Institute, für gute Lesbarkeit), Überschriften Quicksand, Titel Baloo 2 kursiv. Hinweis: Die Schriften kamen von Google Fonts (Google sieht die Internet-Adresse; in Deutschland deswegen Abmahnungen).
 - «Umsetzen» 09.12.: Schriften liegen jetzt in `fonts/` (woff2, latin + latin-ext, zusammen ca. 150 KB, Lizenz SIL OFL 1.1 in `fonts/OFL.txt`), eingebunden über `fonts/fonts.css` in `index.html` und `antwort.html`. Keine Anfrage mehr an Google. `sw.js` (Cache `sebu-v3`) speichert die Schriften beim ersten Öffnen → auch offline. Test t59. Kein NEWS-Eintrag (keine neue Funktion, sieht gleich aus).
 
-### Gewünscht, noch nicht gebaut – Moderne Knöpfe (09.12.2026)
+### Moderne Knöpfe (Wunsch 09.12.2026, umgesetzt 09.12.)
 - Rico 09.12.: «Gibt es moderne Buttons? Sie sind altmodisch.»
 - Vorschlag (Vergleichsbilder gezeigt): Knöpfe und Auswahlknöpfe ohne dünnen Rahmen, mit sanft getönter Fläche (hell `#e4ece7`, dunkel `#25332d`), stark gerundet (Pille, runde Symbol-Knöpfe), Hauptknopf/Gewähltes neon-grün mit leichtem Schatten, beim Antippen kurz kleiner (Rückmeldung). Das Feld «Produkt» (geschlossen) im gleichen Stil. Gleiche Grösse wie heute (Rahmen nur durchsichtig). Bei «Leichter bedienen → Sehen» (dicke Rahmen/hoher Kontrast) bleiben Rahmen.
-- Wartet auf Ricos Entscheid.
+- «Umsetzen» 09.12.: CSS-Block «Moderne Knöpfe» am Ende des Stils (`--soft`/`--softk`, `.btn`/`.chip` Rahmen durchsichtig, Radius `--rh`×0.5, `.btn.sq` rund, `.pri`/`.sel` grün mit Schatten, `:active` scale .95). `html.thick`/`html.hc` behalten Rahmen und weisse Fläche. Kein NEWS-Eintrag (Design). Alle Tests grün.

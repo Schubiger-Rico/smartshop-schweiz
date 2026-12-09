@@ -163,6 +163,18 @@ html.bigb{--rh:calc(var(--fs)*2.4)}html.bigb .seg{gap:.6em}html.bigb .card{margi
 a{color:var(--lnk)}
 details summary{cursor:pointer;padding:.3em 0}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.pulse{animation:none}}
+/* Moderne Knöpfe (09.12.2026): ohne sichtbaren Rahmen (gleiche Grösse), getönte Fläche, stark gerundet, beim Antippen kurz kleiner. Bei «Sehen» (dicke Rahmen/hoher Kontrast) bleiben Rahmen. */
+:root{--soft:#e4ece7;--softk:#d3ded8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#25332d;--softk:#30413a}}
+:root[data-theme="dark"]{--soft:#25332d;--softk:#30413a}
+.btn,.chip{border-color:transparent;background:var(--soft);border-radius:calc(var(--rh)*.5);transition:transform .08s ease,background-color .15s}
+.btn:active:not([disabled]),.chip:active{transform:scale(.95);background:var(--softk)}
+.btn.pri,.btn.sel,.chip.sel{background:var(--acc);color:var(--onacc);border-color:transparent;box-shadow:0 3px 10px -3px rgba(20,120,0,.5)}
+.btn.pri{font-weight:700}
+.btn.sq{border-radius:50%}
+.addw:not(.open) .nmw .nm{background:var(--soft);border-color:transparent;border-radius:calc(var(--rh)*.5)}
+html.thick .btn,html.thick .chip,html.hc .btn,html.hc .chip,html.thick .addw:not(.open) .nmw .nm,html.hc .addw:not(.open) .nmw .nm{border-color:var(--line);background:var(--card)}
+html.thick .btn.pri,html.thick .btn.sel,html.thick .chip.sel,html.hc .btn.pri,html.hc .btn.sel,html.hc .chip.sel{border-color:var(--accd);background:var(--acc)}
 </style>
 </head>
 <body>
