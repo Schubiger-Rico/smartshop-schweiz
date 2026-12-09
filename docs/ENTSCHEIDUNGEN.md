@@ -1066,3 +1066,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 
 ### Gewünscht, noch nicht gebaut – Kontrast einstellbar (09.12.2026)
 - Rico 09.12.: «Kontrast einstellbar.» Noch offen, was genau einstellbar sein soll. Vorschlag Claude: unter Darstellung Wahl «Kontrast»: Sanft / Normal (Standard) / Stark (Flächen kräftiger, Rahmen wie früher). Wartet auf Ricos Antwort.
+
+### Gewünscht, noch nicht gebaut – Vibrieren beim Antippen (09.12.2026)
+- Rico 09.12.: «Druck auf Button vibrieren einstellbar.»
+- Ehrlicher Hinweis Claude: Android kann vibrieren (`navigator.vibrate`, nutzt sEBU schon beim Drehrad). Das iPhone erlaubt Webseiten kein Vibrieren. Es gibt nur einen Trick: Ab iOS 18 gibt ein verstecktes Schalter-Feld (`<input type="checkbox" switch>`) beim Antippen ein kurzes Klopfen. Das funktioniert nur, wenn in den iPhone-Einstellungen «System-Haptik» an ist, und Apple kann es mit einem Update abschalten.
+- Vorschlag Claude: neue Einstellung unter Darstellung «📳 Vibrieren beim Antippen», Aus (Standard) / An. Sie gilt für alle Knöpfe; auf Android wird echt vibriert, auf dem iPhone über den Trick. In der Führung steht «Wenn es nicht klappt: iPhone-Einstellungen → Töne & Haptik → System-Haptik einschalten». Wartet auf Ricos Antwort.
+- Weiterhin offen: «Kontrast einstellbar» (siehe oben).
