@@ -1079,3 +1079,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Vorschlag Claude (Vergleichsbilder hell/dunkel gezeigt): Knöpfe, Kacheln und Produktzeilen leicht gewölbt (Verlauf hell oben → dunkler unten, feine Lichtkante oben, Kante/Schatten unten), Hauptknopf grün gewölbt; beim Antippen sinkt der Knopf 2 px ein. Felder und Symbol-Kästchen leicht vertieft (Schatten innen). Rein optisch, gleiche Grössen. Ehrlich: Geschmackssache, wirkt etwas verspielter/unruhiger als flach – darum als Wahl, nicht fest.
 - Vorschlag: unter Darstellung Wahl «Stil»: Flach (Standard, wie jetzt) / 3D; passt mit allen Kontrast-Stufen, «Sehen» geht vor.
 - **«Go» 09.12., umgesetzt:** Wahl «🧊 Stil» unter Darstellung nach «Kontrast» (`S.set.depth` flat/3d, Standard flat), Klasse `html.s3d` (`applyLook`). CSS-Block «Stil 3D» am Ende des Stils: Knöpfe, Auswahlknöpfe, Kacheln, Feld «Produkt» mit Verlauf (`--d3top` → `--soft` → `--d3bot`), Lichtkante oben (`--d3hi`), Kante und Schatten unten (`--d3lo`); Hauptknopf grün gewölbt mit dunkelgrüner Kante; Antippen = 2 px einsinken; Zeilen/Hinweise mit Kante; Felder und Symbol-Kästchen vertieft. Werte hell/dunkel getrennt, Farben folgen dem Kontrast. Dringend bleibt rot, «Sehen» bleibt flach. NEWS n52, Einstellungen-Führung (wofür, «Wenn es dir zu unruhig ist»), Test t62.
+
+### Gewünscht, noch nicht gebaut – Klassisch/Modern wählbar (09.12.2026)
+- Rico 09.12.: «klassisch/modern wählbar».
+- Verständnis Claude: «Klassisch» = Aussehen wie vor dem 09.12. (weisse Flächen, dünne Rahmen, weniger runde Ecken, grüne Rahmen um die Produkt-Symbole); «Modern» = wie jetzt.
+- Ehrlicher Hinweis: Unter Darstellung gibt es schon «Kontrast» und «Stil». Ein dritter Schalter macht es unübersichtlich; «Kontrast: Stark» bringt die Rahmen schon zurück.
+- Vorschlag: «Stil» auf drei Werte erweitern: Klassisch (wie früher) / Modern (Standard) / Modern 3D. Kontrast gilt dann nur für Modern. Wartet auf Ricos Antwort.
