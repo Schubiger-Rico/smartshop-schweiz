@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import os,json
 errs=[];C={'v':'DE','el':None}
 def ov(route):
-    q=route.request.post_data or ''
+    q=route.request.post_data or '';C['q']=q
     el=C['el'] or [{'type':'node','lat':48.0,'lon':11.0,'tags':{'shop':'supermarket','name':'EDEKA Huber','brand':'EDEKA'}}]
     el=list(el)
     if 'is_in' in q and C['v']:el.append({'type':'area','id':3600051477,'tags':{'name':'Land','ISO3166-1':C['v'],'admin_level':'2'}})
@@ -30,5 +30,25 @@ with sync_playwright() as p:
     stores(pg);pg.select_option('[data-chg=ctry]','auto');C['v']='CH';C['el']=None
     pg.click('#hamb');pg.click('[data-a=nav][data-v=list]');pg.click('[data-a=gpsrefresh]');pg.wait_for_timeout(1200)
     print('back',st(pg)['set'].get('ctryDet'));stores(pg);print('CH: edeka',pg.locator('[data-chain=Edeka]').count())
+    def cache(pg):return {x['name']:x['chain'] for x in st(pg).get('cache',[])}
+    def refresh(pg):
+        pg.evaluate("()=>{var s=JSON.parse(localStorage.getItem('sebu.v1'));s.cache=[];localStorage.setItem('sebu.v1',JSON.stringify(s))}");pg.reload();pg.wait_for_timeout(300)
+        pg.click('[data-a=gpsrefresh]');pg.wait_for_timeout(1200)
+    # Schweiz: Namen mit kurzem Wort weiter erkannt (auch ohne Leerschlag)
+    C['el']=[{'type':'node','lat':48.0,'lon':11.0,'tags':{'shop':'doityourself','name':'Do it + Garden Migros'}},{'type':'node','lat':48.0001,'lon':11.0,'tags':{'shop':'sports','name':'SportXX','brand':'SportXX'}}]
+    refresh(pg);k=cache(pg);print('CH: Do it + Garden',k.get('Do it + Garden Migros')=='Do it + Garden','SportXX',k.get('SportXX')=='Sport XX')
+    # Thailand: Land, Ketten mit Thai-Namen (brand / brand:en), Grossmarkt, «Big C» nicht bei «Big Camera»
+    C['v']='TH';C['el']=[{'type':'node','lat':48.0,'lon':11.0,'tags':{'shop':'convenience','name':'เซเว่น อีเลฟเว่น','brand':'7-Eleven'}},
+      {'type':'node','lat':48.0001,'lon':11.0,'tags':{'shop':'wholesale','name':'แม็คโคร','brand':'แม็คโคร','brand:en':'Makro'}},
+      {'type':'node','lat':48.0002,'lon':11.0,'tags':{'shop':'electronics','name':'Big Camera'}},
+      {'type':'node','lat':48.0003,'lon':11.0,'tags':{'shop':'supermarket','name':'บิ๊กซี','brand':'Big C'}},
+      {'type':'node','lat':48.0004,'lon':11.0,'tags':{'shop':'convenience','name':'Mini Big C'}},
+      {'type':'node','lat':48.0005,'lon':11.0,'tags':{'shop':'supermarket','name':"Lotus's go fresh"}},
+      {'type':'node','lat':48.0006,'lon':11.0,'tags':{'shop':'convenience','name':'Tops Daily'}}]
+    refresh(pg);k=cache(pg)
+    print('TH: Land',st(pg)['set'].get('ctryDet')=='TH','Grossmärkte in der Abfrage','wholesale' in C.get('q',''))
+    print('TH: 7-Eleven',k.get('เซเว่น อีเลฟเว่น')=='7-Eleven','Makro (brand:en)',k.get('แม็คโคร')=='Makro','Big C',k.get('บิ๊กซี')=='Big C','Mini Big C',k.get('Mini Big C')=='Big C')
+    print("TH: Lotus's",k.get("Lotus's go fresh")=="Lotus's",'Tops',k.get('Tops Daily')=='Tops','Big Camera kein Big C','Big Camera' not in k)
+    stores(pg);print('TH in Auswahl',pg.locator('[data-chg=ctry] option[value=TH]').count()==1,'TH-Ketten',pg.locator('[data-chain="7-Eleven"]').count()==1)
     b.close()
 print(errs)
