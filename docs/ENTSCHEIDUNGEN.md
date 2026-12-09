@@ -991,3 +991,5 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Stand: Übersetzungstabelle `T` und `t()` sind vorhanden (ca. 700 Texte), Sprachwahl zeigt andere Sprachen als «bald verfügbar».
 - Aufwand: Oberfläche + Führung + Neuheiten + Sprüche gut machbar. Schwierig: Produkterkennung (Kategorien-Stichwörter, Symbole, Sprach- und Rezept-Erkennung) ist auf Deutsch gebaut und bräuchte eigene Wortlisten je Sprache.
 - Offen: Umfang (zuerst nur Oberfläche oder auch Produkterkennung). Rico 08.12.: «Warten» – zurückgestellt.
+
+- 09.12.2026: Behoben: Beim Einkauf mit grosser Schrift ragten 💳 🅿️ «⏹ Laden» rechts aus dem Bild. Jetzt kommen sie in eine eigene Zeile unter dem Titel, ⋮ rechts daneben (`shopFit`, Test t54).
