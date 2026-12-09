@@ -173,20 +173,29 @@ details summary{cursor:pointer;padding:.3em 0}
 html.thick .btn,html.thick .chip,html.hc .btn,html.hc .chip,html.thick .addw:not(.open) .nmw .nm,html.hc .addw:not(.open) .nmw .nm{border-color:var(--line);background:var(--card)}
 html.thick .btn.pri,html.thick .btn.sel,html.thick .chip.sel,html.hc .btn.pri,html.hc .btn.sel,html.hc .chip.sel{border-color:var(--accd);background:var(--acc)}
 /* Moderne Flächen (09.12.2026): Produktzeilen, Felder, Hinweise, Symbol-Kästchen, Kacheln im gleichen Stil wie die Knöpfe (ohne Rahmen, sanft grün). :where() hält die Gewichtung tief, damit Dringend (rot), gewählte Kacheln, Kategorie-Streifen (inline) gewinnen. Bei «Sehen» (html.thick/html.hc) bleibt alles wie früher. */
-:root{--soft:#dbeee1;--softk:#c6e2cf;--surf:#f6fcf8;--shd:0 1px 3px rgba(20,40,30,.09)}
+:root{--soft:#dbeee1;--softk:#c6e2cf;--surf:#f6fcf8;--shd:0 1px 3px rgba(20,40,30,.09);--banp:18%}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#20392b;--softk:#2b4a37;--surf:#1a2c23;--shd:none}}
 :root[data-theme="dark"]{--soft:#20392b;--softk:#2b4a37;--surf:#1a2c23;--shd:none}
-:where(html:not(.thick):not(.hc)) :is(.card,.ordrow,.ban,.empty,.menu,.field,.tile,.hres),:where(html:not(.thick):not(.hc)) .sheet>div,:where(html:not(.thick):not(.hc)) .addtiles .tile{border-color:transparent}
+:where(html:not(.thick):not(.hc):not(.ct-strong)) :is(.card,.ordrow,.ban,.empty,.menu,.field,.tile,.hres),:where(html:not(.thick):not(.hc):not(.ct-strong)) .sheet>div,:where(html:not(.thick):not(.hc):not(.ct-strong)) .addtiles .tile{border-color:transparent}
 :where(html:not(.thick):not(.hc)) :is(.card,.ordrow,.ban,.empty,.field,.hres){border-radius:calc(var(--rh)*.5)}
 :where(html:not(.thick):not(.hc)) .card,:where(html:not(.thick):not(.hc)) .ordrow{background:var(--surf);box-shadow:var(--shd)}
 :where(html:not(.thick):not(.hc)) .tc>.card>.seg{background:var(--surf)}
 :where(html:not(.thick):not(.hc)) .empty{border-style:solid;background:var(--soft)}
-:where(html:not(.thick):not(.hc)) .ban{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+:where(html:not(.thick):not(.hc)) .ban{background:color-mix(in srgb,var(--acc) var(--banp),var(--card))}
 :where(html:not(.thick):not(.hc)) .field,:where(html:not(.thick):not(.hc)) .tile,:where(html:not(.thick):not(.hc)) .addtiles .tile{background:var(--soft)}
 :where(html:not(.thick):not(.hc)) .menu{box-shadow:0 .5em 1.6em -.4em #0006}
-:where(html:not(.thick):not(.hc)) .btn.sq.fsb{border-color:transparent;border-radius:50%}
-html:not(.thick):not(.hc) .ic{border-color:transparent;background:var(--soft);border-radius:30%}
+:where(html:not(.thick):not(.hc):not(.ct-strong)) .btn.sq.fsb{border-color:transparent;border-radius:50%}
+html:not(.thick):not(.hc):not(.ct-strong) .ic{border-color:transparent;background:var(--soft);border-radius:30%}
 .addtiles .btn.tile{border-radius:1em}
+/* Kontrast (S.set.contrast, Darstellung): Sanft = blassere Flächen; Normal = wie oben; Stark = kräftigere Flächen und Rahmen wie früher (auch grüne Rahmen um die Produkt-Symbole). «Sehen» geht immer vor. */
+html.ct-soft{--soft:#e8f3eb;--softk:#d6e8dc;--surf:#fafdfb;--shd:0 1px 2px rgba(20,40,30,.05);--banp:10%}
+html.ct-strong{--soft:#c8e5d1;--softk:#b0d8bd;--surf:#fff;--shd:0 1px 4px rgba(20,40,30,.16);--banp:26%;--sline:#7fb592}
+@media (prefers-color-scheme:dark){html.ct-soft:not([data-theme="light"]){--soft:#1b2c23;--softk:#25392e;--surf:#16241d;--shd:none;--banp:10%}html.ct-strong:not([data-theme="light"]){--soft:#2a4d39;--softk:#366049;--surf:#1f3529;--shd:none;--banp:28%;--sline:#6fae86}}
+html.ct-soft[data-theme="dark"]{--soft:#1b2c23;--softk:#25392e;--surf:#16241d;--shd:none;--banp:10%}
+html.ct-strong[data-theme="dark"]{--soft:#2a4d39;--softk:#366049;--surf:#1f3529;--shd:none;--banp:28%;--sline:#6fae86}
+:where(html.ct-strong:not(.thick):not(.hc)) .btn,:where(html.ct-strong:not(.thick):not(.hc)) .chip,:where(html.ct-strong:not(.thick):not(.hc)) .addw:not(.open) .nmw .nm,:where(html.ct-strong:not(.thick):not(.hc)) :is(.card,.ordrow,.empty,.menu,.field,.tile,.hres),:where(html.ct-strong:not(.thick):not(.hc)) .sheet>div,:where(html.ct-strong:not(.thick):not(.hc)) .addtiles .tile{border-color:var(--sline,var(--line))}
+:where(html.ct-strong:not(.thick):not(.hc)) .addtiles .urgb.on{border-color:var(--red)}
+:where(html.ct-strong:not(.thick):not(.hc)) :is(.btn.pri,.btn.sel,.chip.sel){border-color:var(--accd)}
 </style>
 </head>
 <body>
@@ -219,7 +228,7 @@ function num(v,def){v=parseFloat(String(v).replace(',','.'));return isFinite(v)?
 
 /* ===== Zustand ===== */
 var S;
-function setDef(){return{fs:18,theme:'auto',accent:'#39FF14',mode:'normal',favAfter:'5',gps:'off',radius:'auto',quiet:false,vib:false,openList:false,cats:true,recN:'20',recSort:'new',lang:'de',pu:'auto',plan:'gratis',alim:'3',dm:'manual',stm:'3',sortAuto:true,shopAuto:true,apiKey:'',model:'claude-sonnet-5-5',webSearch:true,fbUrl:'',view:'full',show:{},remSc:false,scName:'sEBU Erinnerung',autoBak:true,cloudBak:false,bakCode:'',bakT:0,rows:'compact',btnText:false,lpHelp:true,rem:{open:false,start:true,end:true,always:false},remAsk:true,news:true,newsSeen:'',remMode:'next',locAsk:true,noLoc:{},priceCheck:false,priceEdit:true,todayHide:'',hand:'right'}}
+function setDef(){return{fs:18,theme:'auto',accent:'#39FF14',mode:'normal',favAfter:'5',gps:'off',radius:'auto',quiet:false,vib:false,openList:false,cats:true,recN:'20',recSort:'new',lang:'de',pu:'auto',plan:'gratis',alim:'3',dm:'manual',stm:'3',sortAuto:true,shopAuto:true,apiKey:'',model:'claude-sonnet-5-5',webSearch:true,fbUrl:'',view:'full',show:{},remSc:false,scName:'sEBU Erinnerung',autoBak:true,cloudBak:false,bakCode:'',bakT:0,rows:'compact',contrast:'normal',btnText:false,lpHelp:true,rem:{open:false,start:true,end:true,always:false},remAsk:true,news:true,newsSeen:'',remMode:'next',locAsk:true,noLoc:{},priceCheck:false,priceEdit:true,todayHide:'',hand:'right'}}
 var STD=[
 ['🥦', 'Obst & Gemüse', [['🍎', 'Früchte'], ['🥕', 'Gemüse'], ['🥬', 'Salat'], ['🌿', 'Kräuter'], ['🍄', 'Pilze'], ['🥔', 'Kartoffeln & Zwiebeln'], ['🍍', 'Exotische Früchte'], ['🌰', 'Trockenfrüchte']]],
 ['🥛', 'Milch & Eier', [['🥛', 'Milch'], ['🍦', 'Joghurt'], ['🧀', 'Käse'], ['🧈', 'Butter'], ['🥚', 'Eier'], ['🍶', 'Rahm'], ['🌱', 'Milchalternativen'], ['🍮', 'Desserts & Pudding']]],
@@ -1042,7 +1051,8 @@ var NEWS=[
  ['n47','🌏','Thailand: sEBU erkennt jetzt auch 7-Eleven, Lotus\'s, Big C, Tops, Makro und weitere Ketten dort. Grossmärkte wie Makro, Costco oder Metro werden jetzt überall erkannt.',[['settings','[data-chg=ctry]','Hier siehst du das Land oder wählst es selbst.',{sub:'stores'}]]],
  ['n48','📲','Als App auf den Startbildschirm: Unter Einstellungen → Einführung zeigt sEBU, wie du es mit eigenem Symbol wie eine App öffnest (iPhone und Android).',[['settings','[data-a=homehelp]','Hier findest du die Anleitung.',{sub:'tour'}]]],
  ['n49','📍','Bessere Ladenerkennung: sEBU sucht beim Öffnen sofort und misst laufend weiter, solange es offen ist. Läden in der Nähe tippst du direkt an (auch Hofläden), und sEBU merkt sich deine Wahl für diesen Ort.',[['settings','row:Laufend messen','Hier schaltest du das laufende Messen ein oder aus.',{sub:'gps'}],['settings','row:Läden in der Nähe','Und hier die Läden in der Nähe zum Antippen.',{sub:'gps'}]]],
- ['n50','📳','Vibrieren beim Antippen: Auf Wunsch spürst du jeden Knopfdruck kurz (Android vibriert, iPhone ab iOS 18 klopft). Einschalten unter Einstellungen → Darstellung.',[['settings','row:Vibrieren beim Antippen','Hier schaltest du es ein.',{sub:'look'}]]]];
+ ['n50','📳','Vibrieren beim Antippen: Auf Wunsch spürst du jeden Knopfdruck kurz (Android vibriert, iPhone ab iOS 18 klopft). Einschalten unter Einstellungen → Darstellung.',[['settings','row:Vibrieren beim Antippen','Hier schaltest du es ein.',{sub:'look'}]]],
+ ['n51','🌗','Kontrast einstellbar: Sanft (blass und ruhig), Normal oder Stark (kräftiger, mit Rahmen). Unter Einstellungen → Darstellung.',[['settings','row:Kontrast','Hier wählst du den Kontrast.',{sub:'look'}]]]];
 function newsBanner(){var n=S.ob.done&&S.set.news!==false?newsNew().length:0;if(!n)return'';return'<div class="ban"><span style="flex:1 1 8em;min-width:0">✨ <b>'+t('Neu in sEBU')+'</b> · '+t(n===1?'1 neue Funktion':'{0} neue Funktionen',n)+'</span><button class="btn pri" style="flex:none;margin-left:auto" data-a="newsopen">'+t('Ansehen')+'</button><button class="btn sq dealxb" data-a="newsok" aria-label="'+t('Ausblenden')+'">✕</button></div>'}
 function newsNew(){var i=-1;for(var k=0;k<NEWS.length;k++)if(NEWS[k][0]===S.set.newsSeen)i=k;return NEWS.slice(i+1)}
 function newsSteps(n){return(n[3]||[]).map(function(x){return st(x[0],x[1],x[2],0,Object.assign({ro:1},x[3]||{}))})}
@@ -1493,7 +1503,7 @@ function vTest(){var h='<h2>🧪 '+t('Test & Feedback')+'</h2><h3>'+t('Abo teste
 
 /* ===== Aussehen ===== */
 function lum(h){var m=/^#?(..)(..)(..)$/.exec(h);if(!m)return 0;return(parseInt(m[1],16)*.299+parseInt(m[2],16)*.587+parseInt(m[3],16)*.114)/255}
-function applyLook(){var r=document.documentElement,s=S.set;r.classList.toggle('addwrap',window.innerWidth/(+s.fs||18)<24);r.classList.toggle('compact',s.rows!=='normal'&&!s.axBtn);r.classList.toggle('hc',!!s.axHc);r.classList.toggle('thick',!!s.axThick);r.classList.toggle('bigb',!!s.axBtn);r.style.setProperty('--fs',s.fs+'px');r.style.setProperty('--acc',s.accent);r.style.setProperty('--accd',dk(s.accent));r.style.setProperty('--onacc',lum(s.accent)>.6?'#000':'#fff');
+function applyLook(){var r=document.documentElement,s=S.set;r.classList.toggle('addwrap',window.innerWidth/(+s.fs||18)<24);r.classList.toggle('compact',s.rows!=='normal'&&!s.axBtn);r.classList.toggle('hc',!!s.axHc);r.classList.toggle('thick',!!s.axThick);r.classList.toggle('bigb',!!s.axBtn);r.classList.toggle('ct-soft',s.contrast==='soft');r.classList.toggle('ct-strong',s.contrast==='strong');r.style.setProperty('--fs',s.fs+'px');r.style.setProperty('--acc',s.accent);r.style.setProperty('--accd',dk(s.accent));r.style.setProperty('--onacc',lum(s.accent)>.6?'#000':'#fff');
  if(s.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',s.theme);var m=$('meta[name=theme-color]');if(m)m.content=s.accent;r.lang=s.lang}
 
 /* ===== Einstellungen ===== */
@@ -1516,6 +1526,7 @@ function vSettings(){
  case'liste':h+=rowS('⚡ '+t('Schnellstart-Knopf'),selH('quick',[['',t('Aus')]].concat(NAV.concat(MORE).filter(function(n){return n[0]!=='list'}).map(function(n){return[n[0],n[1]+' '+t(n[2])]}))))+'<p class="small mute">'+t('Wie viel möchtest du in der Liste sehen? Die Vorschau unten ändert sich sofort.')+'</p>'+viewBlock()+'<button class="btn" id="limore" data-a="limore" style="width:100%;justify-content:flex-start;margin:.8em 0 .4em;border-style:dashed">'+(liMore?'▾ ':'▸ ')+t('Erinnerungen und Park-App')+'</button>'+(liMore?remSetBlock()+remBlock()+parkBlock():'');break;
  case'look':h+=rowS(t('Textgrösse'),fsCtl())+rowS('👋 '+t('Begrüssung'),selH('greet',[['fun',t('Witzig')],['short',t('Kurz')],['off',t('Aus')]]))
   +rowS(t('Design'),'<select class="field" data-chg="theme">'+[['auto','Automatisch'],['light','Hell'],['dark','Dunkel']].map(function(o){return'<option value="'+o[0]+'"'+(S.set.theme===o[0]?' selected':'')+'>'+t(o[1])+'</option>'}).join('')+'</select>')
+  +rowS('🌗 '+t('Kontrast'),selH('contrast',[['soft',t('Sanft')],['normal',t('Normal')],['strong',t('Stark (mit Rahmen)')]]))
   +rowS(t('Menü'),'<select class="field" data-chg="mode">'+[['minimal','Minimal'],['normal','Normal'],['gross','Gross']].map(function(o){return'<option value="'+o[0]+'"'+(S.set.mode===o[0]?' selected':'')+'>'+t(o[1])+'</option>'}).join('')+'</select>')
   +'<div class="row"><span>'+t('Akzentfarbe')+'</span><span class="sw">'+['#39FF14','#1f8a70','#2e6fd1','#8a4fd1','#d1642e','#c8453b','#444444'].map(swatch).join('')+'<input type="color" data-chg="accent" value="'+esc(S.set.accent)+'" aria-label="'+t('Eigene Farbe')+'"></span></div>'
   +'<p>'+t('Vorschau')+':</p><div class="card"><span class="ic">🥛</span><span class="nm">'+t('Milch')+'</span><span class="q">1 lt</span><button class="btn sq">✓</button></div>'+'<div class="row"><span>'+t('Hinweise wie «nach links wischen»')+'</span><button class="btn" data-a="hintsback">'+t('Wieder anzeigen')+'</button></div>'+rowC(t('Knöpfe mit Text («Start», «Laden»)'),'btnText',!!S.set.btnText)+rowC(t('Erklärung beim Gedrückthalten (2 Sekunden)'),'lpHelp',S.set.lpHelp!==false)+rowC('📳 '+t('Vibrieren beim Antippen'),'tapVib',!!S.set.tapVib)+'<p class="small mute">'+t('Android vibriert kurz. Das iPhone klopft kurz (ab iOS 18, wenn in den iPhone-Einstellungen → Töne & Haptik die System-Haptik an ist).')+'</p>'+rowS(t('Zeilenhöhe'),selH('rows',[['compact',t('Kompakt')],['normal',t('Normal')]]))+rowS(t('Test-Hinweise anzeigen'),sw('testBan',S.set.testBan!==false));break;
@@ -1685,6 +1696,7 @@ SA('Darstellung',[
  ss('look','.fsctl','Textgrösse: Tippe auf − oder +. Die Zahl zeigt die Grösse, die Anzeige ändert sich sofort.','<b>Wofür geeignet:</b> 16 bis 18 px für viel auf einen Blick, 22 px und mehr für gute Lesbarkeit.\n<b>Wenn Knöpfe zu eng werden:</b> Schrift etwas kleiner machen oder «Zeilenhöhe: Normal» wählen.'),
  ss('look','row:Begrüssung','Begrüssung beim Öffnen: 4 Sekunden gross, passend zur Tageszeit.','<b>Witzig (Standard):</b> jeden Tag ein anderer Spruch – einen Monat lang keine Wiederholung.\n<b>Kurz:</b> nur «Guten Morgen, Rico».\n<b>Aus:</b> keine Begrüssung, oben bleibt mehr Platz.\n<b>Dringendes ❗:</b> Steht etwas Dringendes auf der Liste, erscheint es rot unter dem Spruch und bleibt stehen, bis du ✕ tippst.\n<b>Wenn sie stört:</b> antippen (bzw. ✕), dann verschwindet sie sofort – oder hier ausschalten.'),
  ss('look','row:Design','Hell, Dunkel oder Automatisch nach deinem Gerät.'),
+ ss('look','row:Kontrast','🌗 Kontrast: wie kräftig Flächen und Knöpfe hervortreten.','<b>Sanft:</b> blasse Flächen, sehr ruhig – gut, wenn dir die App zu bunt ist.\n<b>Normal (Standard):</b> sanft grüne Flächen ohne Rahmen.\n<b>Stark (mit Rahmen):</b> kräftigere Flächen und Rahmen um Knöpfe, Zeilen und Produkt-Symbole – gut draussen bei Sonne oder wenn du Knöpfe schlecht erkennst.\n<b>Wenn du trotzdem schlecht siehst:</b> Unter «🤝 Leichter bedienen → Sehen» gibt es hohen Kontrast, dicke Rahmen und grosse Schrift. Das geht vor dieser Einstellung.'),
  ss('look','row:Menü','Minimal, Normal oder Gross.','Bei «Minimal» sind die Menüknöpfe klein, bei «Gross» besonders gross.'),
  ss('look','row:Akzentfarbe','Die Akzentfarbe: Neon-Grün oder eine eigene Farbe.'),
  ss('look','row:Knöpfe mit Text','Knöpfe mit Text: zeigt «Start» und «Laden» neben den Symbolen.','<b>Aus (Standard):</b> nur Symbole, ruhiger und platzsparend.\n<b>Ein:</b> mit Text, gut am Anfang, bis man die Symbole kennt.\n<b>Wenn du die Symbole nicht verstehst:</b> Schalte es ein oder halte den Knopf 2 Sekunden gedrückt.'),
