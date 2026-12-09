@@ -1,5 +1,5 @@
 # Stil 3D (S.set.depth): Flach (Standard) / 3D unter Darstellung, Klasse html.s3d, Knöpfe mit Verlauf + Kante,
-# Zeilen mit Schatten, Dringend bleibt rot, «Sehen» geht vor (flach), Neuheit n52, Hilfe-Suche
+# Zeilen mit Schatten, Kachel «Kategorie» gewölbt ohne Rahmen, Dringend bleibt rot, «Sehen» geht vor (flach), Neuheit n52, Hilfe-Suche
 from playwright.sync_api import sync_playwright
 import os
 errs=[]
@@ -22,6 +22,11 @@ with sync_playwright() as p:
         print(scheme,'3D: Klasse',('s3d' in cls()),'gespeichert',pg.evaluate("JSON.parse(localStorage.getItem('sebu.v1')).set.depth")=='3d')
         pg.click('[data-a=nav][data-v=list]');pg.wait_for_timeout(300)
         print(scheme,'Knopf gewölbt',('linear-gradient' in pg.evaluate(BG,'#hamb')),'Zeile mit Kante',pg.evaluate(SH,'.card:not(.urg)')!='none')
+        pg.click('#dn');pg.wait_for_timeout(300)
+        kb=pg.evaluate("()=>{var e=document.querySelector('#catb'),c=getComputedStyle(e);return [c.backgroundImage,c.borderTopColor]}")
+        print(scheme,'Kachel Kategorie gewölbt ohne Rahmen',kb);assert 'linear-gradient' in kb[0] and kb[1]=='rgba(0, 0, 0, 0)'
+        print(scheme,'Leeres Feld/Zeile gewölbt',('linear-gradient' in pg.evaluate(BG,'.card:not(.urg)')))
+        pg.click('[data-a=addclose]');pg.wait_for_timeout(200)
         u=pg.evaluate("getComputedStyle(document.querySelector('.card.urg')).borderTopColor")
         print(scheme,'Dringend bleibt rot',u in ('rgb(200, 69, 59)','rgb(229, 118, 109)'))
         setp(pg,contrast='strong')
@@ -35,7 +40,7 @@ with sync_playwright() as p:
     if nb:pg.click('[data-a=newsopen]');pg.wait_for_timeout(300)
     print('Neuheit n52',nb,pg.locator('.sheet').inner_text().find('3D-Optik')>-1)
     pg.reload();pg.wait_for_timeout(600);pg.click('#hamb');pg.wait_for_timeout(200);pg.fill('#msq','gewölbt');pg.wait_for_timeout(300)
-    print('Hilfe-Suche findet Stil',pg.locator('#msres').inner_text().find('Stil')>-1)
+    hs=pg.locator('#msres').inner_text().find('Stil')>-1;print('Hilfe-Suche findet Stil',hs);assert hs
     c.close()
     print(errs)
     b.close()
