@@ -1080,8 +1080,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Vorschlag: unter Darstellung Wahl «Stil»: Flach (Standard, wie jetzt) / 3D; passt mit allen Kontrast-Stufen, «Sehen» geht vor.
 - **«Go» 09.12., umgesetzt:** Wahl «🧊 Stil» unter Darstellung nach «Kontrast» (`S.set.depth` flat/3d, Standard flat), Klasse `html.s3d` (`applyLook`). CSS-Block «Stil 3D» am Ende des Stils: Knöpfe, Auswahlknöpfe, Kacheln, Feld «Produkt» mit Verlauf (`--d3top` → `--soft` → `--d3bot`), Lichtkante oben (`--d3hi`), Kante und Schatten unten (`--d3lo`); Hauptknopf grün gewölbt mit dunkelgrüner Kante; Antippen = 2 px einsinken; Zeilen/Hinweise mit Kante; Felder und Symbol-Kästchen vertieft. Werte hell/dunkel getrennt, Farben folgen dem Kontrast. Dringend bleibt rot, «Sehen» bleibt flach. NEWS n52, Einstellungen-Führung (wofür, «Wenn es dir zu unruhig ist»), Test t62.
 
-### Gewünscht, noch nicht gebaut – Klassisch/Modern wählbar (09.12.2026)
+### Klassisch/Modern wählbar (Wunsch 09.12.2026, umgesetzt 09.12.)
 - Rico 09.12.: «klassisch/modern wählbar».
 - Verständnis Claude: «Klassisch» = Aussehen wie vor dem 09.12. (weisse Flächen, dünne Rahmen, weniger runde Ecken, grüne Rahmen um die Produkt-Symbole); «Modern» = wie jetzt.
 - Ehrlicher Hinweis: Unter Darstellung gibt es schon «Kontrast» und «Stil». Ein dritter Schalter macht es unübersichtlich; «Kontrast: Stark» bringt die Rahmen schon zurück.
-- Vorschlag: «Stil» auf drei Werte erweitern: Klassisch (wie früher) / Modern (Standard) / Modern 3D. Kontrast gilt dann nur für Modern. Wartet auf Ricos Antwort.
+- Vorschlag: «Stil» auf drei Werte erweitern: Klassisch (wie früher) / Modern (Standard) / Modern 3D. Kontrast gilt dann nur für Modern.
+- **«Go» 09.12., umgesetzt:** «🧊 Stil» steht jetzt vor «Kontrast» mit Klassisch (wie früher) / Modern / Modern 3D (`S.set.depth` classic/flat/3d, Standard flat). Klasse `html.classic` (`applyLook`); die Blöcke «Moderne Knöpfe» (`:where(html:not(.classic))`) und «Moderne Flächen»/Kontrast (`:not(.classic)`) gelten dann nicht → Aussehen wie vor dem 09.12. (mit alter Version verglichen: gleich). Kontrast bei Klassisch ausgegraut mit «(nur bei Modern)». NEWS n53, Führung «Stil» und «Kontrast» ergänzt, Test t63.
