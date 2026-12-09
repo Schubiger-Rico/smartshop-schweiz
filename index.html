@@ -163,10 +163,7 @@ html.bigb{--rh:calc(var(--fs)*2.4)}html.bigb .seg{gap:.6em}html.bigb .card{margi
 a{color:var(--lnk)}
 details summary{cursor:pointer;padding:.3em 0}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.pulse{animation:none}}
-/* Moderne Knöpfe (09.12.2026): ohne sichtbaren Rahmen (gleiche Grösse), getönte Fläche, stark gerundet, beim Antippen kurz kleiner. Bei «Sehen» (dicke Rahmen/hoher Kontrast) bleiben Rahmen. */
-:root{--soft:#e4ece7;--softk:#d3ded8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#25332d;--softk:#30413a}}
-:root[data-theme="dark"]{--soft:#25332d;--softk:#30413a}
+/* Moderne Knöpfe (09.12.2026): ohne sichtbaren Rahmen (gleiche Grösse), getönte Fläche (--soft, siehe «Moderne Flächen»), stark gerundet, beim Antippen kurz kleiner. Bei «Sehen» (dicke Rahmen/hoher Kontrast) bleiben Rahmen. */
 .btn,.chip{border-color:transparent;background:var(--soft);border-radius:calc(var(--rh)*.5);transition:transform .08s ease,background-color .15s}
 .btn:active:not([disabled]),.chip:active{transform:scale(.95);background:var(--softk)}
 .btn.pri,.btn.sel,.chip.sel{background:var(--acc);color:var(--onacc);border-color:transparent;box-shadow:0 3px 10px -3px rgba(20,120,0,.5)}
@@ -175,6 +172,21 @@ details summary{cursor:pointer;padding:.3em 0}
 .addw:not(.open) .nmw .nm{background:var(--soft);border-color:transparent;border-radius:calc(var(--rh)*.5)}
 html.thick .btn,html.thick .chip,html.hc .btn,html.hc .chip,html.thick .addw:not(.open) .nmw .nm,html.hc .addw:not(.open) .nmw .nm{border-color:var(--line);background:var(--card)}
 html.thick .btn.pri,html.thick .btn.sel,html.thick .chip.sel,html.hc .btn.pri,html.hc .btn.sel,html.hc .chip.sel{border-color:var(--accd);background:var(--acc)}
+/* Moderne Flächen (09.12.2026): Produktzeilen, Felder, Hinweise, Symbol-Kästchen, Kacheln im gleichen Stil wie die Knöpfe (ohne Rahmen, sanft grün). :where() hält die Gewichtung tief, damit Dringend (rot), gewählte Kacheln, Kategorie-Streifen (inline) gewinnen. Bei «Sehen» (html.thick/html.hc) bleibt alles wie früher. */
+:root{--soft:#dbeee1;--softk:#c6e2cf;--surf:#f6fcf8;--shd:0 1px 3px rgba(20,40,30,.09)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#20392b;--softk:#2b4a37;--surf:#1a2c23;--shd:none}}
+:root[data-theme="dark"]{--soft:#20392b;--softk:#2b4a37;--surf:#1a2c23;--shd:none}
+:where(html:not(.thick):not(.hc)) :is(.card,.ordrow,.ban,.empty,.menu,.field,.tile,.hres),:where(html:not(.thick):not(.hc)) .sheet>div,:where(html:not(.thick):not(.hc)) .addtiles .tile{border-color:transparent}
+:where(html:not(.thick):not(.hc)) :is(.card,.ordrow,.ban,.empty,.field,.hres){border-radius:calc(var(--rh)*.5)}
+:where(html:not(.thick):not(.hc)) .card,:where(html:not(.thick):not(.hc)) .ordrow{background:var(--surf);box-shadow:var(--shd)}
+:where(html:not(.thick):not(.hc)) .tc>.card>.seg{background:var(--surf)}
+:where(html:not(.thick):not(.hc)) .empty{border-style:solid;background:var(--soft)}
+:where(html:not(.thick):not(.hc)) .ban{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+:where(html:not(.thick):not(.hc)) .field,:where(html:not(.thick):not(.hc)) .tile,:where(html:not(.thick):not(.hc)) .addtiles .tile{background:var(--soft)}
+:where(html:not(.thick):not(.hc)) .menu{box-shadow:0 .5em 1.6em -.4em #0006}
+:where(html:not(.thick):not(.hc)) .btn.sq.fsb{border-color:transparent;border-radius:50%}
+html:not(.thick):not(.hc) .ic{border-color:transparent;background:var(--soft);border-radius:30%}
+.addtiles .btn.tile{border-radius:1em}
 </style>
 </head>
 <body>
