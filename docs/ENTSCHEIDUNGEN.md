@@ -1015,3 +1015,13 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Vorschlag: neuer erster Schritt der Begrüssung (vor dem Namen), nur wenn sEBU im Browser läuft (nicht schon als App: `navigator.standalone` / `display-mode: standalone`). iPhone: 3 Schritte (Teilen-Symbol, bei neuem iOS zuerst «…» → «Zum Home-Bildschirm» → «Hinzufügen»), danach sEBU über das neue Symbol öffnen und dort einrichten. Android: Knopf «Installieren» (Chrome-Angebot `beforeinstallprompt`), sonst Schritte über ⋮. Knöpfe «Weiter ohne»/«Später». Später auffindbar unter Einstellungen → Einführung und in der Hilfe-Suche.
 - Wichtig: Die iPhone-App vom Home-Bildschirm hat einen eigenen Speicher (was in Safari eingetragen ist, fehlt dort) – darum ganz am Anfang. Android teilt den Speicher mit Chrome.
 - **Umgesetzt 09.12. (go):** erster Schritt der Begrüssung (vor dem Namen), nur im Browser auf iPhone/Android. iPhone: 4 Schritte mit Teilen-Symbol, Hinweis auf eigenen Speicher und auf WhatsApp/Instagram, «✓ Gemacht» (dann Hinweis: über das neue Symbol öffnen) und «Weiter ohne». Android: «Installieren» (Chrome-Angebot), sonst Schritte über ⋮. Später unter Einstellungen → Einführung. NEWS n48, Test t56.
+
+### Gewünscht, noch nicht gebaut – Erkennung Coop/Migros verbessern (09.12.2026)
+- Rico 09.12.: «Erkennung von Coop und Migros ist recht schlecht.»
+- Analyse (aus dem Code; echte Kartendaten hier nicht abrufbar, overpass-api.de ist in der Arbeitsumgebung gesperrt):
+  1. Keine erneute Prüfung, solange sEBU offen bleibt: Erkennung nur beim Öffnen, beim Zurückkehren nach > 2 Min. oder per 🔄. Wer sEBU vor dem Laden öffnet (Auto, Parkplatz) und offen lässt, wird nie erkannt.
+  2. Distanz zur Mitte des Ladens bzw. zum Kartenpunkt, nicht zum Gebäuderand: Beim Eingang eines grossen Ladens mit Parkplatz ist man oft 60–100 m von der Mitte weg → ausserhalb von 50–80 m.
+  3. Nur ein Kartenserver (overpass-api.de), oft überlastet (Fehler/Zeitüberschreitung, kein eigener Abbruch) → dann nur schon gespeicherte Läden.
+  4. Der erste GPS-Wert im Gebäude ist oft ungenau (100 m und mehr); sEBU nimmt ihn trotzdem.
+- Vorschlag: (1) solange sEBU sichtbar ist und kein Einkauf läuft, etwa jede Minute den Standort prüfen (Kartendaten nur neu laden, wenn man sich > 100 m bewegt hat); (2) Distanz zum Gebäuderand (im Gebäude = 0); (3) zweiter Kartenserver als Rückfall + Abbruch nach 12 s; (4) bei ungenauem Wert kurz auf einen besseren warten.
+- Offen: Was passiert meistens – gar nicht erkannt oder falscher Laden? Wartet auf Antwort und «go».
