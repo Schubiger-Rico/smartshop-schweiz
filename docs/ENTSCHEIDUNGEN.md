@@ -1041,3 +1041,11 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
   - Kein Dazwischenfunken: Während getippt wird, ein Fenster offen ist oder die Führung läuft, wartet die Erkennung und holt danach nach.
   - Hinweis Datenschutz angepasst: «Gespeichert werden nur Orte von Läden, die du wählst – auf deinem Handy.»
   - NEWS n49, Führung (Filialen, 🔄, Einstellungen: zwei neue Schalter), Hilfe-Texte. Test t57 (neu), t10 angepasst.
+
+### «FreeAllAPI» und Sicherheitsprüfung (09.12.2026)
+- Rico 09.12.: «Freeallapi» – verstanden als «gesperrte Server in der Arbeitsumgebung freigeben». Vorschlag: eigene Umgebung mit nur den Adressen, die sEBU braucht (Kartendaten, Open Food Facts, jsdelivr, App-Seite). Von Rico abgelehnt → Umgebung bleibt, echte Kartendaten hier weiter gesperrt (Tests mit nachgebauten Daten).
+- Rico 09.12.: «Ist das App sicher?» → Prüfung mit präparierten Daten in allen Quellen (geteilte Liste, Kartendaten, Open Food Facts, Rezept, Aktionen, Sicherung) und allen Ansichten.
+- Gut: Daten nur auf dem Handy, kein Konto/Server; KI-Schlüssel nicht in Sicherung und Teilen; geteilte Liste nur mit 14-stelligem Zufallscode; Standort nur an die OpenStreetMap-Kartendienste (ohne Namen).
+- Gefunden: (1) Ladennamen in «Wo kaufst du das?» nicht maskiert – Name aus geteilter Liste oder aus OpenStreetMap (über «gemerkter Ort») konnte Code starten. (2) Kennungen geteilter Produkte (id, Kategorie, Liste) wurden ungeprüft in die Seite geschrieben; fehlerhafte geteilte Daten (z. B. Läden als Text statt Liste) liessen sEBU abstürzen. (3) Klein: Kette in der Ansicht «Aktionen», Listenname im Schnellstart-Knopf, Farben/Schriftgrösse aus einer Sicherung.
+- **Behoben 09.12. («bitte beheben»):** Maskieren mit `esc()` an den Stellen; neue Prüfung `cleanItem`/`cleanState` (geteilte Produkte in `remoteFull`, beim Laden und bei «Sicherung laden»): Kennungen nur `[\w-]` (sonst neu bzw. Verweis weg), Läden nur Text-Liste, Menge Zahl, Einheit Text, Erinnerung nur ja/nein, Farben nur `#rgb…`, Schriftgrösse Zahl. Test t58 (neu).
+- Regel für später: Jeder Text aus Daten (Namen, Läden, Kennungen) in HTML immer mit `esc()`; neue Datenquellen von aussen durch `cleanItem`/`cleanState` schicken.
