@@ -480,7 +480,7 @@ function ctrySet(code){if(code==='LI'||code==='CH'){code='CH'}if(!code||(code!==
 function allCh(){var c=ctry(),o=(c==='CH'?CHB:CTRY[c][1].split(',').concat(CHB)).slice(),seen={},u=[];o.forEach(function(x){var k=nk(x);if(!seen[k]){seen[k]=1;u.push(x)}});o=u;(S.cchains||[]).forEach(function(c){if(!seen[nk(c)]){seen[nk(c)]=1;o.push(c)}});return o}
 function typesSorted(){return S.types.slice().sort(function(a,b){return a.id==='sonst'?1:b.id==='sonst'?-1:abc(tname(a),tname(b))})}
 function abc(a,b){return String(a).localeCompare(String(b),'de',{sensitivity:'base'})}
-function shopOpts(){var o=allCh().filter(chainOn);S.mine.forEach(function(m){if(m.off!==true&&o.indexOf(m.name)<0)o.push(m.name)});noLocStores().forEach(function(n){if(o.indexOf(n)<0)o.push(n)});return o.sort(abc)}
+function shopOpts(){var o=allCh().filter(chainOn);S.mine.forEach(function(m){if(m.off!==true&&!(m.auto&&m.chain)&&o.indexOf(m.name)<0)o.push(m.name)});noLocStores().forEach(function(n){if(o.indexOf(n)<0)o.push(n)});return o.sort(abc)}
 function chainOn(c){return S.chains[c]!==false}
 function findItem(id){return S.items.filter(function(x){return x.id===id})[0]}
 function ev(){return S.ev.filter(function(x){return x.id===S.cev&&!x.arch})[0]}
@@ -549,8 +549,18 @@ function sortedItems(){var ord=catOrder();
 /* ===== Filialerkennung (Block 9, Kapitel 2) ===== */
 function rad(){return S.set.radius==='auto'?100:(+S.set.radius||50)}
 var SMALLCH=['Kiosk','Volg','Denner','Migrolino','Coop Pronto','Spar','Apodro','Amavita','Sun Store','TopPharm'],BIGCH=['Manor','Jumbo','Hornbach','Bauhaus','Obi','Ikea','Landi','Interio','Pfister','Micasa','Conforama','Decathlon','Fressnapf','MediaMarkt','Interdiscount','Fust'];
-function autoR(s){if(s.sz)return Math.max(25,Math.min(100,Math.round(s.sz*0.6+20)));if(s.chain&&SMALLCH.indexOf(s.chain)>-1)return 35;if(s.chain&&BIGCH.indexOf(s.chain)>-1)return 80;return 50}
+/* Ladenart aus OpenStreetMap (shop=…): grosse und kleine Läden, die nur als Punkt eingetragen sind. NEART = Läden ohne Kette, die unter «In der Nähe» zum Antippen erscheinen (Hofladen, Metzgerei …) */
+var BIGT=/^(supermarket|department_store|doityourself|hardware|garden_centre|furniture|wholesale)$/,SMALLT=/^(kiosk|convenience|bakery|butcher|pastry|confectionery|cheese|deli|delicatessen|greengrocer|dairy|beverages|chemist)$/,
+ NEART=/^(supermarket|convenience|farm|butcher|bakery|pastry|confectionery|greengrocer|cheese|dairy|deli|delicatessen|beverages|general|kiosk|health_food|organic|seafood|wine|agrarian|chemist|frozen_food)$/,
+ SHOPQ='supermarket|convenience|wholesale|discount|variety_store|department_store|general|doityourself|hardware|garden_centre|farm|agrarian|furniture|electronics|computer|mobile_phone|chemist|clothes|shoes|books|stationery|toys|pet|sports|kiosk|interior_decoration|butcher|bakery|pastry|confectionery|greengrocer|cheese|dairy|deli|delicatessen|beverages|health_food|organic|seafood|wine|frozen_food',
+ KNAME={farm:'Hofladen',butcher:'Metzgerei',bakery:'Bäckerei',pastry:'Konditorei',confectionery:'Confiserie',greengrocer:'Gemüseladen',cheese:'Käserei',dairy:'Molkerei',deli:'Feinkost',delicatessen:'Feinkost',beverages:'Getränkehandel',kiosk:'Kiosk',convenience:'Laden',general:'Dorfladen',supermarket:'Supermarkt',health_food:'Reformhaus',organic:'Bioladen',seafood:'Fischladen',wine:'Weinhandlung',agrarian:'Agrarladen',chemist:'Drogerie',frozen_food:'Tiefkühlladen'};
+/* Radius: Läden mit Umriss (Gebäude) ab dem Rand gemessen, Läden als Punkt je nach Grösse */
+function autoR(s){if(s.b)return 25;if(s.sz)return Math.max(25,Math.min(100,Math.round(s.sz*0.6+20)));if(s.chain&&SMALLCH.indexOf(s.chain)>-1)return 35;if(s.chain&&BIGCH.indexOf(s.chain)>-1)return 80;if(s.k&&BIGT.test(s.k))return 60;if(s.k&&SMALLT.test(s.k))return 35;return 50}
 function effR(s,c){if(S.set.radius!=='auto')return+S.set.radius||50;var base=s.r||autoR(s),acc=(c&&c.accuracy)||0;return Math.max(base,Math.min(Math.round(acc),100))}
+/* Distanz bis zum Rand des Ladens (0 = drin), ohne Umriss bis zum Punkt */
+function edgeD(c,s){var b=s.b;if(!b)return dist(c.latitude,c.longitude,s.lat,s.lon);return dist(c.latitude,c.longitude,Math.max(b[0],Math.min(b[2],c.latitude)),Math.max(b[1],Math.min(b[3],c.longitude)))}
+function curD(c,s){return s.lat==null?null:s.mine?dist(c.latitude,c.longitude,s.lat,s.lon):edgeD(c,s)}
+function dTxt(d){return d==null?'':d<10?t('ganz nah').replace(' ','\u00a0'):(d<100?Math.round(d/5)*5:Math.round(d/10)*10)+'\u00a0m'}
 function navUrl(n){var m=S.mine.filter(function(x){return x.name===n})[0],c=!m&&S.cache.filter(function(x){return x.name===n||x.chain===n})[0],p=m||c;
  return p&&p.lat?'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lon:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n)}
 function mapBtn(n){if(!on('nav'))return'';return'<a class="btn navb" href="'+navUrl(n)+'" target="_blank" rel="noopener">🧭 '+t('Navigation')+'</a>'}
@@ -562,70 +572,160 @@ function chainOfTags(g){var src=[g.brand,g['brand:en'],g.name,g['name:en'],g.ope
  for(var i=0;i<CH.length;i++){var k=nk(CH[i]);if(!k||k.length<=bl)continue;var tk=nkw(CH[i]),sw=k.length<=3||tk.split(' ').some(function(p){return p.length<=2&&p!=='s'});
   if(sw?w.some(function(x){return x.indexOf(' '+tk+' ')>-1||x.indexOf(' '+k+' ')>-1}):f.some(function(x){return x.indexOf(k)>-1})){best=CH[i];bl=k.length}}return best}
 function locate(ok,err){if(!navigator.geolocation){err(t('GPS nicht verfügbar'));return}
- navigator.geolocation.getCurrentPosition(function(p){geoDenied=false;ok(p.coords)},function(e){if(e&&e.code===1)geoDenied=true;err(t('Kein Zugriff auf den Standort'))},{timeout:10000,enableHighAccuracy:true})}
+ navigator.geolocation.getCurrentPosition(function(p){geoFix(p,1);ok(p.coords)},function(e){if(e&&e.code===1)geoDenied=true;err(t('Kein Zugriff auf den Standort'))},{timeout:10000,enableHighAccuracy:true})}
 /* Standort: nur fragen, wenn nötig; vorher kurz erklären; bei Ablehnung klare Hilfe */
 var geoDenied=false,geoPending=null;
 function geoState(cb){try{if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(function(r){cb(r.state)},function(){cb('unknown')});return}}catch(e){}cb('unknown')}
 function needGeo(fn){geoState(function(st){if(st==='granted'){fn();return}if(st==='denied'||geoDenied){sh={t:'lochelp'};R();return}
  if(!S.set.geoAsked){geoPending=fn;sh={t:'geointro'};R();return}fn()})}
 function geoFail(m){if(geoDenied){sh={t:'lochelp'};R()}else say(m)}
-function shGeoIntro(){return'<h2>📍 '+t('Standort erlauben?')+'</h2><p>'+t('sEBU braucht deinen Standort, um Läden zu erkennen und zu speichern. Er wird nur auf deinem Handy verwendet und nirgends gespeichert.')+'</p><p class="small mute">'+t('Gleich fragt Safari – bitte «Erlauben» wählen. Lehnst du ab, merkt sich Safari das, und sEBU kann den Laden später nicht finden.')+'</p><div class="seg"><button class="btn pri" data-a="geogo">'+t('Weiter')+'</button><button class="btn" data-a="shclose">'+t('Jetzt nicht')+'</button></div>'}
+function shGeoIntro(){return'<h2>📍 '+t('Standort erlauben?')+'</h2><p>'+t('sEBU braucht deinen Standort, um Läden zu erkennen und zu speichern. Er wird nur dafür verwendet. Gespeichert werden nur Orte von Läden – auf deinem Handy.')+'</p><p class="small mute">'+t('Gleich fragt Safari – bitte «Erlauben» wählen. Lehnst du ab, merkt sich Safari das, und sEBU kann den Laden später nicht finden.')+'</p><div class="seg"><button class="btn pri" data-a="geogo">'+t('Weiter')+'</button><button class="btn" data-a="shclose">'+t('Jetzt nicht')+'</button></div>'}
 function shLocHelp(){return'<h2>📍 '+t('Kein Zugriff auf den Standort')+'</h2><p>'+t('Safari hat den Standort für sEBU gesperrt (vielleicht wurde einmal «Ablehnen» gewählt). So schaltest du ihn wieder ein:')+'</p><ol style="padding-left:1.3em"><li>'+t('iPhone-Einstellungen → Datenschutz & Sicherheit → Ortungsdienste: oben einschalten.')+'</li><li>'+t('In der Liste «Safari-Websites» → «Beim Verwenden der App» oder «Fragen».')+'</li><li>'+t('iPhone-Einstellungen → Apps → Safari → ganz unten «Standort» → «Fragen» oder «Erlauben» (steht dort «Ablehnen», ist der Standort für alle Webseiten gesperrt).')+'</li><li>'+t('In Safari bei geöffnetem sEBU: links in der Adresszeile «aA» → Website-Einstellungen → Standort → «Erlauben».')+'</li><li>'+t('sEBU ganz schliessen und neu öffnen.')+'</li></ol><div class="seg"><button class="btn pri" data-a="shclose">'+t('Verstanden')+'</button></div>'}
-function search(c,done,err){
- function fromCache(){var o=S.cache.map(function(s){return{chain:s.chain,name:s.name,lat:s.lat,lon:s.lon,sz:s.sz||0,d:dist(c.latitude,c.longitude,s.lat,s.lon)}}).filter(function(s){return s.d<=1000}).sort(function(a,b){return a.d-b.d});
-  if(o.length)done(o,true);else err(t('Filialdaten nicht erreichbar'))}
- if(!navigator.onLine){fromCache();return}
- var r=Math.max(1000,rad()),q='[out:json][timeout:15];nwr["shop"~"supermarket|convenience|wholesale|discount|variety_store|department_store|general|doityourself|hardware|garden_centre|farm|agrarian|furniture|electronics|computer|mobile_phone|chemist|clothes|shoes|books|stationery|toys|pet|sports|kiosk|interior_decoration"](around:'+r+','+c.latitude+','+c.longitude+');out bb tags;'+'is_in('+c.latitude+','+c.longitude+')->.a;area.a["admin_level"="2"];out tags;';
- fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){
-  j.elements.forEach(function(e){var g=e.tags||{};if(e.type==='area'&&g['ISO3166-1'])ctrySet(String(g['ISO3166-1']).toUpperCase())});
-  var o=[];j.elements.forEach(function(e){if(e.type==='area')return;var g=e.tags||{},ch=chainOfTags(g),bd=e.bounds,la=e.lat||(e.center&&e.center.lat)||(bd&&(bd.minlat+bd.maxlat)/2),lo=e.lon||(e.center&&e.center.lon)||(bd&&(bd.minlon+bd.maxlon)/2),sz=bd?dist(bd.minlat,bd.minlon,bd.maxlat,bd.maxlon):0;
-   if(ch&&la&&lo)o.push({chain:ch,name:g.name||ch,lat:la,lon:lo,sz:sz||0,d:dist(c.latitude,c.longitude,la,lo)})});
-  o.sort(function(a,b){return a.d-b.d});
-  o.forEach(function(s){if(!S.cache.some(function(x){return x.name===s.name&&Math.abs(x.lat-s.lat)<1e-4}))S.cache.push({chain:s.chain,name:s.name,lat:s.lat,lon:s.lon,sz:s.sz||0})});
-  S.cache=S.cache.slice(-300);save();done(o,false)}).catch(fromCache)}
+/* Kartendaten (OpenStreetMap über Overpass): bei Störung automatisch der nächste Server, Abbruch nach 12 s */
+var OVP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'],ovpI=0;
+function ovp(q){if(!navigator.onLine)return Promise.reject('offline');var n=0;
+ function go(i){var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},12000):0;
+  return fetch(OVP[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:ac?ac.signal:void 0})
+   .then(function(x){if(!x.ok)throw x.status;return x.json()}).then(function(j){clearTimeout(tm);ovpI=i;return j},function(e){clearTimeout(tm);if(++n<OVP.length)return go((i+1)%OVP.length);throw e})}
+ return go(ovpI)}
+/* Laufend messen, solange sEBU offen ist: Standort laufend (watchPosition), neu bewerten höchstens alle 2 s, Kartendaten nur neu holen, wenn du über 500 m weiter bist.
+   Während eines Einkaufs, im Hintergrund und bei «Aus» ruht das GPS. */
+var geoPress=0,geo={w:null,iv:null,c:null,t:0,t0:0,fastT:0,ok:0,man:0,one:0,def:0,ev:0,evT:null,raw:[],q:null,qBusy:0,qFail:0,tc:null,tcT:0,sig:''},nearOff=[],nearHid=null;
+function geoWant(){if(document.hidden||geoDenied||!navigator.geolocation||!geo.ok)return false;if(geo.man)return true;if(S.set.gps==='off')return false;if(sh&&sh.t==='store')return true;return!S.shop&&!!S.ob.done&&(S.set.gpsLive!==false||!!geo.one)}
+function geoSync(){var w=geoWant();
+ if(w&&geo.w==null){geo.t0=Date.now();try{geo.w=navigator.geolocation.watchPosition(geoFix,geoErr,{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}catch(e){geo.w=null;return}clearInterval(geo.iv);geo.iv=setInterval(geoTick,4000)}
+ else if(!w&&geo.w!=null){try{navigator.geolocation.clearWatch(geo.w)}catch(e){}geo.w=null;clearInterval(geo.iv);geo.iv=null}}
+function geoFix(p,quiet){var c=p.coords,now=Date.now();if(c.speed>4&&(c.accuracy||0)<=50)geo.fastT=now;/* Tempo nur vom Gerät (GPS), nicht aus springenden Messungen berechnet */
+ geoDenied=false;geo.ok=1;geo.c=c;geo.t=now;lastGps=now;if(!quiet)geoSoon()}
+function geoErr(e){if(!e||e.code!==1)return;geoDenied=true;geo.ok=0;var m=geo.man;geo.man=0;geo.one=0;geoSync();if(m)geoFail(t('Kein Zugriff auf den Standort'))}
+['pointerdown','touchstart'].forEach(function(n){document.addEventListener(n,function(){geoPress=Date.now()},{capture:true,passive:true})});
+function geoSoon(){clearTimeout(geo.evT);var w=2000-(Date.now()-geo.ev);if(w<=0)gpsEval();else geo.evT=setTimeout(gpsEval,w)}
+function geoTick(){if(geo.man&&Date.now()-geo.man>20000){geo.man=0;stMsg=t('Kein genauer Standort gefunden. Draussen klappt es besser.');say(stMsg);geoSync();geoShow(1);return}if(geo.c&&(geo.def||geo.man||geo.one))gpsEval()}
+/* Nicht dazwischenfunken, solange jemand tippt, ein Fenster offen ist oder die Führung läuft */
+function geoBusy(){var a=document.activeElement;return!!(sh||editId||tour||menu||lp||!S.ob.done||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))}
+function nearKey(s){return s.name+'@'+(+s.lat).toFixed(5)+','+(+s.lon).toFixed(5)}
+function mineNear(c){var o=[];S.mine.forEach(function(m){if(m.off===true||m.lat==null||m.chain&&!chainOn(m.chain))return;o.push({chain:m.chain||t('Eigener Laden'),name:m.name,r:m.r||25,lat:m.lat,lon:m.lon,mine:1,d:dist(c.latitude,c.longitude,m.lat,m.lon)})});return o}
+/* Läden und eigene Orte rund um c, nach Distanz, jeder Name einmal */
+function nearCands(c,maxD){var u={};return mineNear(c).concat(near.filter(function(s){return s.chain?chainOn(s.chain):true})).filter(function(s){return s.d<=maxD})
+ .sort(function(a,b){return a.d-b.d||(b.mine?1:0)-(a.mine?1:0)}).filter(function(s){var k=nk(s.name);if(u[k])return false;u[k]=1;return true})}
+function nearFetch(c){geo.qBusy=1;var la=c.latitude,lo=c.longitude,q='[out:json][timeout:15];nwr["shop"~"^('+SHOPQ+')$"](around:'+Math.max(1000,rad())+','+la+','+lo+');out bb tags;is_in('+la+','+lo+')->.a;area.a["admin_level"="2"];out tags;';
+ ovp(q).then(function(j){var el=j.elements||[],o=[];
+  el.forEach(function(e){var g=e.tags||{};if(e.type==='area'&&g['ISO3166-1'])ctrySet(String(g['ISO3166-1']).toUpperCase())});
+  el.forEach(function(e){if(e.type==='area')return;var g=e.tags||{},ch=chainOfTags(g),k=String(g.shop||'');if(!ch&&!NEART.test(k))return;
+   var bd=e.bounds,a=e.lat||(e.center&&e.center.lat)||(bd&&(bd.minlat+bd.maxlat)/2),b=e.lon||(e.center&&e.center.lon)||(bd&&(bd.minlon+bd.maxlon)/2);if(!a||!b)return;
+   var x={chain:ch||null,name:g.name||ch||t(KNAME[k]||'Laden'),k:k,lat:a,lon:b,sz:bd?dist(bd.minlat,bd.minlon,bd.maxlat,bd.maxlon):0};if(bd)x.b=[bd.minlat,bd.minlon,bd.maxlat,bd.maxlon];o.push(x)});
+  o.forEach(function(x){if(!x.chain)return;var y=S.cache.filter(function(y){return y.name===x.name&&Math.abs(y.lat-x.lat)<1e-4&&Math.abs(y.lon-x.lon)<1e-4})[0];
+   if(y){y.sz=x.sz;y.k=x.k;if(x.b)y.b=x.b}else{y={chain:x.chain,name:x.name,lat:x.lat,lon:x.lon,sz:x.sz,k:x.k};if(x.b)y.b=x.b;S.cache.push(y)}});
+  S.cache=S.cache.slice(-300);geo.raw=o;geo.q={lat:la,lon:lo};geo.qFail=0;geo.qBusy=0;store();gpsEval()
+ },function(){geo.qBusy=0;geo.qFail=Date.now();gpsEval()})}
+/* Abgelehnte Läden gelten, bis du 300 m weiter bist */
+function declinedNow(c){var o={};Object.keys(declined).forEach(function(k){var p=declined[k];if(p&&p.lat!=null&&c&&dist(c.latitude,c.longitude,p.lat,p.lon)>300)delete declined[k];else o[nk(k)]=1});return o}
+function decl(n){declined[n]=geo.c&&Date.now()-geo.t<120000?{lat:geo.c.latitude,lon:geo.c.longitude}:1}
+function hideNear(){nearOff=[];nearHid=geo.c?{lat:geo.c.latitude,lon:geo.c.longitude}:null}
+function itemsAt(s){var a=nk(s.name),b=s.chain?nk(s.chain):'';return S.items.filter(function(i){var l=(i.stores||[]).slice();if(i.stext)l.push(i.stext);return l.some(function(x){var k=nk(x);return k&&(k===a||k===b)})}).length}
+/* «Welcher Laden?»: Läden mit Produkten auf der Liste zuerst, dann die oft besuchten, dann die nahen */
+function pickSort(g){var vis=visits();return g.slice().sort(function(a,b){return(itemsAt(b)-itemsAt(a))||((vis[b.name]||0)-(vis[a.name]||0))||a.d-b.d}).slice(0,4)}
+/* Gelernte Wahl: der Laden, der früher gegen alle anderen der Gruppe gewählt wurde */
+function pickWin(g){var L=S.learn.pick||{};for(var i=0;i<g.length;i++){var m=g[i];if(g.every(function(o){return o===m||L[pairKey(m,o)]===m.name}))return m}return null}
+function pendStill(c){var d=pend&&curD(c,pend);return d!=null&&d<=effR(pend,c)+20}
+/* Du korrigierst die Erkennung: der gewählte Laden gewinnt künftig gegen den erkannten, ein hier falsch gemerkter Ort wird gelöscht */
+var lastNo=null;
+function fixWrong(s){var w=cur&&nk(cur.name)!==nk(s.name)?cur.name:lastNo&&nk(lastNo)!==nk(s.name)?lastNo:null;lastNo=null;if(!w)return;S.learn.pick=S.learn.pick||{};S.learn.pick[pairKey(s,{name:w})]=s.name;
+ var c=geo.c&&Date.now()-geo.t<120000?geo.c:null;if(c)S.mine=S.mine.filter(function(m){return!(m.auto&&nk(m.name)===nk(w)&&m.lat!=null&&dist(c.latitude,c.longitude,m.lat,m.lon)<=60)})}
+function curLeave(){cur=null;pend=null;pick=null;if(listAutoOn&&!S.shop){listAutoOn=false;S.curList='L0'}}
+function nearOffers(c){if(S.set.nearBan===false||(c.accuracy||0)>75)return[];var no=S.learn.nearNo||[],dc=declinedNow(c);
+ return nearCands(c,100).filter(function(s){return no.indexOf(nearKey(s))<0&&!dc[nk(s.name)]}).slice(0,3)}
+function gpsEval(){clearTimeout(geo.evT);geo.ev=Date.now();var c=geo.c,now=geo.ev,man=geo.man;if(!c||now-geo.t>60000)return;
+ var acc=Math.round(c.accuracy||0),far=!geo.q||dist(c.latitude,c.longitude,geo.q.lat,geo.q.lon)>500;
+ /* Unterwegs (Auto, Velo): nicht beim Vorbeifahren erkennen, erst 30 s nach dem Anhalten */
+ if(!man&&now-geo.fastT<30000){stMsg=t('Unterwegs – sEBU wartet, bis du anhältst.')+' · GPS ±'+acc+' m';geoShow();return}
+ if(far&&!geo.qBusy&&acc<=1000&&(!geo.qFail||now-geo.qFail>60000||man>geo.qFail))nearFetch(c);
+ if(acc<=100&&(man||!geo.tc||dist(c.latitude,c.longitude,geo.tc.lat,geo.tc.lon)>80&&now-geo.tcT>30000)){geo.tc={lat:c.latitude,lon:c.longitude};geo.tcT=now;typeCheck(c)}
+ var seen={},src=geo.raw.slice();src.forEach(function(x){seen[nearKey(x)]=1});S.cache.forEach(function(x){if(!seen[nearKey(x)])src.push(x)});
+ near=src.map(function(x){var o={};for(var k in x)o[k]=x[k];o.d=edgeD(c,x);return o}).filter(function(x){return x.d<=1000}).sort(function(a,b){return a.d-b.d});
+ var fresh=!far||(!geo.qBusy&&!!geo.qFail)||!navigator.onLine,wait=man?(acc>60||!fresh)&&now-man<10000:acc>60&&now-geo.t0<12000;
+ stMsg=(fresh||man&&!wait?t('{0} Läden im Umkreis',near.filter(function(x){return x.chain?chainOn(x.chain):1}).length)+(geo.qFail&&!geo.raw.length?' ('+t('gespeichert')+')':''):t('Suche …'))+' · GPS ±'+acc+' m';
+ if(wait){geoShow();return}
+ if(!man&&S.shop){geoShow();return}
+ if(!man&&geoBusy()){geo.def=1;geoShow();return}
+ geo.def=0;var dc=declinedNow(c),T=Math.max(15,Math.min(acc,25)),byD=function(a,b){return a.d-b.d},uq=function(l){var u={};return l.filter(function(x){var k=nk(x.name);if(u[k])return false;u[k]=1;return true})};
+ var mine=mineNear(c).filter(function(x){return!dc[nk(x.name)]}),osm=fresh||man?near.filter(function(x){return x.chain&&chainOn(x.chain)&&!dc[nk(x.name)]}):[];
+ var cand=uq(mine.concat(osm).filter(function(x){return x.d<=effR(x,c)}).sort(byD)),strong=mine.filter(function(x){return x.d<=x.r}).sort(byD),f=null,grp=null;
+ if(!fresh&&!man&&!strong.length){geoShow();return}
+ /* Selbst gespeicherte und gelernte Orte gehen vor, sonst der nächste Laden; mehrere fast gleich nah → nachfragen */
+ if(strong.length){f=strong[0];grp=uq(strong.filter(function(x){return x.d-f.d<10}))}else if(cand.length){f=cand[0];grp=cand.filter(function(x){return x.d-f.d<T})}
+ if(grp&&grp.length<2)grp=null;
+ if(grp){var w=pickWin(grp);if(w){f=w;grp=null}}
+ if(man){geoDone(f,grp,acc);return}
+ /* Ruhe nach ✕, «Keiner» oder «Nein»: hier (150 m) nichts Neues vorschlagen, bis du weitergehst, sEBU neu öffnest oder 🔄 tippst */
+ if(nearHid&&dist(c.latitude,c.longitude,nearHid.lat,nearHid.lon)<150){geoEnd();return}nearHid=null;
+ if(cur){var cd=curD(c,cur),inG=grp&&grp.some(function(x){return nk(x.name)===nk(cur.name)});
+  if(inG||f&&nk(f.name)===nk(cur.name)){pend=null;pick=null;nearOff=[];geoEnd();return}
+  if(cd==null){geoEnd();return}
+  var still=cd<=effR(cur,c)+20;
+  /* Der Laden passt noch: bleibt, ausser die neue Messung ist genauer und ein anderer ist klar näher */
+  if(still&&!(f&&!grp&&acc<=cur.acc)){geoEnd();return}
+  if(!still&&!f&&!grp){if(cd>Math.max(300,effR(cur,c)*3)&&acc<=50)curLeave();else{geoEnd();return}}}
+ if(grp){if(!(pick&&pick.length===Math.min(4,grp.length)&&grp.every(function(x){return pick.some(function(p){return p.name===x.name})})))pick=pickSort(grp);pend=null;nearOff=[];geoEnd();return}
+ pick=null;
+ if(f){nearOff=[];if(S.set.gps==='auto'&&acc<=60)setCur(f,acc);else if(!(pend&&pend.name===f.name)&&!pendStill(c))pend=f;geoEnd();return}
+ if(pend&&!pendStill(c))pend=null;
+ nearOff=cur||pend?[]:nearOffers(c);geoEnd()}
+function geoEnd(){if(geo.one){geo.one=0;geoSync()}geoShow()}
+/* Ergebnis der Suche mit 🔄 / «Jetzt suchen»: nichts erkannt → «Laden wählen» mit «In der Nähe» */
+function geoDone(f,grp,acc){geo.man=0;geo.one=0;var st=sh&&sh.t==='store';
+ if(grp){pick=pickSort(grp);pend=null;nearOff=[];if(st)sh=null;say(t('Welcher Laden?'))}
+ else if(f){pick=null;nearOff=[];if(st)sh=null;if(S.set.gps==='auto')setCur(f,acc);else pend=f;say(t('Gefunden: {0}',f.name))}
+ else{cur=null;pend=null;pick=null;nearOff=[];say(t('Kein Laden erkannt – wähle ihn hier.'));if(!st){storeAll=false;sh={t:'store'}}}
+ geoSync();geoShow(1)}
+function geoSig(){return[cur&&cur.name,pend&&pend.name,pick&&pick.map(function(x){return x.name}).join('|'),nearOff.map(function(x){return x.name+Math.round(x.d/10)}).join('|')].join('#')}
+function geoShow(force){var m=$('#stmsg');if(m)m.textContent=stMsg;var sn=$('#stnear');if(sn&&Date.now()-geoPress>800){var nh=nearHtml();if(sn.innerHTML!==nh)sn.innerHTML=nh}
+ var g=geoSig();if(g===geo.sig&&!force)return;if(!force&&geoBusy()){geo.def=1;return}geo.sig=g;R()}
+/* Ort merken: Wählst du einen Laden von Hand, der laut Karte in der Nähe ist, erkennt sEBU ihn hier künftig sofort (unter Filialen → Eigene Läden mit 📌) */
+function learnSpot(s){if(!s||s.mine||S.learn.on===false)return;
+ function go(c){if((c.accuracy||0)>50)return;var p=s.lat!=null?s:nearCands(c,150).filter(function(x){return!x.mine&&(nk(x.name)===nk(s.name)||x.chain&&nk(x.chain)===nk(s.name))})[0];
+  if(!p||edgeD(c,p)>150)return;if(S.mine.some(function(m){return nk(m.name)===nk(s.name)&&m.lat!=null&&dist(c.latitude,c.longitude,m.lat,m.lon)<=(m.r||25)}))return;
+  var big=(p.sz||0)>=100||BIGCH.indexOf(s.chain)>-1||BIGT.test(p.k||''),m={name:s.name,lat:c.latitude,lon:c.longitude,r:big?50:25,auto:1};if(s.chain&&s.chain!==t('Eigener Laden'))m.chain=s.chain;S.mine.push(m);
+  var au=S.mine.filter(function(x){return x.auto});if(au.length>100)S.mine.splice(S.mine.indexOf(au[0]),1);save();say(t('Gemerkt: Nächstes Mal erkennt sEBU «{0}» hier sofort.',s.name),3500)}
+ if(geo.c&&Date.now()-geo.t<30000)go(geo.c);else if(geo.ok&&navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){geoFix(p,1);go(p.coords)},function(){},{timeout:10000,enableHighAccuracy:true,maximumAge:5000})}
+function nearBtn(x){return'<button class="btn" data-a="nearset" data-k="'+esc(nearKey(x))+'" data-n="'+esc(x.name)+'" data-c="'+esc(x.chain||x.name)+'"><span>'+esc(x.name)+' <small>·\u00a0'+dTxt(x.d)+'</small></span></button>'}
+function nearHtml(){var c=geo.c;
+ if(!c||Date.now()-geo.t>120000)return geo.w!=null||geo.man?'<p class="small mute">'+t('Suche …')+'</p>':'<div class="seg"><button class="btn" data-a="gpsnow">📍 '+t('Läden in der Nähe suchen')+'</button></div>';
+ var l=nearCands(c,300).slice(0,8);if(!l.length)return'<p class="small mute">'+t(geo.qBusy?'Suche …':'Keine Läden in der Nähe gefunden.')+'</p>';
+ return'<div class="seg">'+l.map(nearBtn).join('')+'</div>'+((c.accuracy||0)>60?'<p class="small mute">'+t('Standort noch ungenau (±{0} m) – die Distanzen sind ungefähr.',Math.round(c.accuracy))+'</p>':'')}
 function visits(){var v={};S.hist.forEach(function(h){if(h.store)v[h.store]=(v[h.store]||0)+1});return v}
 function pairKey(a,b){return[a.name,b.name].sort().join('|')}
-function setCur(f){var n=!cur||cur.name!==f.name;cur=f;pend=null;pick=null;
+function setCur(f,acc){var n=!cur||cur.name!==f.name;cur=f;cur.acc=acc==null?-1:acc;pend=null;pick=null;nearOff=[];
  if(n&&S.set.listAuto!==false){var lf=listForStore(f);if(lf&&lf.id!==curL()){S.curList=lf.id;listAutoOn=true;say(t('Liste «{0}» geöffnet.',lname(lf)))}}
  if(n){if(S.set.vib&&navigator.vibrate)navigator.vibrate(120);if(S.set.openList)view='list';
   if(S.set.shopAuto&&!S.shop)shopStart(f.name,f.chain||f.name)}}
+/* Erkennung starten: beim Öffnen sofort (nur wenn der Standort schon erlaubt ist), mit 🔄 von Hand */
 function gpsDetect(manual){
- if(S.set.gps==='off'&&!manual)return;
- if(!manual&&!gpsDetect.ok){geoState(function(st){if(st==='granted'||(st==='unknown'&&S.set.geoAsked)){gpsDetect.ok=1;gpsDetect(false);gpsDetect.ok=0}});return}
- if(S.shop&&!manual)return;
- stMsg=t('Suche …');if(manual)R();
- locate(function(c){
-  lastGps=Date.now();typeCheck(c);
-  var mine=S.mine.filter(function(m){return m.off!==true}).map(function(m){return{chain:t('Eigener Laden'),name:m.name,r:m.r||25,d:dist(c.latitude,c.longitude,m.lat,m.lon)}});
-  search(c,function(o,fc){near=o;
-   var vis=visits(),all=mine.concat(o.filter(function(s){return chainOn(s.chain)})).filter(function(s){return s.d<=effR(s,c)});
-   all.sort(function(a,b){return Math.abs(a.d-b.d)>15?a.d-b.d:((vis[b.name]||0)-(vis[a.name]||0)||a.d-b.d)});
-   var f=all[0],g=all[1];stMsg=t('{0} Filialen im Umkreis',o.length)+(fc?' ('+t('gespeichert')+')':'');pick=null;
-   if(f&&g&&g.name!==f.name&&Math.abs(f.d-g.d)<15){var lp=S.learn.pick&&S.learn.pick[pairKey(f,g)];
-    if(lp===g.name)f=g;else if(lp!==f.name&&!(cur&&(cur.name===f.name||cur.name===g.name))){if(declined[f.name])f=g;else if(!declined[g.name]){pick=[f,g];pend=null;R();if(manual)say(t('Welcher Laden?'));return}}}
-   if(!f){if(manual||!cur)cur=null;stMsg+=' · '+(S.set.radius==='auto'?t('keine in der Nähe'):t('keine im Radius von {0} m',S.set.radius))}
-   else if(S.set.gps==='auto')setCur(f);
-   else if(!declined[f.name])pend=f;
-   R();if(manual)say(f?t('Gefunden: {0}',f.name):stMsg)},function(m){stMsg=m;R();if(manual)say(m)})},function(m){stMsg=m;R();if(manual)say(m)})}
+ if(!navigator.geolocation){stMsg=t('GPS nicht verfügbar');if(manual)say(stMsg);return}
+ if(manual){geo.man=Date.now();geo.ok=1;geoDenied=false;stMsg=t('Suche …');R();geoSync();if(geo.c&&Date.now()-geo.t<10000)gpsEval();return}
+ if(S.set.gps==='off')return;
+ geoState(function(st){if(st==='granted'||(st==='unknown'&&S.set.geoAsked)){geo.ok=1;if(S.set.gpsLive===false)geo.one=1;geoSync();if(geo.c&&Date.now()-geo.t<10000)geoSoon()}})}
 function typeCheck(c){if(!navigator.onLine)return;
  var act=S.types.filter(function(x){return x.on!==false&&x.id!=='sonst'&&S.items.some(function(i){return i.type===x.id})});if(!act.length){nearT=[];return}
  var r=Math.max(25,rad()),ll=r+','+c.latitude+','+c.longitude,parts=[];
  act.forEach(function(x){if(x.custom){var k=String(x.kw||x.name).replace(/["\\]/g,'');parts.push('nwr["name"~"'+k+'",i](around:'+ll+');')}else{var o=OSMT[x.id];if(o.shop)parts.push('nwr["shop"~"'+o.shop+'"](around:'+ll+');');if(o.amenity)parts.push('nwr["amenity"="'+o.amenity+'"](around:'+ll+');')}});
  var q='[out:json][timeout:15];('+parts.join('')+');out center tags;';
- fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){
+ ovp(q).then(function(j){
   var res={};j.elements.forEach(function(e){var g=e.tags||{},la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);if(!la||!lo)return;var d=dist(c.latitude,c.longitude,la,lo);
    act.forEach(function(x){var ok;if(x.custom){var kw=String(x.kw||x.name).toLowerCase();ok=String(g.name||'').toLowerCase().indexOf(kw)>-1}else{var o=OSMT[x.id];ok=(o.shop&&new RegExp('^('+o.shop+')$').test(g.shop||''))||(o.amenity&&g.amenity===o.amenity)}
     if(ok&&d<=r&&(!res[x.id]||d<res[x.id].d))res[x.id]={id:x.id,d:d,key:x.id+'@'+la.toFixed(3)+','+lo.toFixed(3)}})});
   nearT=Object.keys(res).map(function(k){return res[k]});
-  nearT.forEach(function(n){if(!dismissedNow[n.key]&&S.dismiss.indexOf(n.key)<0){dismissedNow[n.key]=1;if(S.set.vib&&navigator.vibrate)navigator.vibrate(120)}});R()}).catch(function(){})}
+  nearT.forEach(function(n){if(!dismissedNow[n.key]&&S.dismiss.indexOf(n.key)<0){dismissedNow[n.key]=1;if(S.set.vib&&navigator.vibrate)navigator.vibrate(120)}});
+  var sg=nearT.map(function(n){return n.key}).join('|');if(sg!==typeCheck.sg){typeCheck.sg=sg;if(geoBusy())geo.def=1;else R()}},function(){})}
 function typBanner(){var h='';nearT.forEach(function(n){if(S.dismiss.indexOf(n.key)>-1)return;var c=S.items.filter(function(i){return i.type===n.id}).length,tp=typeOf(n.id);if(!c||!tp)return;
  h+='<div class="ban"><span>'+tp.icon+' '+t('{0} in der Nähe: {1} zu besorgen',esc(tname(tp)),c===1?t('1 Ding'):t('{0} Dinge',c))+'</span><span class="seg"><button class="btn pri" data-a="typego">'+t('Ansehen')+'</button><button class="btn sq" data-a="typeno" data-k="'+esc(n.key)+'" aria-label="'+t('Schliessen')+'">✕</button></span></div>'});return h}
 function catsLine(){var o={};S.items.forEach(function(i){var c=i.cat&&cat(i.cat);var k=c?cname(c):t('Übrige');o[k]=(o[k]||0)+1});return Object.keys(o).map(function(k){return k+' ('+o[k]+')'}).join(' · ')}
 function banner(){
- if(pick)return'<div class="ban" id="pickban"><span>'+t('Welcher Laden? Zwei sind fast gleich nah.')+'<br><span class="small mute">'+t('Ich merke mir deine Wahl für diese zwei Läden.')+'</span></span><div class="seg">'+pick.map(function(x,i){return'<button class="btn pri" data-a="pick" data-v="'+i+'">'+esc(x.name)+' ('+x.d+' m)</button>'}).join('')+'<button class="btn" data-a="pickno">'+t('Keiner')+'</button></div></div>';
- if(pend)return'<div class="ban"><span>'+t('Du scheinst bei {0} zu sein ({1} m).','<b>'+esc(pend.name)+'</b>',pend.d)+'</span><div class="seg"><button class="btn pri" data-a="yes">'+t('Ja')+'</button><button class="btn" data-a="no">'+t('Nein')+'</button></div></div>';
- if(cur)return'<div class="ban"><span>📍 <b>'+esc(cur.name)+'</b>'+(cur.d!=null?' · '+cur.d+' m':'')+'</span><button class="btn sq" data-a="no" aria-label="'+t('Filiale verwerfen')+'">✕</button></div>'
+ if(pick)return'<div class="ban" id="pickban"><span>'+t(pick.length>2?'Welcher Laden? Mehrere sind fast gleich nah.':'Welcher Laden? Zwei sind fast gleich nah.')+'<br><span class="small mute">'+t('Ich merke mir deine Wahl.')+'</span></span><div class="seg">'+pick.map(function(x,i){var n=itemsAt(x);return'<button class="btn pri" data-a="pick" data-v="'+i+'"><span>'+esc(x.name)+' ·\u00a0'+dTxt(x.d)+(n?' <small>('+(n===1?t('1 Produkt'):t('{0} Produkte',n))+')</small>':'')+'</span></button>'}).join('')+'<button class="btn" data-a="storepick">'+t('Anderer …')+'</button><button class="btn" data-a="pickno">'+t('Keiner')+'</button></div></div>';
+ if(pend)return'<div class="ban"><span>'+t('Du scheinst bei {0} zu sein ({1}).','<b>'+esc(pend.name)+'</b>',dTxt(pend.d))+'</span><div class="seg"><button class="btn pri" data-a="yes">'+t('Ja')+'</button><button class="btn" data-a="no">'+t('Nein')+'</button></div></div>';
+ if(cur)return'<div class="ban"><span>📍 <b>'+esc(cur.name)+'</b>'+(cur.d!=null?' · '+dTxt(cur.d):'')+'</span><button class="btn sq" data-a="no" aria-label="'+t('Filiale verwerfen')+'">✕</button></div>'
   +(S.set.cats&&S.items.length?'<div class="ban"><span class="small">'+esc(catsLine())+'</span></div>':'');
+ if(nearOff.length&&!S.shop)return'<div class="ban" id="nearban"><span>🏪 '+t('In der Nähe – bist du in einem dieser Läden?')+'</span><div class="seg">'+nearOff.map(nearBtn).join('')+'<button class="btn" data-a="storepick">'+t('Anderer …')+'</button><button class="btn sq" data-a="nearno" aria-label="'+t('Nicht anbieten')+'">✕</button></div></div>';
  return''}
 function quickNav(){var q=S.set.quick;if(!q)return null;return NAV.concat(MORE).filter(function(n){return n[0]===q})[0]||null}
 function quickBtn(){var n=quickNav();if(!n)return'';if(n[0]==='lists'){var al=listById(curL())||{id:'L0',name:'Allgemein'};return'<button class="btn qkb ql" data-a="quick" aria-label="'+t('Einkaufsliste wählen, aktiv: {0}',lname(al))+'">'+n[1]+'<small>'+esc(lname(al))+'</small></button>'}return'<button class="btn sq qkb" data-a="quick" aria-label="'+t('Schnellstart: {0}',t(n[2]))+'">'+n[1]+'</button>'}
@@ -902,7 +1002,8 @@ var NEWS=[
  ['n45','🅿️','Park-App verbinden: Beim ersten Tippen auf 🅿️ zeigt sEBU Schritt für Schritt, wie du den iPhone-Kurzbefehl für deine Park-App einrichtest.',[['settings','#parkh','Die Anleitung findest du auch hier.',{'sub':'liste'}]]],
  ['n46','🅿️','Park-App: In der Anleitung wählst du jetzt gleich deine App (EasyPark, Parkingpay oder eine andere). Auf Android öffnet 🅿️ die Seite der App im Play Store – dort «Öffnen» tippen.',[['settings','#parkh','Hier wählst du deine Park-App.',{'sub':'liste'}]]],
  ['n47','🌏','Thailand: sEBU erkennt jetzt auch 7-Eleven, Lotus\'s, Big C, Tops, Makro und weitere Ketten dort. Grossmärkte wie Makro, Costco oder Metro werden jetzt überall erkannt.',[['settings','[data-chg=ctry]','Hier siehst du das Land oder wählst es selbst.',{sub:'stores'}]]],
- ['n48','📲','Als App auf den Startbildschirm: Unter Einstellungen → Einführung zeigt sEBU, wie du es mit eigenem Symbol wie eine App öffnest (iPhone und Android).',[['settings','[data-a=homehelp]','Hier findest du die Anleitung.',{sub:'tour'}]]]];
+ ['n48','📲','Als App auf den Startbildschirm: Unter Einstellungen → Einführung zeigt sEBU, wie du es mit eigenem Symbol wie eine App öffnest (iPhone und Android).',[['settings','[data-a=homehelp]','Hier findest du die Anleitung.',{sub:'tour'}]]],
+ ['n49','📍','Bessere Ladenerkennung: sEBU sucht beim Öffnen sofort und misst laufend weiter, solange es offen ist. Läden in der Nähe tippst du direkt an (auch Hofläden), und sEBU merkt sich deine Wahl für diesen Ort.',[['settings','row:Laufend messen','Hier schaltest du das laufende Messen ein oder aus.',{sub:'gps'}],['settings','row:Läden in der Nähe','Und hier die Läden in der Nähe zum Antippen.',{sub:'gps'}]]]];
 function newsBanner(){var n=S.ob.done&&S.set.news!==false?newsNew().length:0;if(!n)return'';return'<div class="ban"><span style="flex:1 1 8em;min-width:0">✨ <b>'+t('Neu in sEBU')+'</b> · '+t(n===1?'1 neue Funktion':'{0} neue Funktionen',n)+'</span><button class="btn pri" style="flex:none;margin-left:auto" data-a="newsopen">'+t('Ansehen')+'</button><button class="btn sq dealxb" data-a="newsok" aria-label="'+t('Ausblenden')+'">✕</button></div>'}
 function newsNew(){var i=-1;for(var k=0;k<NEWS.length;k++)if(NEWS[k][0]===S.set.newsSeen)i=k;return NEWS.slice(i+1)}
 function newsSteps(n){return(n[3]||[]).map(function(x){return st(x[0],x[1],x[2],0,Object.assign({ro:1},x[3]||{}))})}
@@ -938,7 +1039,7 @@ function listForStore(f){if(!f)return null;return(S.lists||[]).filter(function(l
 function listBar(){if(!S.lists||S.lists.length<2)return'';var c=curL(),h='<div class="seg lbar" id="lbar" style="margin-bottom:.5em;flex-wrap:wrap">';
  S.lists.forEach(function(l){var n=S.items.filter(function(i){return listOf(i)===l.id}).length;h+='<button class="chip'+(l.id===c?' sel':'')+'" data-a="listset" data-v="'+l.id+'">🧾 '+esc(lname(l))+(n?' ('+n+')':'')+'</button>'});
  return h+'</div>'}
-function storeOpts(){var o=[],seen={};function a(n){if(n&&!seen[n]){seen[n]=1;o.push(n)}}S.mine.forEach(function(m){a(m.name)});noLocStores().forEach(a);allCh().filter(chainOn).forEach(a);return o.sort(abc)}
+function storeOpts(){var o=[],seen={};function a(n){if(n&&!seen[n]){seen[n]=1;o.push(n)}}S.mine.forEach(function(m){if(!(m.auto&&m.chain))a(m.name)});noLocStores().forEach(a);allCh().filter(chainOn).forEach(a);return o.sort(abc)}
 function listsBlock(){var h='<p class="small mute">'+t('Statt jedes Produkt einem Laden zuzuordnen, legst du eine eigene Liste an, zum Beispiel «Aligro». Die aktive Liste wählst du hier mit «Wählen» – oder schneller über den Schnellstart-Knopf, wenn du dort «Einkaufslisten» einstellst. Mit einem Laden öffnet sich die Liste von selbst, wenn du dort bist.')+'</p>',so=storeOpts();
  listsSorted().forEach(function(l,ix){var ac=l.id===curL();h+='<div class="card" style="flex-wrap:wrap;gap:.4em"><button class="btn'+(ac?' pri':'')+'" data-a="listset" data-v="'+l.id+'" aria-label="'+t('Als aktive Liste wählen')+'">'+(ac?'✓ '+t('Aktiv'):t('Wählen'))+'</button><input class="field" data-chg="lname" data-id="'+l.id+'" value="'+esc(lname(l))+'" style="flex:1 1 8em"><select class="field" data-chg="lstore" data-id="'+l.id+'" style="flex:1 1 8em;height:calc(var(--rh)*.8)"><option value="">'+t('Kein Laden')+'</option>'+so.map(function(n){return'<option value="'+esc(n)+'"'+(l.store===n?' selected':'')+'>📍 '+esc(n)+'</option>'}).join('')+'</select>'+(l.id==='L0'?'':'<button class="btn sq" data-a="listdel" data-id="'+l.id+'" aria-label="'+t('Liste löschen')+'">✕</button>')+'</div>'});
  h+='<h3 id="listnew">＋ '+t('Neue Liste')+'</h3><div class="seg"><input class="field" id="lnn" placeholder="'+t('Name, z. B. Aligro')+'" style="flex:1"><button class="btn pri" data-a="listadd">＋ '+t('Liste')+'</button></div>';
@@ -1104,13 +1205,13 @@ function shCat(){var tg=sh.id==='draft'?draft:(findItem(sh.id)||{}),q=norm(catQ)
  else mains().forEach(function(m){var sl=subsOf(m.id),op=catOpen[m.id]||(tg.cat===m.id);h+='<div class="catm">'+btn(m,m)+(sl.length?'<button class="btn sq" data-a="catopen" data-id="'+m.id+'" aria-label="'+t('Unterkategorien')+'">'+(op?'▾':'▸')+'</button>':'')+'</div>'+(op?sl.map(function(x){return btn(x,m,1)}).join(''):'')});
  return h+'<div class="seg" style="margin-top:.6em"><button class="btn" data-a="picon">🖼️ '+t('Eigenes Symbol für das Produkt')+'</button><button class="btn" data-a="setcat" data-c="" data-s="">'+t('Keine Kategorie')+'</button><button class="btn" data-a="gocats">＋ '+t('Eigene Kategorie')+'</button><button class="btn" data-a="shclose">'+t('Schliessen')+'</button></div>'}
 var storeAll=false;
-function storeEntries(){var o=[],seen={};function a(n,c,d){if(!n||seen[n])return;seen[n]=1;o.push({n:n,c:c||n,d:d})}
- S.mine.filter(function(m){return m.off!==true}).forEach(function(m){a(m.name,m.name)});near.slice(0,8).forEach(function(x){a(x.name,x.chain,x.d)});allCh().filter(chainOn).forEach(function(c){a(c,c)});noLocStores().forEach(function(n){a(n,n)});
+function storeEntries(){var o=[],seen={};function a(n,c){if(!n||seen[n])return;seen[n]=1;o.push({n:n,c:c||n})}
+ S.mine.filter(function(m){return m.off!==true&&!(m.auto&&m.chain)}).forEach(function(m){a(m.name,m.name)});near.slice(0,30).forEach(function(x){if(x.d<=300&&(x.chain?chainOn(x.chain):1))a(x.name,x.chain||x.name)});allCh().filter(chainOn).forEach(function(c){a(c,c)});noLocStores().forEach(function(n){a(n,n)});
  return o.sort(function(x,y){return x.n.localeCompare(y.n,'de')})}
-function shStore(){var h='<h2>'+t('Laden wählen')+'</h2><h3 id="newhere" style="margin-top:0">＋ '+t('Neuer Laden hier')+'</h3><p class="small mute">'+t('Stehst du im Laden? Name eintippen – sEBU speichert den Standort und erkennt den Laden künftig selbst.')+'</p><div class="seg"><input class="field" id="nsn" placeholder="'+t('Name, z. B. Metzgerei Müller')+'" style="flex:1 1 100%"><button class="btn pri" data-a="storenew">📍 '+t('Speichern')+'</button></div>'
+function shStore(){var h='<h2>'+t('Laden wählen')+'</h2><h3 id="nearhere" style="margin-top:0">📍 '+t('In der Nähe')+'</h3><div id="stnear">'+nearHtml()+'</div><h3 id="newhere">＋ '+t('Neuer Laden hier')+'</h3><p class="small mute">'+t('Stehst du im Laden? Name eintippen – sEBU speichert den Standort und erkennt den Laden künftig selbst.')+'</p><div class="seg"><input class="field" id="nsn" placeholder="'+t('Name, z. B. Metzgerei Müller')+'" style="flex:1 1 100%"><button class="btn pri" data-a="storenew">📍 '+t('Speichern')+'</button></div>'
  +'<h3>🔎 '+t('Bestehenden Laden suchen')+'</h3><div class="seg"><input class="field" id="stq" placeholder="'+t('Suchen, z. B. Volg')+'" style="flex:1 1 100%" autocomplete="off"><button class="btn'+(storeAll?' sel':'')+'" data-a="storeall">'+t(storeAll?'Weniger':'Alle anzeigen')+'</button></div><div id="stres" class="'+(storeAll?'all':'')+'">';
  var g={};storeEntries().forEach(function(e){var L=(e.n.charAt(0)||'#').toUpperCase();(g[L]=g[L]||[]).push(e)});
- Object.keys(g).sort(function(a,b){return a.localeCompare(b,'de')}).forEach(function(L){h+='<div class="abc"><b>'+esc(L)+'</b><div class="seg">'+g[L].map(function(e){return'<button class="btn" data-a="storeset" data-n="'+esc(e.n)+'" data-c="'+esc(e.c)+'"'+(e.d!=null?' data-d="'+e.d+'"':'')+'>'+esc(e.n)+(e.d!=null?' · '+e.d+' m':'')+'</button>'}).join('')+'</div></div>'});
+ Object.keys(g).sort(function(a,b){return a.localeCompare(b,'de')}).forEach(function(L){h+='<div class="abc"><b>'+esc(L)+'</b><div class="seg">'+g[L].map(function(e){return'<button class="btn" data-a="storeset" data-n="'+esc(e.n)+'" data-c="'+esc(e.c)+'">'+esc(e.n)+'</button>'}).join('')+'</div></div>'});
  return h+'</div><p class="small mute" id="stnone" style="display:none">'+t('Nichts gefunden. Oben als neuen Laden speichern.')+'</p><div class="seg" style="margin-top:.6em"><button class="btn" data-a="shclose">'+t('Schliessen')+'</button></div>'}
 function stFilter(v){var q=norm(v||''),box=$('#stres'),any=0;if(!box)return;box.classList.toggle('q',!!q);
  $$('#stres .abc').forEach(function(g){var n=0;g.querySelectorAll('.btn').forEach(function(c){var ok=!q||(' '+norm(c.textContent).replace(/[^a-z0-9äöüéèàç]+/g,' ')).indexOf(' '+q)>-1;c.style.display=ok?'':'none';if(ok)n++});g.style.display=n?'':'none';any+=n});
@@ -1384,10 +1485,11 @@ function vSettings(){
   +rowS(t('Kategorien unter der Liste anzeigen'),sw('cats',S.set.cats))+rowS(t('Liste bei Filialwechsel öffnen'),sw('openList',S.set.openList))
   +rowS(t('Vibration'),sw('vib',S.set.vib))+rowC(t('Klick beim Drehrad (Menge/Einheit)'),'tick',S.set.tick!==false)+rowS(t('Drehräder für'),selH('hand',[['right',t('Rechte Hand')],['left',t('Linke Hand')],['both',t('Beide Daumen')]]))+rowS(t('Lautlos'),sw('quiet',S.set.quiet))+'<p class="small mute">'+t('Lautlos kann eine Web-App nicht erzwingen. Der Wert wird nur gemerkt.')+'</p>';break;
  case'gps':h+=rowS(t('Filialerkennung'),selH('gps',[['off',t('Aus')],['ask',t('Nachfragen')],['auto',t('Automatisch')]]))+rowS(t('Radius'),selH('radius',[['auto',t('Automatisch (empfohlen)')],['25','25 m'],['50','50 m'],['100','100 m'],['250','250 m']]))
-  +'<div class="seg" style="margin-top:.5em"><button class="btn pri" data-a="gpsnow">📍 '+t('Jetzt suchen')+'</button></div><p class="small">'+esc(stMsg)+'</p><p class="small mute">'+t('Automatisch: kleine Läden genau, grosse grosszügig. Nicht erkannt? Wähle einen grösseren Radius. Falscher Laden? Wähle einen kleineren.')+'</p><p class="small mute">'+t('Die Suche braucht Internet (OpenStreetMap). Standort wird nur dafür verwendet und nicht gespeichert.')+'</p>';break;
+  +rowC(t('Laufend messen, solange sEBU offen ist'),'gpsLive',S.set.gpsLive!==false)+rowC(t('Läden in der Nähe zum Antippen anbieten'),'nearBan',S.set.nearBan!==false)
+  +'<div class="seg" style="margin-top:.5em"><button class="btn pri" data-a="gpsnow">📍 '+t('Jetzt suchen')+'</button></div><p class="small" id="stmsg">'+esc(stMsg)+'</p><p class="small mute">'+t('Laufend: sEBU sucht beim Öffnen sofort und prüft dann alle paar Sekunden, ob du bei einem Laden bist – auch wenn du mit offener App ankommst. Das braucht etwas Akku, aber nur solange sEBU offen ist. Während eines Einkaufs ruht die Suche.')+'</p><p class="small mute">'+t('Wählst du einen Laden von Hand, merkt sich sEBU den Ort und erkennt ihn dort künftig sofort (unter Filialen → Eigene Läden mit 📌).')+'</p><p class="small mute">'+t('Automatisch: kleine Läden genau, grosse grosszügig. Nicht erkannt? Wähle einen grösseren Radius. Falscher Laden? Wähle einen kleineren.')+'</p><p class="small mute">'+t('Die Suche braucht Internet (OpenStreetMap). Der Standort wird nur dafür verwendet. Gespeichert werden nur Orte von Läden, die du wählst – auf deinem Handy.')+'</p>';break;
  case'stores':h+=rowS('🌍 '+t('Land der Ketten'),selH('ctry',[['auto',t('Automatisch')+' ('+ctryName(S.set.ctryDet&&CTRY[S.set.ctryDet]?S.set.ctryDet:'CH')+')'],['CH',t('Schweiz')]].concat(ctryList().map(function(c){return[c,ctryName(c)]}))))+'<p class="small mute">'+t('Automatisch: sEBU erkennt am Standort, in welchem Land du bist, und zeigt die Ketten von dort (zusätzlich zu den Schweizer Ketten). Ohne Standort gilt die Schweiz.')+'</p>'+allCh().slice().sort(abc).map(function(c){var cu=(S.cchains||[]).indexOf(c)>-1;return rowS(c,'<span class="seg"><input type="checkbox" data-chain="'+esc(c)+'"'+(chainOn(c)?' checked':'')+' style="width:1.4em;height:1.4em">'+(cu?'<button class="btn sq" data-a="chaindel" data-n="'+esc(c)+'">✕</button>':'')+'</span>')}).join('')
   +'<div class="seg" style="margin-top:.5em"><input class="field" id="cn" placeholder="'+t('Weiterer Laden (Kette)')+'" style="flex:1"><button class="btn pri" data-a="chainadd">＋</button></div>'
-  +'<h3>'+t('Eigene Läden')+'</h3>';S.mine.map(function(m,i){return[m,i]}).sort(function(a,b){return abc(a[0].name,b[0].name)}).forEach(function(mi){var m=mi[0],i=mi[1];h+='<div class="card" style="flex-wrap:wrap;gap:.4em"><input type="checkbox" data-mine="'+i+'"'+(m.off===true?'':' checked')+' style="width:1.4em;height:1.4em"><span class="nm" style="flex:1 1 calc(100% - 2.5em);min-width:0">'+esc(m.name)+'</span><select class="field" data-chg="miner" data-i="'+i+'" style="height:calc(var(--rh)*.8);margin-left:1.8em" aria-label="'+t('Radius')+'">'+[25,50,100].map(function(r){return'<option value="'+r+'"'+((m.r||25)===r?' selected':'')+'>'+r+' m</option>'}).join('')+'</select><input class="field" data-chg="minehint" data-i="'+i+'" value="'+esc(m.hint||'')+'" placeholder="'+t('Weg, z. B. geradeaus')+'" style="flex:1 1 6em;min-width:0"><button class="btn sq" data-a="minedel" data-i="'+i+'">✕</button></div>'});
+  +'<h3>'+t('Eigene Läden')+'</h3>';S.mine.map(function(m,i){return[m,i]}).sort(function(a,b){return abc(a[0].name,b[0].name)}).forEach(function(mi){var m=mi[0],i=mi[1];h+='<div class="card" style="flex-wrap:wrap;gap:.4em"><input type="checkbox" data-mine="'+i+'"'+(m.off===true?'':' checked')+' style="width:1.4em;height:1.4em"><span class="nm" style="flex:1 1 calc(100% - 2.5em);min-width:0">'+esc(m.name)+(m.auto?' <span class="small mute">📌 '+t('gemerkt')+'</span>':'')+'</span><select class="field" data-chg="miner" data-i="'+i+'" style="height:calc(var(--rh)*.8);margin-left:1.8em" aria-label="'+t('Radius')+'">'+[25,50,100].map(function(r){return'<option value="'+r+'"'+((m.r||25)===r?' selected':'')+'>'+r+' m</option>'}).join('')+'</select><input class="field" data-chg="minehint" data-i="'+i+'" value="'+esc(m.hint||'')+'" placeholder="'+t('Weg, z. B. geradeaus')+'" style="flex:1 1 6em;min-width:0"><button class="btn sq" data-a="minedel" data-i="'+i+'">✕</button></div>'});
   var nl=noLocStores().sort(abc);if(nl.length)h+='<h3 id="noloc">📍 '+t('Läden ohne Standort')+'</h3><p class="small mute">'+t('Diese Läden hast du eingetippt. Bist du dort, speichere den Standort – dann erkennt sEBU sie automatisch.')+'</p>'+nl.map(function(n){return'<div class="row" style="flex-wrap:nowrap"><span style="flex:1">'+esc(n)+'</span>'+locBtn(n)+'</div>'}).join('');
   h+=rowC(t('Beim Öffnen nach dem Standort fragen'),'locAsk',S.set.locAsk!==false);
   h+='<div class="seg"><input class="field" id="mn" placeholder="'+t('Name des Ladens')+'" style="flex:1 1 100%"><button class="btn pri" data-a="mineadd">'+t('Hier speichern')+'</button></div><p class="small mute">'+t('Gespeicherte Filialen für den Betrieb ohne Empfang')+': '+S.cache.length+'</p>';break;
@@ -1459,7 +1561,7 @@ AREAS.push(['Eingabeseite',[
  st('list','.card [data-fire]','🔥 beobachtet das Produkt und meldet Aktionen.','Leuchtet 🔥 farbig, gibt es eine Aktion: Antippen zeigt Preis, Laden und Datum. Auch der Hinweis oben («🔥 … Details») öffnet alle passenden Aktionen.\nOb 🔥 automatisch, manuell, immer oder gar nicht erscheint, stellst du in den Einstellungen unter «Preise und Alarme» ein.',{ro:1}),
  st('list','.card [data-a=fav]','☆ macht das Produkt zum Favoriten.','Favoriten holst du später mit einem Tipp zurück.',{ro:1}),
  st('list','#shopbtn','🛒 «Start» startet den Einkauf: Die App lernt deine Reihenfolge im Laden und sortiert die Liste künftig danach.','Beim Abhaken merkt sich die App die Reihenfolge je Laden.\nWenn du den Einkauf beendest und für andere Läden noch etwas offen ist, zeigt die App «Noch offen». Hat es schon jemand gekauft, tippst du «✓ Erledigt», dann ist alles abgehakt. Sonst merkst du es für heute, startest die Navigation oder stellst eine Erinnerung beim Wegfahren ein.',{ro:1}),
- st('list','[data-a=gpsrefresh]','🔄 sucht den Laden, in dem du gerade bist, neu.','Ohne Erkennung wählst du den Laden mit «📍 Laden wählen» von Hand. Dort speicherst du ganz oben mit «Neuer Laden hier» einen neuen Laden samt Standort. Darunter suchst du bestehende Läden, oder du tippst «Alle anzeigen» für die ganze Liste nach ABC.\nWenn es nicht klappt: Prüfe, ob der Standort für Safari erlaubt ist.',{ro:1}),
+ st('list','[data-a=gpsrefresh]','🔄 sucht den Laden, in dem du gerade bist, neu.','Erkennt sEBU nichts, öffnet sich «Laden wählen» (auch über 📍): Zuoberst stehen die Läden in der Nähe mit Distanz zum Antippen. Darunter speicherst du mit «Neuer Laden hier» einen neuen Laden samt Standort, suchst bestehende Läden oder tippst «Alle anzeigen» für die ganze Liste nach ABC. Deine Wahl merkt sich sEBU für diesen Ort.\nWenn es nicht klappt: Prüfe, ob der Standort für Safari erlaubt ist.',{ro:1}),
  st('list','.micb','🎤 Sprache: Tippe darauf und sag zum Beispiel «Brot 1 Stück und Mehl 1 Kilo – stopp». Die App zeigt, was sie verstanden hat, du kannst es ändern und bestätigst.','<b>Wofür geeignet:</b> schnell mehrere Produkte auf einmal, auch mit Mengen.\n<b>Wenn es nicht klappt:</b> Mikrofon für Safari erlauben, deutlich sprechen, Produkte mit «und» oder einer Pause trennen. Die Menge darf vor oder nach dem Produkt stehen. «stopp» beendet das Zuhören sofort. In der Homescreen-App klappt es nicht immer, dann im Eingabefeld das 🎤 der iPhone-Tastatur nutzen.',{ro:1}),
  st('list','.camb','📷 öffnet den Ratgeber oder den Strichcode-Scanner.','<b>Ratgeber:</b> Fotografiere zum Beispiel ein Regal mit Mehl und frage, welches passt.\n<b>Strichcode:</b> zeigt Nutri-Score und Zutaten aus der freien Datenbank Open Food Facts. Mit einem Tipp kommt das Produkt auf die Liste.',{ro:1}),
  st('list','.card [data-a=check]','Mit ✓ hakst du ab. Zum Löschen wischst du ein Produkt nach links. Tippe jetzt auf ✓.','Abgehakte Produkte stehen im Verlauf und lassen sich zurückholen.\nAus Versehen weggewischt? Unten erscheint 4 Sekunden lang «↩ Rückgängig», ein Tipp holt das Produkt zurück.',{act:'check'}),
@@ -1505,7 +1607,7 @@ AREAS.push(['Favoriten und Verlauf',[
  st('favs','#histh','Im Verlauf steht alles, was du abgehakt hast. Antippen bearbeitet, nach links wischen löscht.'),
  st('favs','#app','Favoriten entstehen auch automatisch. Wie oft, stellst du in den Einstellungen ein.')]]);
 AREAS.push(['Filialen',[
- st('settings','select[data-chg=gps]','Hier schaltest du die Filialerkennung ein: Aus, Nachfragen oder Automatisch.','Die Erkennung läuft nur beim Öffnen der App oder mit 🔄. Dein Standort wird nicht gespeichert. Während eines Einkaufs schlägt die App keinen anderen Laden vor, erst wenn du den Einkauf beendest. Wenn es nicht klappt: Prüfe, ob der Standort für Safari erlaubt ist, und tippe auf 🔄.',{sub:'gps'}),
+ st('settings','select[data-chg=gps]','Hier schaltest du die Filialerkennung ein: Aus, Nachfragen oder Automatisch.','Die Erkennung startet beim Öffnen sofort und misst laufend weiter, solange sEBU offen ist (abschaltbar). Sind mehrere Läden fast gleich nah, fragt sEBU «Welcher Laden?» – Läden mit Produkten auf deiner Liste zuerst. Ist kein Laden sicher, zeigt sEBU die nächsten zum Antippen, auch Hofläden und Metzgereien. Wählst du einen Laden von Hand, merkt sich sEBU den Ort und erkennt ihn dort künftig sofort. Während eines Einkaufs schlägt die App keinen anderen Laden vor, erst wenn du den Einkauf beendest.\nWenn es nicht klappt: Prüfe, ob der Standort für Safari erlaubt ist, und tippe auf 🔄.',{sub:'gps'}),
  st('settings','#app .row','Du bestimmst, welche Ketten erkannt werden, und kannst eigene Läden speichern.',0,{sub:'stores'})]]);
 AREAS.push(['Ratgeber',[
  st('advice','#kiq','Stelle deine Frage. Die Antwort ist kurz, mit «Mehr» siehst du Details und Quellen.'),
@@ -1562,13 +1664,15 @@ SA('Favoriten und Letzte Produkte',[
 SA('Filialerkennung',[
  ss('gps','row:Filialerkennung','Aus, Nachfragen oder Automatisch.','<b>Aus:</b> keine Erkennung.\n<b>Nachfragen:</b> oben erscheint eine Zeile, die du bestätigst.\n<b>Automatisch:</b> die App wechselt selbst.'),
  ss('gps','row:Radius','Wie nah du am Laden sein musst. «Automatisch» passt sich an: kleine Läden genau, grosse grosszügig.','<b>Wofür geeignet:</b>\n<b>25 m:</b> Dorfladen, Metzger oder Hofladen.\n<b>50 m:</b> Einkaufsstrassen und der Parkplatz vor dem Laden.\n<b>100 m:</b> Einkaufszentren mit grossem Parkplatz.\n<b>250 m:</b> nur bei schlechtem Empfang. Hier ist die Verwechslung mit Läden nebenan am wahrscheinlichsten.\nSind zwei Läden fast gleich nah, fragt die App «Welcher Laden?».\n<b>Wenn es nicht klappt:</b>\nLaden wird nicht erkannt: Wähle einen grösseren Radius oder «Automatisch».\nDer falsche Laden kommt: Wähle einen kleineren.\nDas liegt dann an der Einstellung und nicht an der App.'),
+ ss('gps','row:Laufend messen','Laufend messen: sEBU sucht beim Öffnen sofort und prüft dann alle paar Sekunden, ob du bei einem Laden bist – solange die App offen ist.','<b>Wofür geeignet:</b> Du kommst mit offener App an, und der Laden soll gleich erkannt werden.\n<b>Aus:</b> nur beim Öffnen und mit 🔄 – spart etwas Akku.\n<b>Wenn es nicht klappt:</b> Der Laden kommt zu spät? Einschalten und sEBU offen lassen. Der Akku leert sich zu schnell? Ausschalten. Im Hintergrund und während eines Einkaufs ruht das GPS sowieso.'),
+ ss('gps','row:Läden in der Nähe','In der Nähe: Ist kein Laden sicher, zeigt sEBU oben die nächsten Läden zum Antippen – auch Hofläden, Metzgereien und Bäckereien.','<b>Wofür geeignet:</b> Läden, die sEBU noch nicht kennt. Einmal antippen genügt, dann merkt sich sEBU den Ort und erkennt den Laden dort künftig sofort.\n<b>✕</b> blendet die Zeile aus, diese Läden bietet sEBU nicht mehr an.\n<b>Wenn es stört</b> (zum Beispiel, weil du neben einem Laden wohnst): hier ausschalten. Die Läden in der Nähe findest du trotzdem unter 📍 «Laden wählen».'),
  ss('gps','[data-a=gpsnow]','Mit diesem Knopf suchst du sofort.')]);
 SA('Filialen',[
  ss('stores','[data-chg=ctry]','🌍 Land der Ketten: Im Ausland zeigt sEBU automatisch die Ketten von dort, zum Beispiel Edeka und Rewe in Deutschland oder 7-Eleven und Big C in Thailand.','<b>Automatisch (empfohlen):</b> das Land kommt vom Standort, zu Hause gilt die Schweiz.\n<b>Festes Land:</b> wenn du nahe der Grenze wohnst oder eine Reise planst.\n<b>Wenn es nicht klappt:</b> Wird das Land nicht erkannt (kein Internet), wähle es hier von Hand. Fehlt eine Kette, füge sie unten selber hinzu.'),
  ss('stores','[data-chain]','Setze oder entferne den Haken: So bestimmst du, welche Ketten erkannt werden.'),
  ss('stores','#cn','Hier fügst du weitere Ketten hinzu, zum Beispiel Manor.'),
  ss('stores','#noloc','📍 Läden ohne Standort: Eingetippte Läden kennt sEBU noch nicht. Bist du dort, tippe «Hier bin ich», dann erkennt sEBU sie automatisch.','<b>Wofür geeignet:</b> Hofladen, Metzger, Bäckerei.\n<b>Beim Öffnen fragen:</b> sEBU fragt einmal nach, ob du gerade dort bist – abschaltbar.\n<b>Wenn es nicht klappt:</b> Standort für Safari erlauben und im Laden stehen, wenn du speicherst.'),
- ss('stores','#mn','Eigener Laden: Stehe im Laden und tippe auf «Hier speichern».','Eigene Läden haben einen Haken zum Ein- und Ausschalten, einen eigenen Radius (Standard 25 m) und ein Feld für den Weg, zum Beispiel «geradeaus». Der Weg erscheint in der Erinnerung beim Wegfahren.')]);
+ ss('stores','#mn','Eigener Laden: Stehe im Laden und tippe auf «Hier speichern».','Eigene Läden haben einen Haken zum Ein- und Ausschalten, einen eigenen Radius (Standard 25 m) und ein Feld für den Weg, zum Beispiel «geradeaus». Der Weg erscheint in der Erinnerung beim Wegfahren.\nMit 📌 gemerkt: Orte, die sich sEBU gemerkt hat, als du einen Laden von Hand gewählt hast. Falsch gemerkt? Mit ✕ löschen.')]);
 SA('Smart-Lernen',[
  ss('learn','row:Smart-Lernen','Die App merkt sich Kategorien und eigene Wörter.','Wenn die App etwas falsch lernt: Korrigiere die Kategorie einmal, dann merkt sie sich die neue. Oder lösche alles Gelernte mit dem Knopf weiter unten.'),
  ss('learn','row:Sortierung nach Laden','Sortiert die Liste nach deiner gelernten Reihenfolge im Laden.'),
@@ -1799,7 +1903,8 @@ function R(){applyLook();var a=$('#app');if(!a)return;
  document.documentElement.classList.toggle('inopen',inOpen);
  if(dnFocus){dnFocus=false;var dnf=$('#dn');if(dnf&&inOpen)try{dnf.focus()}catch(x){}}
  if(sh&&sh.t==='scan'&&!sh.res){if(scan.st)scanAttach();else setTimeout(scanStart,0)}else if(scan.st)scanStop();
- if(rec&&(!sh||sh.t!=='voice'||sh.st!=='hear')){try{rec.abort()}catch(e){}rec=null}save();hlTour(tour&&tour.keep);if(tour)tour.keep=false;wheelInit()}
+ if(rec&&(!sh||sh.t!=='voice'||sh.st!=='hear')){try{rec.abort()}catch(e){}rec=null}save();hlTour(tour&&tour.keep);if(tour)tour.keep=false;wheelInit();
+ geo.sig=geoSig();geoSync();if(geo.def&&!geoBusy()){geo.def=0;setTimeout(gpsEval,60)}}
 function nav(v){dealOpen=null;inOpen=false;if(view==='advice'&&v!=='advice')kiReset();view=v;sub='main';if(v==='lists'){view='settings';sub='lists'}menu=false;more=false;sh=null;window.scrollTo(0,0);R()}
 
 /* ===== Aktionen (Klicks) ===== */
@@ -1813,15 +1918,18 @@ function act(a,el){var D=el.dataset,i,it;
  case'quick':{var qn=quickNav();if(!qn)return;if(qn[0]==='lists'){sh={t:'listpick'};break}nav(qn[0]);return}
  case'listpick':S.curList=D.v;listAutoOn=false;sh=null;break;
  case'viewmode':setView(D.v);break;
- case'yes':if(pend)setCur(pend);break;
- case'pick':if(pick){var pf=pick[+D.v];S.learn.pick=S.learn.pick||{};S.learn.pick[pairKey(pick[0],pick[1])]=pf.name;setCur(pf)}break;
- case'pickno':if(pick){declined[pick[0].name]=1;declined[pick[1].name]=1;pick=null}break;
- case'no':if(pend){declined[pend.name]=1;pend=null}else cur=null;break;
+ case'yes':if(pend)setCur(pend,-1);break;
+ case'pick':if(pick){var pf=pick[+D.v];if(!pf)break;S.learn.pick=S.learn.pick||{};pick.forEach(function(o){if(o!==pf)S.learn.pick[pairKey(pf,o)]=pf.name});setCur(pf,-1);learnSpot(pf)}break;
+ case'pickno':if(pick){pick.forEach(function(x){decl(x.name)});pick=null}hideNear();break;
+ case'nearset':{var nsrc=geo.c?nearCands(geo.c,1000):[],ns=nsrc.filter(function(x){return nearKey(x)===D.k})[0]||nsrc.filter(function(x){return x.name===D.n})[0]||{name:D.n,chain:D.c};sh=null;fixWrong(ns);setCur(ns,-1);learnSpot(ns);break}
+ case'nearno':S.learn.nearNo=(S.learn.nearNo||[]).concat(nearOff.map(nearKey)).slice(-200);hideNear();break;
+ case'no':if(pend){decl(pend.name);lastNo=pend.name;pend=null}else if(cur){decl(cur.name);lastNo=cur.name;cur=null}hideNear();break;
  case'shopstart':shopStart(cur?cur.name:t('Unbekannter Laden'),cur?cur.chain:'');say(t('Einkauf gestartet.'));break;
  case'shopend':shopEnd();break;
  case'storepick':storeAll=false;sh={t:'store'};break;
  case'storeall':storeAll=!storeAll;{var sq0=fval('stq'),d4=$('.sheet>div');if(d4){d4.innerHTML=shStore();var q4=$('#stq');q4.value=sq0;stFilter(sq0)}}return;
- case'storeset':setCur({name:D.n,chain:D.c,d:D.d!=null?+D.d:null});sh=null;break;
+ case'storeset':{var so={name:D.n,chain:D.c},sm=geo.c&&Date.now()-geo.t<120000?nearCands(geo.c,150).filter(function(x){return nk(x.name)===nk(D.n)||!x.mine&&x.chain&&nk(x.chain)===nk(D.n)})[0]:null;
+  if(sm){['lat','lon','b','k','sz','r','mine','d'].forEach(function(k){if(sm[k]!=null)so[k]=sm[k]});if(!sm.mine&&sm.chain)so.chain=sm.chain}sh=null;fixWrong(so);setCur(so,-1);if(sm&&!sm.mine)learnSpot(so);break}
  case'storeown':if(fval('stn').trim()){var n=fval('stn').trim();setCur({name:n,chain:n});sh=null}break;
  case'sug':draft.n=D.v;draft.manual=false;{var d=$('#dn');if(d){d.value=D.v;d.focus()}}updInput();return;
  case'cam':if(on('scan')&&on('cam'))sh={t:'camwhich'};else if(on('scan'))sh={t:'scan'};else{kiReset();view='advice'}break;
@@ -1876,7 +1984,7 @@ function act(a,el){var D=el.dataset,i,it;
  case'locno':S.set.noLoc=S.set.noLoc||{};S.set.noLoc[D.n]=1;break;
  case'pricesave':{var pv=parseFloat(String(fval('prc')).replace(',','.'));if(sh&&sh.name&&pv>0)addPrice(sh.name,pv,sh.store);sh=null;break}
  case'geogo':S.set.geoAsked=true;sh=null;R();if(geoPending){var gp=geoPending;geoPending=null;gp()}return;
- case'storenew':{var sn=fval('nsn').trim();if(!sn){say(t('Bitte einen Namen eingeben.'));return}needGeo(function(){locate(function(c){S.mine.push({name:sn,lat:c.latitude,lon:c.longitude,r:25});sh=null;setCur({name:sn,chain:t('Eigener Laden'),d:0});save();R();say(t('«{0}» gespeichert. Ab jetzt erkennt sEBU den Laden.',sn))},geoFail)});return}
+ case'storenew':{var sn=fval('nsn').trim();if(!sn){say(t('Bitte einen Namen eingeben.'));return}needGeo(function(){locate(function(c){S.mine.push({name:sn,lat:c.latitude,lon:c.longitude,r:25});sh=null;setCur({name:sn,chain:t('Eigener Laden'),d:0,lat:c.latitude,lon:c.longitude,r:25,mine:1},-1);save();R();say(t('«{0}» gespeichert. Ab jetzt erkennt sEBU den Laden.',sn))},geoFail)});return}
  case'listset':S.curList=D.v;listAutoOn=false;break;
  case'listadd':{var ln=fval('lnn').trim();if(!ln){say(t('Bitte einen Namen eingeben.'));return}S.lists.push({id:'L'+uid(),name:ln});say(t('Liste «{0}» erstellt.',ln));break}
  case'listdel':{var ld0=listById(D.id);if(!ld0)break;sh={t:'confirm',title:t('«{0}» löschen',ld0.name),text:t('Die Produkte dieser Liste kommen in «Allgemein».'),ok:'listdelgo',btn:t('Löschen')};listDelId=D.id;break}
@@ -1948,8 +2056,8 @@ function act(a,el){var D=el.dataset,i,it;
  case'chaindel':{S.cchains=(S.cchains||[]).filter(function(x){return x!==D.n});delete S.chains[D.n];S.items.forEach(function(i){if(i.stores)i.stores=i.stores.filter(function(x){return x!==D.n})});break}
  case'minedel':S.mine.splice(+D.i,1);break;
  case'lrndel':delete S.learn[D.w][D.k];break;
- case'lrnreset':sh={t:'confirm',title:t('Gelerntes zurücksetzen'),text:t('Alle gelernten Kategorien, Wörter und Reihenfolgen löschen?'),ok:'dolrn'};break;
- case'dolrn':S.learn.names={};S.learn.pick={};S.learn.icons={};S.learn.alias={};S.learn.order={};sh=null;break;
+ case'lrnreset':sh={t:'confirm',title:t('Gelerntes zurücksetzen'),text:t('Alle gelernten Kategorien, Wörter, Reihenfolgen und gemerkten Laden-Orte (📌) löschen?'),ok:'dolrn'};break;
+ case'dolrn':S.learn.names={};S.learn.pick={};S.learn.icons={};S.learn.alias={};S.learn.order={};S.learn.nearNo=[];S.mine=S.mine.filter(function(m){return!m.auto});sh=null;break;
  case'resetset':sh={t:'confirm',title:t('Einstellungen zurücksetzen'),text:t('Alle Einstellungen auf Standard setzen? Deine Produkte bleiben erhalten.'),ok:'doresetset'};break;
  case'doresetset':S.set=setDef();sh=null;break;
  case'resetall':sh={t:'confirm',title:t('Alle Daten löschen'),text:t('Wirklich alles löschen? Das kann nicht rückgängig gemacht werden.'),ok:'doresetall',btn:t('Alles löschen')};break;
@@ -1993,7 +2101,7 @@ case'bkcopy':{var j=JSON.stringify(S),ta=$('#bk');ta.value=j;ta.select();var ok=
  case'bakget':{var bc=fval('bkc').trim();if(!bc||!fbSet()){say(t('Code eingeben und unter «Liste teilen» die Datenbank-Adresse eintragen.'));return}
   fetch(bakUrl(bc)).then(function(r){return r.json()}).then(function(j){var d=null;try{d=JSON.parse(j.j)}catch(e){}if(!d||!Array.isArray(d.items)){say(t('Keine Sicherung zu diesem Code gefunden.'));return}impData=d;sh={t:'confirm',title:t('Sicherung holen'),text:t('Die Daten auf diesem Gerät werden durch die Sicherung vom {0} ersetzt. Fortfahren?',fdt(j.t)),ok:'doimport'};R()}).catch(function(){say(t('Keine Verbindung. Prüfe das Internet.'))});return}
  case'doimport':{snap(true);var myDev=S.share&&S.share.dev,dd=DEF();Object.keys(dd).forEach(function(k){if(k==='set'||k==='learn'||k==='ob')dd[k]=Object.assign(dd[k],impData[k]||{});else if(impData[k]!==undefined)dd[k]=impData[k]});S=dd;S.share=S.share||{};S.share.dev=myDev||uid();impData=null;sh=null;view='list';sub='main';say(t('Sicherung geladen.'));break}
- case'gpsrefresh':needGeo(function(){declined={};say(t('Suche Filiale …'));gpsDetect(true)});return;
+ case'gpsrefresh':needGeo(function(){declined={};nearHid=null;say(t('Suche Filiale …'));gpsDetect(true)});return;
  case'ltab':ltab=D.v;break;
  case'other':showOther=!showOther;break;
  case'typego':ltab='more';break;
@@ -2091,7 +2199,7 @@ document.addEventListener('change',function(e){var t0=e.target,D=t0.dataset||{},
  if(D.remp)return;
  if(D.chk&&D.chk.indexOf('v_')===0){setOn(D.chk.slice(2),t0.checked);S.set.view='manual';save();R();return}
  if(D.chk&&D.chk.indexOf('ax')===0){axChanged(D.chk,t0.checked);save();applyLook();R();return}
- if(D.chk){var kk=D.chk;if(kk==='learnon')S.learn.on=t0.checked;else S.set[kk]=t0.checked;save();if(kk==='cloudBak'&&t0.checked){if(!S.set.bakCode)S.set.bakCode=Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,8);save();cloudBak(true)}if(kk==='remSc'||kk==='autoBak'||kk==='cloudBak'||kk==='btnText'||kk==='parkNoSc')R();return}
+ if(D.chk){var kk=D.chk;if(kk==='learnon')S.learn.on=t0.checked;else S.set[kk]=t0.checked;save();if(kk==='cloudBak'&&t0.checked){if(!S.set.bakCode)S.set.bakCode=Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,8);save();cloudBak(true)}if(kk==='gpsLive'&&t0.checked&&S.set.gps!=='off')gpsDetect();if(kk==='nearBan'&&!t0.checked)nearOff=[];if(kk==='remSc'||kk==='autoBak'||kk==='cloudBak'||kk==='btnText'||kk==='parkNoSc'||kk==='gpsLive'||kk==='nearBan')R();return}
  if(!k||k==='fs'||k==='accent')return;
  var v2=t0.value;
  if(k==='lname'||k==='lstore'){var lx=listById(D.id);if(lx){if(k==='lname'){if(v2.trim())lx.name=v2.trim()}else{if(v2)lx.store=v2;else delete lx.store}save();R()}return}
@@ -2111,7 +2219,7 @@ var sw0=null,dragId=null,upS=null;
 document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.wheels')&&S.set.tick!==false&&!actx){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){actx=new AC();var b=actx.createBuffer(1,1,22050),sr=actx.createBufferSource();sr.buffer=b;sr.connect(actx.destination);sr.start(0)}}catch(x){}}},true);
 function catPath(i){var m=i.cat&&cat(i.cat),sb=i.sub&&cat(i.sub);return iconOf(i)+' '+i.name+': '+(m?t('gehört zu')+' '+cname(m)+(sb?' › '+cname(sb):''):t('noch ohne Kategorie'))+'. '+t('Antippen ändert die Kategorie.')}
 /* ===== Erklärung beim Gedrückthalten (2 Sekunden) ===== */
-var HELP={paste:'📋 Zutatenliste aus einem Rezept einfügen – jede Zeile wird ein Produkt.',pastego:'Zutaten erkennen und als Liste zeigen.',pasteclip:'Text aus der Zwischenablage einfügen.',pasteedit:'Zurück zum Text.',addclose:'Schliesst den Eingabe-Bereich. Ein Tipp ins Feld öffnet ihn wieder.',fbsend:'✉️ Öffnet eine fertige E-Mail mit deiner Rückmeldung an den Entwickler.',fbcopy:'Kopiert deine Rückmeldung, falls du sie anders schicken möchtest.',bkfile:'💾 Alles als Datei speichern, z. B. in iCloud Drive – für ein neues Handy.',bkfileload:'📂 Eine gespeicherte sEBU-Datei laden. Ersetzt die Daten auf diesem Gerät (mit Rückfrage).',shopstart:'🛒 Einkauf starten: Die App lernt deine Reihenfolge im Laden und sortiert die Liste danach.',storepick:'📍 Laden wählen: von Hand, wenn die Erkennung nicht klappt.',gpsrefresh:'🔄 Laden neu suchen, in dem du gerade bist.',voice:'🎤 Sprache: Produkte sagen statt tippen.',cam:'📷 Strichcode scannen oder den Ratgeber fragen.',catpick:'Kategorie wählen oder ein eigenes Symbol für das Produkt.',qty:'Menge und Einheit ändern.',shopsel:'🏪 Wo kaufst du das? Laden oder Ladentyp wählen.',urgtog:'❗ Dringend: steht immer zuoberst und fällt auf.',add:'＋ Produkt auf die Liste setzen.',fav:'☆ Als Favorit merken.',fsdn:'Schrift kleiner.',setmore:'Selten gebrauchte Einstellungen auf- oder zuklappen.',limore:'Erinnerungen und Park-App auf- oder zuklappen.',nccol:'Diese Farbe für die neue Kategorie.',ncsave:'Neue Kategorie speichern.',dealsopen:'Alle passenden Aktionen mit Preis und Datum anzeigen.',dealwatch:'Aktionssuche für dieses Produkt ein- oder ausschalten.',cardpaste:'📋 Kopiertes Bildschirmfoto der Karte einfügen – sEBU liest den Strichcode.',park:'🅿️ Park-App öffnen (EasyPark, Parkingpay …). Beim ersten Mal zeigt sEBU, wie du sie verbindest. Auf Android öffnet es die Seite der App im Play Store.',parkscnew:'⚡ Öffnet die App «Kurzbefehle» mit einem neuen, leeren Kurzbefehl.',parkok:'✓ Der Kurzbefehl ist fertig: Ab jetzt öffnet 🅿️ direkt deine Park-App.',parknosc:'Ohne Kurzbefehl: 🅿️ öffnet die Seite der App im App Store, dort «Öffnen» tippen.',cardshow:'💳 Kundenkarte gross zeigen – die Kasse scannt sie vom Bildschirm.',cardscan:'Strichcode der Karte mit der Kamera abscannen.',cardadd:'Kundenkarte speichern.',carddel:'Karte löschen.',catsetopen:'Unterkategorien auf- oder zuklappen.',tiles:'🧱 Produkt mit grossen Kacheln wählen statt tippen.',typetog:'⌨️ Eingabefeld zum Tippen zeigen oder verstecken.',tileadd:'Auf die Liste – nochmals antippen = eins mehr.',tileminus:'Eins weniger.',tilecat:'Kategorie öffnen.',rmitem:'🗑 Produkt löschen.',rmgo:'Wirklich löschen.',remoff:'🔕 Für diese Produkte nicht mehr erinnern. Sie bleiben auf der Liste unter «Geschäfte».',enddone:'✓ Erledigt: Die Produkte wurden schon gekauft – abhaken und Hinweis schliessen.',endno:'Hinweis schliessen, Produkte bleiben auf der Liste.',hgo:'Dorthin springen.',homehelp:'📲 Zeigt, wie du sEBU mit eigenem Symbol wie eine App öffnest (iPhone und Android).',homeinst:'📲 sEBU als App installieren – es erscheint dann auf dem Startbildschirm.',homenext:'Im Browser weiter. Die Anleitung findest du später unter Einstellungen → Einführung.',homeok:'sEBU ist auf dem Home-Bildschirm – jetzt über das neue Symbol öffnen.',qrsave:'QR-Code als Bild speichern oder teilen.',reccopy:'Link in die Zwischenablage kopieren.',recshare:'Link per WhatsApp, SMS oder Mail teilen.',storeall:'Alle Läden nach ABC anzeigen.',quick:'⚡ Schnellstart: öffnet direkt den Bereich, den du unter Einstellungen → Einkaufsliste gewählt hast.',listset:'🧾 Diese Liste aktiv machen. Neues kommt in die aktive Liste.',listpick:'Zu dieser Liste wechseln.',listadd:'Neue Einkaufsliste anlegen.',listdel:'Liste löschen – die Produkte kommen in «Allgemein».',storenew:'Neuen Laden mit deinem aktuellen Standort speichern.',geogo:'Weiter zur Standort-Frage von Safari.',todayno:'Für heute ausblenden.',remnextok:'Erinnerung schliessen.',remnextoff:'Nicht mehr an diese Produkte erinnern.',locsave:'Standort dieses Ladens speichern – stehe dafür im Laden.',locno:'Für diesen Laden nicht mehr fragen.',pricesave:'Preis speichern.',photoview:'Foto gross ansehen, ersetzen oder entfernen.',photodel:'Foto entfernen.',newsopen:'Die neuen Funktionen ansehen.',newsok:'Neuheiten-Hinweis ausblenden. Unter Einstellungen → Einführung jederzeit nachlesbar.',remx:'✕ Erinnerung an andere Läden ausblenden – bis zum nächsten Öffnen.',newsshow:'Kurze Führung zu dieser Neuheit.',newsall:'Alle Neuheiten nochmals ansehen.',dealx:'✕ Aktionshinweis ausblenden. Beim nächsten Öffnen der App erscheint er wieder.',hintsback:'Kleine Hinweise wieder anzeigen.',fsup:'Schrift grösser.',check:'✓ Abhaken. Es kommt zu «Letzte Produkte».',menu:'⋮ Menü mit allen Bereichen.',shopend:'⏹ Einkauf beenden.',undo:'↩ Gelöschtes Produkt zurückholen.',back:'Wieder auf die Liste holen.',todayall:'Für heute merken: Die App erinnert dich heute daran.',remind:'🔔 Erinnerung: in sEBU nach dem nächsten Einkauf oder als iPhone-Erinnerung (einstellbar).'},hpT=null,hp0=null,helpShown=0;
+var HELP={paste:'📋 Zutatenliste aus einem Rezept einfügen – jede Zeile wird ein Produkt.',pastego:'Zutaten erkennen und als Liste zeigen.',pasteclip:'Text aus der Zwischenablage einfügen.',pasteedit:'Zurück zum Text.',addclose:'Schliesst den Eingabe-Bereich. Ein Tipp ins Feld öffnet ihn wieder.',fbsend:'✉️ Öffnet eine fertige E-Mail mit deiner Rückmeldung an den Entwickler.',fbcopy:'Kopiert deine Rückmeldung, falls du sie anders schicken möchtest.',bkfile:'💾 Alles als Datei speichern, z. B. in iCloud Drive – für ein neues Handy.',bkfileload:'📂 Eine gespeicherte sEBU-Datei laden. Ersetzt die Daten auf diesem Gerät (mit Rückfrage).',shopstart:'🛒 Einkauf starten: Die App lernt deine Reihenfolge im Laden und sortiert die Liste danach.',storepick:'📍 Laden wählen: von Hand, wenn die Erkennung nicht klappt.',gpsrefresh:'🔄 Laden neu suchen, in dem du gerade bist.',voice:'🎤 Sprache: Produkte sagen statt tippen.',cam:'📷 Strichcode scannen oder den Ratgeber fragen.',catpick:'Kategorie wählen oder ein eigenes Symbol für das Produkt.',qty:'Menge und Einheit ändern.',shopsel:'🏪 Wo kaufst du das? Laden oder Ladentyp wählen.',urgtog:'❗ Dringend: steht immer zuoberst und fällt auf.',add:'＋ Produkt auf die Liste setzen.',fav:'☆ Als Favorit merken.',fsdn:'Schrift kleiner.',setmore:'Selten gebrauchte Einstellungen auf- oder zuklappen.',limore:'Erinnerungen und Park-App auf- oder zuklappen.',nccol:'Diese Farbe für die neue Kategorie.',ncsave:'Neue Kategorie speichern.',dealsopen:'Alle passenden Aktionen mit Preis und Datum anzeigen.',dealwatch:'Aktionssuche für dieses Produkt ein- oder ausschalten.',cardpaste:'📋 Kopiertes Bildschirmfoto der Karte einfügen – sEBU liest den Strichcode.',park:'🅿️ Park-App öffnen (EasyPark, Parkingpay …). Beim ersten Mal zeigt sEBU, wie du sie verbindest. Auf Android öffnet es die Seite der App im Play Store.',parkscnew:'⚡ Öffnet die App «Kurzbefehle» mit einem neuen, leeren Kurzbefehl.',parkok:'✓ Der Kurzbefehl ist fertig: Ab jetzt öffnet 🅿️ direkt deine Park-App.',parknosc:'Ohne Kurzbefehl: 🅿️ öffnet die Seite der App im App Store, dort «Öffnen» tippen.',cardshow:'💳 Kundenkarte gross zeigen – die Kasse scannt sie vom Bildschirm.',cardscan:'Strichcode der Karte mit der Kamera abscannen.',cardadd:'Kundenkarte speichern.',carddel:'Karte löschen.',catsetopen:'Unterkategorien auf- oder zuklappen.',tiles:'🧱 Produkt mit grossen Kacheln wählen statt tippen.',typetog:'⌨️ Eingabefeld zum Tippen zeigen oder verstecken.',tileadd:'Auf die Liste – nochmals antippen = eins mehr.',tileminus:'Eins weniger.',tilecat:'Kategorie öffnen.',rmitem:'🗑 Produkt löschen.',rmgo:'Wirklich löschen.',remoff:'🔕 Für diese Produkte nicht mehr erinnern. Sie bleiben auf der Liste unter «Geschäfte».',enddone:'✓ Erledigt: Die Produkte wurden schon gekauft – abhaken und Hinweis schliessen.',endno:'Hinweis schliessen, Produkte bleiben auf der Liste.',hgo:'Dorthin springen.',homehelp:'📲 Zeigt, wie du sEBU mit eigenem Symbol wie eine App öffnest (iPhone und Android).',homeinst:'📲 sEBU als App installieren – es erscheint dann auf dem Startbildschirm.',homenext:'Im Browser weiter. Die Anleitung findest du später unter Einstellungen → Einführung.',homeok:'sEBU ist auf dem Home-Bildschirm – jetzt über das neue Symbol öffnen.',qrsave:'QR-Code als Bild speichern oder teilen.',reccopy:'Link in die Zwischenablage kopieren.',recshare:'Link per WhatsApp, SMS oder Mail teilen.',storeall:'Alle Läden nach ABC anzeigen.',quick:'⚡ Schnellstart: öffnet direkt den Bereich, den du unter Einstellungen → Einkaufsliste gewählt hast.',listset:'🧾 Diese Liste aktiv machen. Neues kommt in die aktive Liste.',listpick:'Zu dieser Liste wechseln.',listadd:'Neue Einkaufsliste anlegen.',listdel:'Liste löschen – die Produkte kommen in «Allgemein».',storenew:'Neuen Laden mit deinem aktuellen Standort speichern.',nearset:'📍 In diesem Laden bin ich. sEBU merkt sich den Ort und erkennt den Laden hier künftig sofort.',nearno:'✕ Diese Läden nicht mehr anbieten. Unter 📍 «Laden wählen» findest du sie trotzdem.',pick:'Diesen Laden wählen. sEBU merkt sich deine Wahl.',pickno:'Keiner davon: Die Frage verschwindet.',geogo:'Weiter zur Standort-Frage von Safari.',todayno:'Für heute ausblenden.',remnextok:'Erinnerung schliessen.',remnextoff:'Nicht mehr an diese Produkte erinnern.',locsave:'Standort dieses Ladens speichern – stehe dafür im Laden.',locno:'Für diesen Laden nicht mehr fragen.',pricesave:'Preis speichern.',photoview:'Foto gross ansehen, ersetzen oder entfernen.',photodel:'Foto entfernen.',newsopen:'Die neuen Funktionen ansehen.',newsok:'Neuheiten-Hinweis ausblenden. Unter Einstellungen → Einführung jederzeit nachlesbar.',remx:'✕ Erinnerung an andere Läden ausblenden – bis zum nächsten Öffnen.',newsshow:'Kurze Führung zu dieser Neuheit.',newsall:'Alle Neuheiten nochmals ansehen.',dealx:'✕ Aktionshinweis ausblenden. Beim nächsten Öffnen der App erscheint er wieder.',hintsback:'Kleine Hinweise wieder anzeigen.',fsup:'Schrift grösser.',check:'✓ Abhaken. Es kommt zu «Letzte Produkte».',menu:'⋮ Menü mit allen Bereichen.',shopend:'⏹ Einkauf beenden.',undo:'↩ Gelöschtes Produkt zurückholen.',back:'Wieder auf die Liste holen.',todayall:'Für heute merken: Die App erinnert dich heute daran.',remind:'🔔 Erinnerung: in sEBU nach dem nächsten Einkauf oder als iPhone-Erinnerung (einstellbar).'},hpT=null,hp0=null,helpShown=0;
 document.addEventListener('pointerdown',function(e){if(S.set.lpHelp===false)return;var hb=e.target.closest&&e.target.closest('button[data-a],a.navb,label.btn');if(!hb||hb.closest('.tc'))return;
  hp0={x:e.clientX,y:e.clientY};clearTimeout(hpT);hpT=setTimeout(function(){var it0=hb.dataset.a==='catpick'&&findItem(hb.dataset.id),m=(it0&&catPath(it0))||HELP[hb.dataset.a]||(hb.classList.contains('navb')?'🧭 Navigation: öffnet Google Maps mit dem Laden als Ziel.':'')||hb.getAttribute('aria-label')||hb.title;if(m){helpShown=Date.now();say(t(m),4500);if(navigator.vibrate)navigator.vibrate(20)}},2000)},true);
 document.addEventListener('pointermove',function(e){if(hp0&&Math.abs(e.clientX-hp0.x)+Math.abs(e.clientY-hp0.y)>12)clearTimeout(hpT)},true);
@@ -2139,7 +2247,7 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
 window.addEventListener('online',runQueue);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;R()});
 window.addEventListener('appinstalled',function(){instEv=null;if(!S.ob.done&&!S.ob.home){S.ob.home=1;save()}R()});
-document.addEventListener('visibilitychange',function(){if(document.hidden){dealHid=false;remHid=false;remOpen=true;return}greetShow();if(S.set.gps!=='off'&&Date.now()-lastGps>120000)gpsDetect();snap();cloudBak()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){dealHid=false;remHid=false;remOpen=true;geoSync();return}greetShow();nearHid=null;if(S.set.gps!=='off'&&(S.set.gpsLive!==false||Date.now()-lastGps>120000))gpsDetect();snap();cloudBak()});
 
 document.addEventListener('scroll',function(e){var w=e.target;if(!w.classList||!w.classList.contains('wheel'))return;var o0=w.querySelector('.o');if(o0){var li=wIdx(w);if(li!==w._last){w._last=li;wheelMark(w,li);if(Date.now()-wheelT>=400)tick()}}if(Date.now()-wheelT<400)return;clearTimeout(w._t);
  w._t=setTimeout(function(){var o=w.querySelector('.o');if(!o)return;var i=wIdx(w);
