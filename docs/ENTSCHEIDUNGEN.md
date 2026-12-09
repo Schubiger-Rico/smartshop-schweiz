@@ -993,3 +993,4 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Offen: Umfang (zuerst nur Oberfläche oder auch Produkterkennung). Rico 08.12.: «Warten» – zurückgestellt.
 
 - 09.12.2026: Behoben: Beim Einkauf mit grosser Schrift ragten 💳 🅿️ «⏹ Laden» rechts aus dem Bild. Jetzt kommen sie in eine eigene Zeile unter dem Titel, ⋮ rechts daneben (`shopFit`, Test t54).
+- 09.12.2026: Durchgetestet mit Schrift 10–40 und Handybreite 320–430 px. Behoben: «Neu in sEBU»-Knopf «Ansehen» ragte hinaus, «⏹ Laden» brach um, Kacheln Sprechen/Rezept/Produkt schnitten Text ab, «Weitere Einstellungen»/«Einkaufslisten» ragten über den Rand, 📷 war auf kleinen Handys versteckt. Test t54 prüft das nun dauerhaft.
