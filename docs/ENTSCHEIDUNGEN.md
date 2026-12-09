@@ -994,3 +994,8 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 
 - 09.12.2026: Behoben: Beim Einkauf mit grosser Schrift ragten 💳 🅿️ «⏹ Laden» rechts aus dem Bild. Jetzt kommen sie in eine eigene Zeile unter dem Titel, ⋮ rechts daneben (`shopFit`, Test t54).
 - 09.12.2026: Durchgetestet mit Schrift 10–40 und Handybreite 320–430 px. Behoben: «Neu in sEBU»-Knopf «Ansehen» ragte hinaus, «⏹ Laden» brach um, Kacheln Sprechen/Rezept/Produkt schnitten Text ab, «Weitere Einstellungen»/«Einkaufslisten» ragten über den Rand, 📷 war auf kleinen Handys versteckt. Test t54 prüft das nun dauerhaft.
+
+### Gewünscht, noch nicht gebaut – Park-App-Anleitung (09.12.2026)
+- Wunsch Rico 09.12.: Beim ersten Tippen auf 🅿️ soll eine Anleitung erscheinen, wie man die Park-App verbindet. Heute steht sie nur zugeklappt unter Einstellungen → Einkaufsliste → Park-App. Rico hatte einen leeren Kurzbefehl «Parken» («enthält keine Aktionen»).
+- Vorschlag: Sheet «🅿️ Park-App verbinden» mit den 4 Schritten (wie `parkBlock`), Knopf «Kurzbefehle öffnen» (`shortcuts://create-shortcut`), «✓ Ist eingerichtet – öffnen» (merkt sich das, startet den Kurzbefehl), «Ohne Kurzbefehl» (App-Store-Seite). Danach öffnet 🅿️ direkt. Die Anleitung bleibt in den Einstellungen abrufbar.
+- Offen: Anleitung nur beim allerersten Tippen oder bis «✓ Ist eingerichtet» (Vorschlag). Wartet auf «go».
