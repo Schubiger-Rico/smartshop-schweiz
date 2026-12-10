@@ -1094,3 +1094,7 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Frage an Rico: welche Stärke (Vorschlag «Sehr deutlich»).
 - Rico schickte ein Bildschirmfoto (dunkel, leere Liste); Vorschlag «Sehr deutlich» + leeres Feld auch gewölbt.
 - **«Go» 09.12., umgesetzt:** Block «Stil 3D» neu: Knöpfe/Kacheln wie Glas gewölbt (obere Hälfte heller, Lichtkante, Schatten innen unten, Kante 5 px), Hauptknopf grün mit Kante 5 px, Zeilen/leeres Feld/Hinweise mit Kante 4 px, Antippen sinkt 3 px ein; im Dunkeln hellgrüne Lichtseite. Kachel «Kategorie» jetzt auch gewölbt (`.ic:not(.tile)`), ohne grünen Rahmen. Führungstext «Stil» angepasst (findet auch «gewölbt»). Test t62 erweitert. Keine Neuheit (Design-Änderung).
+
+### Instagram-Reel «Teil 2.5/14» (Wunsch 10.12.2026, erstellt 10.12.)
+- Rico 10.12.: «Ein Reel für Insta, 2.5/14. Runterladen, Einstellungen, Funktionen mit Wegleitung. Feedback geben, sehr wichtig.»
+- Erstellt (nicht im Repo, wie die 14 Reels): ca. 49 s, 1080×1920, ohne Musik. Haken «So startest du mit sEBU» → 📲 Runterladen (Begrüssung «Als App auf den Home-Bildschirm», ohne App-Store) → ⚙️ Einstellungen (Menü → Einstellungen → Darstellung: Textgrösse, Stil, Kontrast) → 🧭 Wegleitung (Einführung, Führung durch die App, Einstellung mit «Wofür geeignet» und «Wenn es nicht klappt») → 💬 Feedback «Sehr wichtig!» (Schild «Testphase» antippen → «Rückmeldung senden») → Schluss «Als Nächstes – Teil 3: Sprechen statt tippen». Begleittext mit Hashtags dazu.
