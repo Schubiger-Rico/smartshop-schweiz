@@ -1098,3 +1098,10 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 ### Instagram-Reel «Teil 2.5/14» (Wunsch 10.12.2026, erstellt 10.12.)
 - Rico 10.12.: «Ein Reel für Insta, 2.5/14. Runterladen, Einstellungen, Funktionen mit Wegleitung. Feedback geben, sehr wichtig.»
 - Erstellt (nicht im Repo, wie die 14 Reels): ca. 49 s, 1080×1920, ohne Musik. Haken «So startest du mit sEBU» → 📲 Runterladen (Begrüssung «Als App auf den Home-Bildschirm», ohne App-Store) → ⚙️ Einstellungen (Menü → Einstellungen → Darstellung: Textgrösse, Stil, Kontrast) → 🧭 Wegleitung (Einführung, Führung durch die App, Einstellung mit «Wofür geeignet» und «Wenn es nicht klappt») → 💬 Feedback «Sehr wichtig!» (Schild «Testphase» antippen → «Rückmeldung senden») → Schluss «Als Nächstes – Teil 3: Sprechen statt tippen». Begleittext mit Hashtags dazu.
+
+### Liste teilen ohne Einrichtung (Wunsch 10.12.2026, noch nicht gebaut)
+- Rico 10.12.: «Kann ich OneDrive Cloud brauchen – für die Verknüpfung von zwei Personen».
+- Heute: Beide müssen eine Firebase-Datenbank-Adresse eintragen (Einrichtung ca. 5 Min.) und dann den Listen-Code. Das ist für normale Nutzer zu umständlich.
+- Ehrliche Einschätzung OneDrive: nicht gut. Beide bräuchten ein Microsoft-Konto und müssten sich in sEBU bei Microsoft anmelden; sEBU müsste bei Microsoft registriert werden; Änderungen kämen nicht sofort (nur durch regelmässiges Nachfragen); das Anmelden in der Home-Bildschirm-App auf dem iPhone ist unzuverlässig.
+- Vorschlag Claude: Firebase behalten, aber Ricos Datenbank fest in sEBU einbauen. Teilen = «Person einladen» → Link/QR-Code (WhatsApp); die zweite Person tippt den Link an und ist verbunden – ohne Konto, ohne Einrichtung. Gratis-Stufe von Firebase reicht für die Testphase. Dazu strengere Firebase-Regeln (nur einzelne Listen lesbar, keine Übersicht, Grössenlimit). Eigene Datenbank bleibt unter «Weitere Einstellungen» möglich.
+- Wartet auf Ricos Entscheid.
