@@ -9,13 +9,22 @@
         "by": { ".validate": "newData.isString() && newData.val().length <= 60" },
         "j": { ".validate": "$c.beginsWith('bak-') && newData.isString() && newData.val().length <= 5000000" },
         "items": {
-          ".validate": "!$c.beginsWith('bak-')",
+          ".validate": "!$c.beginsWith('bak-') && newData.hasChildren()",
           "$i": {
             ".validate": "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren()",
             "$f": {
               ".validate": "$f.matches(/^[A-Za-z0-9_]{1,30}$/) && (newData.isNumber() || newData.isBoolean() || (newData.isString() && newData.val().length <= 2000) || (($f === 'rem' || $f === 'stores') && newData.hasChildren()))",
               "$g": { ".validate": "$g.matches(/^[A-Za-z0-9_]{1,30}$/) && (newData.isBoolean() || (newData.isString() && newData.val().length <= 300))" }
             }
+          }
+        },
+        "ls": {
+          ".validate": "!$c.beginsWith('bak-') && newData.hasChildren()",
+          "$l": {
+            ".validate": "$l.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.hasChild('name')",
+            "name": { ".validate": "newData.isString() && newData.val().length <= 60" },
+            "store": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "$o": { ".validate": false }
           }
         },
         "$other": { ".validate": false }

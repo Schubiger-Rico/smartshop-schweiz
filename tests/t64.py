@@ -141,8 +141,12 @@ with sync_playwright() as p:
     np.evaluate("()=>{var s=JSON.parse(localStorage.getItem('sebu.v1'));s.set.news=true;s.set.newsSeen='n53';localStorage.setItem('sebu.v1',JSON.stringify(s))}");np.reload()
     try:np.wait_for_selector('[data-a=newsopen]',timeout=8000)
     except Exception:pass
-    if np.locator('[data-a=newsopen]').count():np.click('[data-a=newsopen]');np.wait_for_timeout(300)
+    if np.locator('[data-a=newsopen]').count():
+        np.click('[data-a=newsopen]')
+        try:np.wait_for_selector('.sheet [data-a=newsshow]',timeout=5000)
+        except Exception:pass
     ok('Neuheit n54','Liste teilen ganz einfach' in np.inner_text('#app'))
+    if 'Liste teilen ganz einfach' not in np.inner_text('#app'):print('DEBUG',np.inner_text('#app')[:600].replace('\n',' | '))
     np.reload();np.wait_for_timeout(500)
     for q in ['teilen','verknüpfung']:
         np.click('#hamb');np.wait_for_timeout(150);np.fill('#msq',q);np.wait_for_timeout(300)

@@ -1145,3 +1145,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Rico 11.12.: «wenn ich im Verein verbinden möchte, ist das ein anderer Abschnitt» → auch 2 gewünscht: verschiedene Listen mit verschiedenen Personen teilen (z. B. Familie: Allgemein + Aligro; Verein: nur «Verein»). Vereinsmitglieder sollen nur ihre Liste sehen.
 - Vorschlag Claude: beim «Person einladen» per Häkchen wählen, welche Listen die Person sieht; pro Einladung ein Code; eine Liste gehört höchstens zu einer Verbindung. Wartet auf Ricos Bestätigung, dann «go».
 - Rico 11.12. (nach «ja go», vor dem Bauen geändert): «nur mit einer einzigen Verbindung. Das andere ist dann unter Anlässe.» → **Kein** Teilen in mehreren Gruppen. Teilen bleibt eine Verbindung. Gemeinsame Listen für Verein o. ä. gehören später zu «Anlässe» (Im Bau). Punkt 1 (Listen-Namen mitschicken) ist mit einer Verbindung möglich – Rückfrage an Rico.
+
+### Listen 1:1 spiegeln (umgesetzt 11.12.2026)
+- Rico 11.12.: «eins zu eins spiegeln. go» → Wer verbunden ist, sieht dieselben Einkaufslisten (Name, Laden), auch leere, neue, umbenannte und gelöschte. Welche Liste offen ist, bleibt pro Gerät.
+- Technik: Datensatz bekommt `ls`; Abgleich wie bei Produkten (3-Wege gegen den letzten gemeinsamen Stand). Beitreten: eigene Listen bleiben und kommen dazu, gleich benannte werden zusammengelegt.
+- Firebase-Regeln erweitert (`ls`; `items`/`ls` nur als Objekt) → Rico muss die neuen Regeln einmal einsetzen. Bis dahin sendet sEBU nach einer Ablehnung ohne Listen weiter (Produkte kommen an, Listen-Namen noch nicht).
+- Geprüft: Emulator (Regeln 15 Fälle + 26 alte Fälle), echte App gegen Emulator (neue Regeln: Listen, Zusammenlegen, Umbenennen, Löschen; alte Regeln: Rückfall), Test t68. Neuheit n55.
