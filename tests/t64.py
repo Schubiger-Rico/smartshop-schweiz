@@ -4,7 +4,10 @@
 from playwright.sync_api import sync_playwright
 import os,json,re
 FB='https://fake-rtdb.firebasedatabase.app'
-store={};gets={}
+DEF='https://sebu-64701-default-rtdb.europe-west1.firebasedatabase.app'
+store={};gets={};defhits=[]
+def defh(route):
+    defhits.append(route.request.url);route.fulfill(status=200,body='null',content_type='application/json')
 def handler(route):
     r=route.request;k=r.url.split('/lists/')[1]
     if r.method=='PUT':store[k]=r.post_data;route.fulfill(status=200,body=r.post_data,content_type='application/json')
@@ -22,7 +25,7 @@ def ctx(b,ua=None,app=False,init=()):
     c=b.new_context(user_agent=ua,viewport={'width':390,'height':800}) if ua else b.new_context(viewport={'width':390,'height':800})
     if app:c.add_init_script("Object.defineProperty(navigator,'standalone',{get:function(){return true}})")
     for x in init:c.add_init_script(x)
-    c.route(FB+'/**',handler);pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));return c,pg
+    c.route(FB+'/**',handler);c.route(DEF+'/**',defh);pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));return c,pg
 def st(pg):return json.loads(pg.evaluate("localStorage.getItem('sebu.v1')") or '{}')
 def setst(pg,s,url=APP):pg.goto(APP);pg.evaluate("s=>localStorage.setItem('sebu.v1',JSON.stringify(s))",s);pg.goto('about:blank');pg.goto(url);pg.wait_for_timeout(700)
 def teilen(pg):pg.click('#hamb');pg.wait_for_timeout(150);pg.click('.menu [data-a=nav][data-v=teilen]');pg.wait_for_timeout(250)
@@ -102,7 +105,14 @@ with sync_playwright() as p:
     ok('Name ohne HTML',xp.locator('.sheet img').count()==0 and xp.evaluate('window.__x')is None)
     ok('Fremde Datenbank ignoriert','evil' not in xp.inner_text('.sheet'))
     xp.click('.sheet [data-a=joingo]');xp.wait_for_timeout(500)
-    ok('Ohne Datenbank: Hinweis statt Verbindung',not st(xp).get('share',{}).get('db') and 'noch nicht eingerichtet' in xp.inner_text('#toast'))
+    ok('Ohne eigene Datenbank: eingebaute Datenbank statt fremder',not st(xp).get('share',{}).get('db') and any('/lists/abcdefghjkmn.json' in u for u in defhits) and 'gibt es nicht' in xp.inner_text('#toast'))
+    # eingebaute Datenbank: Einladung ohne db=, auch wenn die eigene Adresse gleich ist (mit Schrägstrich)
+    for fb in (None,DEF+'/'):
+        stt={'ob':{'done':True,'name':'Eva'},'set':{'greet':'off','news':False},'items':[]}
+        if fb:stt['set']['fbUrl']=fb
+        setst(xp,stt);xp.evaluate(SHARE);teilen(xp);xp.click('[data-a=invite]');xp.wait_for_timeout(400)
+        t2=xp.evaluate('window.__shared&&window.__shared.text')or''
+        ok('Einladung eingebaute Datenbank ohne db= ('+str(fb)+')','#join=' in t2 and 'db=' not in t2)
     xp.evaluate("""()=>{var s=JSON.parse(localStorage.getItem('sebu.v1'));s.share={code:'<b>x</b>',db:'https://evil.com',dev:'a"b'};localStorage.setItem('sebu.v1',JSON.stringify(s))}""");xp.reload();xp.wait_for_timeout(500)
     s6=st(xp).get('share',{})
     ok('Gespeicherte Teilen-Daten bereinigt',not s6.get('code') and 'db' not in s6)

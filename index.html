@@ -1834,7 +1834,7 @@ function vOnb(){var p=S.ob.ph,h='<div style="padding:1em 0"><div class="brand" s
 var shareMsg='',pushT=null,lastJson='',pollT=null,applying=false;
 /* Teilen ohne Einrichtung: eingebaute Datenbank FBDEF (nur die Adresse, kein Schlüssel; Firebase-Regeln erlauben nur einzelne Listen /lists/<Code>, keine Übersicht).
    Vorrang: Datenbank aus der Einladung (S.share.db) → eigene Datenbank (S.set.fbUrl) → FBDEF. */
-var FBDEF='';
+var FBDEF='https://sebu-64701-default-rtdb.europe-west1.firebasedatabase.app/';
 function dbOk(u){return typeof u==='string'&&/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebasedatabase\.app|firebaseio\.com)\/?$/.test(u)}
 function shBase(){var s=S.share||{};return dbOk(s.db)?s.db:dbOk(S.set.fbUrl)?S.set.fbUrl:dbOk(FBDEF)?FBDEF:''}
 function shareOn(){return !!(S.share&&S.share.code&&shBase())}
@@ -1911,7 +1911,8 @@ function joinFromHash(){var h=location.hash||'';if(!/[#&]join=/.test(h))return f
 joinFromHash();
 /* Link angetippt, während sEBU schon offen ist (nur die Adresse nach # ändert sich, kein Neuladen) */
 window.addEventListener('hashchange',function(){if(joinFromHash()){if(S.ob.done){sh={t:'join'};greetOn=false}R()}});
-function inviteLink(){var b=shBase(),own=dbOk(FBDEF)&&b===FBDEF;return APPURL+'#join='+codeFmt(S.share.code)+(S.ob.name?'&von='+encodeURIComponent(String(S.ob.name).slice(0,30)):'')+(own||!b?'':'&db='+encodeURIComponent(b.replace(/^https:\/\//,'').replace(/\/+$/,'')))}
+function dbNz(u){return String(u||'').toLowerCase().replace(/\/+$/,'')}
+function inviteLink(){var b=shBase(),own=dbOk(FBDEF)&&dbNz(b)===dbNz(FBDEF);return APPURL+'#join='+codeFmt(S.share.code)+(S.ob.name?'&von='+encodeURIComponent(String(S.ob.name).slice(0,30)):'')+(own||!b?'':'&db='+encodeURIComponent(b.replace(/^https:\/\//,'').replace(/\/+$/,'')))}
 function inviteText(){var n=String(S.ob.name||'').trim();return '🛒 '+(n?t('{0} möchte die Einkaufsliste mit dir teilen (sEBU, gratis).',n):t('Ich möchte die Einkaufsliste mit dir teilen (sEBU, gratis).'))+'\n\n👉 '+t('Hier antippen')+': '+inviteLink()+'\n\n📲 '+t('iPhone mit sEBU auf dem Home-Bildschirm: Code kopieren, sEBU öffnen → ⋮ → «Liste teilen» → «Code einfügen».')+'\n'+t('Code')+': '+codeFmt(S.share.code)}
 function inviteSend(){if(!fbOk())return;
  if(!shareOn()){S.share={code:newCode(),t:0,dev:S.share.dev||uid()};lastJson='';save();pushNow(function(){startShare();R()})}
