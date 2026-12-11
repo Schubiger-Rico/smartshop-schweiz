@@ -2067,20 +2067,26 @@ function hambUp(hr){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.q
  for(var f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(line1(sb)&&line1(hw)){hr.classList.add('hgone');return}}
  for(f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!line1(sb)&&Math.abs(mid(hw)-mid(sb))<sb.offsetHeight){hr.classList.add('hgone');return}}sb.style.fontSize='';
  tt.classList.remove('hup');hw.classList.remove('hupb');hr.appendChild(hw);subFit()}
-function hlTour(keep){if(!tour)return;var s=tour.steps[tour.i];if(!s)return;var e=tourEl(s.sel);if(e){e.classList.add('hl');if(!keep&&e.scrollIntoView){e.scrollIntoView({block:'start'});window.scrollBy(0,-60)}}tourPos(e)}
+function hlTour(keep){if(!tour)return;var s=tour.steps[tour.i];if(!s)return;var e=tourEl(s.sel);if(e){e.classList.add('hl');if(!keep&&e.scrollIntoView){e.scrollIntoView({block:'start'});window.scrollBy(0,-60)}}menuTop();tourPos(e)}
 /* Erklärfeld unter das leuchtende Feld setzen (passt es nicht, darüber; sonst unten mit Scrollen) */
 function tourPos(e){var tc=$('.tc');if(!tc)return;var c=tc.firstElementChild,H=window.innerHeight;tc.style.top='';tc.style.bottom='';if(c){c.style.maxHeight='';c.style.overflowY=''}
  if(!e||!c)return;var r=e.getBoundingClientRect(),h=tc.offsetHeight;
  if(r.bottom+h<=H){tc.style.top=Math.max(0,r.bottom)+'px';tc.style.bottom='auto'}
  else if(r.top-h>=0){tc.style.top=(r.top-h)+'px';tc.style.bottom='auto'}
  else{var top=Math.max(0,Math.min(r.bottom,H-160));tc.style.top=top+'px';tc.style.bottom='auto';c.style.maxHeight=(H-top-20)+'px';c.style.overflowY='auto'}}
-/* Menü bleibt im Bild: steht ⋮ links (z. B. beim Einkauf), öffnet es nach rechts statt über den Rand */
-function menuFit(){var m=$('.menu');if(!m)return;m.style.left='';m.style.right='';
- /* Höhe nach dem sichtbaren Bereich (iPhone: ohne Safari-Leiste), damit unten nichts verschwindet */
- var vh=window.innerHeight||document.documentElement.clientHeight,tp=m.getBoundingClientRect().top;m.style.maxHeight=Math.max(240,Math.round(vh-Math.max(tp,0)-12))+'px';
- var W=document.documentElement.clientWidth,r=m.getBoundingClientRect(),g=8;
- if(r.left<g){var p=m.parentElement.getBoundingClientRect();m.style.right='auto';m.style.left=Math.round(g-p.left)+'px'}
- else if(r.right>W-g){var p2=m.parentElement.getBoundingClientRect();m.style.right=Math.round(p2.right-(W-g))+'px'}}
+/* Menü bleibt immer im Bild: Breite wie bisher messen, dann fest am Bildschirm ausrichten (rechtsbündig unter ⋮,
+   aber nie über den linken oder rechten Rand – auch wenn Safari ⋮ später noch verschiebt) */
+function menuFit(){var m=$('.menu'),hb=$('#hamb');if(!m||!hb)return;var s=m.style;
+ s.position='';s.left='';s.right='';s.top='';s.width='';s.maxHeight='';
+ var W=document.documentElement.clientWidth,g=8,w=Math.min(m.getBoundingClientRect().width,W-2*g),b=hb.getBoundingClientRect();
+ s.position='fixed';s.width=Math.round(w)+'px';s.right='auto';
+ s.left=Math.round(Math.max(g,Math.min(b.right-w,W-g-w)))+'px';menuTop()}
+/* Oben direkt unter ⋮ (beim Scrollen mit), Höhe nach dem sichtbaren Bereich (iPhone: ohne Safari-Leiste) */
+function menuTop(){var m=$('.menu'),hb=$('#hamb');if(!m||!hb||m.style.position!=='fixed')return;
+ var vh=window.innerHeight||document.documentElement.clientHeight,t=Math.max(8,Math.round(hb.getBoundingClientRect().bottom));
+ m.style.top=t+'px';m.style.maxHeight=Math.max(240,Math.round(vh-t-12))+'px'}
+window.addEventListener('scroll',menuTop,{passive:true});window.addEventListener('resize',function(){menuFit()});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){menuFit()});
 function R(){applyLook();var a=$('#app');if(!a)return;
  if(!S.ob.done){a.innerHTML=joinInv?'<div style="padding:1em 0"><div class="brand" style="font-size:2.2em">sEBU</div></div>'+joinBody(1):vOnb();save();return}
  var b='';switch(view){case'list':b=vList();break;case'favs':b=vFavs();break;case'shops':b=vShops();break;case'cards':b=vCards();break;case'recommend':b=vRec();break;case'deals':b=vDeals();break;case'ideas':b=vIdeas();break;case'settings':b=vSettings();break;

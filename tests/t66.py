@@ -56,6 +56,24 @@ with sync_playwright() as p:
         ok('Im Bau: Ratgeber bis Premium-KI sofort sichtbar ('+str(vh)+')',vis==[True,True])
         ok('… Menü endet im Bild ('+str(vh)+')',pg.evaluate("document.querySelector('.menu').getBoundingClientRect().bottom<=innerHeight"))
         c.close()
+    # Menü bleibt im Bild (iPhone, grosse Schrift, Menü «Gross»): rechtsbündig unter ⋮, auch wenn ⋮ danach verrutscht; beim Einkauf (⋮ links) nicht über den linken Rand
+    IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'
+    INB="(()=>{var m=document.querySelector('.menu').getBoundingClientRect(),W=document.documentElement.clientWidth;return m.left>=0&&m.right<=W})()"
+    for w,fs in ((393,24),(375,32),(430,28)):
+        c=b.new_context(viewport={'width':w,'height':852},user_agent=IOS,color_scheme='dark');pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+        pg.goto(APP);pg.evaluate("s=>localStorage.setItem('sebu.v1',JSON.stringify(s))",{'ob':{'done':True},'set':{'greet':'off','news':False,'fs':fs,'mode':'gross','quick':'lists'},'items':[{'id':'a','name':'Mandeln gemahlen','qty':1,'unit':'Stk'}]});pg.reload();pg.wait_for_timeout(300)
+        pg.click('#hamb');pg.wait_for_timeout(300)
+        ok('Menü rechtsbündig unter ⋮ (%d/%d)'%(w,fs),pg.evaluate("(()=>{var m=document.querySelector('.menu').getBoundingClientRect(),h=document.querySelector('#hamb').getBoundingClientRect();return Math.abs(m.right-h.right)<=1&&Math.abs(m.top-h.bottom)<=1})()") and pg.evaluate(INB))
+        pg.evaluate("document.querySelector('#hamb').parentElement.style.left='190px'");pg.wait_for_timeout(100)
+        ok('… bleibt im Bild, wenn ⋮ verrutscht (%d/%d)'%(w,fs),pg.evaluate(INB))
+        pg.evaluate("window.scrollTo(0,0);document.body.style.paddingBottom='2000px';window.scrollTo(0,40)");pg.wait_for_timeout(200)
+        ok('… scrollt mit (%d/%d)'%(w,fs),pg.evaluate("Math.abs(document.querySelector('.menu').getBoundingClientRect().top-Math.max(8,document.querySelector('#hamb').getBoundingClientRect().bottom))<=1") and pg.evaluate(INB))
+        c.close()
+    c=b.new_context(viewport={'width':375,'height':760},user_agent=IOS);pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto(APP);pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},shop:{store:'Coop Bahnhof',t:Date.now()},set:{greet:'off',news:false,fs:30}}))");pg.reload();pg.wait_for_timeout(300)
+    pg.click('#hamb');pg.wait_for_timeout(300)
+    ok('Einkauf: Menü im Bild',pg.evaluate("(()=>{var m=document.querySelector('.menu').getBoundingClientRect(),W=document.documentElement.clientWidth;return m.left>=7&&m.right<=W-7})()"))
+    c.close()
     # Führung: Schritt «Ideen» klappt «Im Bau» auf, «Test» im Hauptmenü
     c=b.new_context(viewport={'width':390,'height':844});pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(APP);pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{greet:'off',news:false,dm:'auto'}}))");pg.reload();pg.wait_for_timeout(300)
