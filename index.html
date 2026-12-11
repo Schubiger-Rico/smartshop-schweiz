@@ -79,7 +79,7 @@ header .stop{}
 .menu{position:absolute;right:0;top:100%;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:.7em;padding:.3em;min-width:min(13em,calc(100vw - 1.5rem));max-width:calc(100vw - 1.5rem);box-sizing:border-box;max-height:calc(100vh - 7em);overflow-y:auto;box-shadow:0 .5em 1.5em #0003}.menu button .ml{min-width:0;overflow-wrap:anywhere;white-space:normal}.menu #msq{box-sizing:border-box;max-width:100%}
 .menu button{display:flex;gap:.6em;width:100%;text-align:left;border:0;background:none;padding:.5em .7em;border-radius:.5em;cursor:pointer}
 .menu button.cur{background:var(--acc);color:var(--onacc)}
-.menu.min button .ml{display:none}.menu .mgh{font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:.7em .9em .15em}.menu .mgh:first-of-type{padding-top:.3em}.menu .msep{height:1px;background:var(--line);margin:.4em .6em}.menu.min .mgh{display:none}.menu .mmore{color:var(--mute)}.menu.big{font-size:1.25em}
+.menu.min button .ml{display:none}.menu .mgh{font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:.7em .9em .15em}.menu .mgh:first-of-type{padding-top:.3em}.menu .msep{height:1px;background:var(--line);margin:.4em .6em}.menu.min .mgh{display:none}.menu .mmore{color:var(--mute)}.menu{overscroll-behavior:contain}.menu.big{font-size:1.25em}
 .empty{padding:1.2em 1em;border:1px dashed var(--line);border-radius:.7em;color:var(--mute);text-align:center;margin-bottom:.4em}
 .row{display:flex;align-items:center;justify-content:space-between;gap:.8em;padding:.45em 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .seg{display:flex;gap:.3em;flex-wrap:wrap}
@@ -2053,7 +2053,10 @@ function tourPos(e){var tc=$('.tc');if(!tc)return;var c=tc.firstElementChild,H=w
  else if(r.top-h>=0){tc.style.top=(r.top-h)+'px';tc.style.bottom='auto'}
  else{var top=Math.max(0,Math.min(r.bottom,H-160));tc.style.top=top+'px';tc.style.bottom='auto';c.style.maxHeight=(H-top-20)+'px';c.style.overflowY='auto'}}
 /* Menü bleibt im Bild: steht ⋮ links (z. B. beim Einkauf), öffnet es nach rechts statt über den Rand */
-function menuFit(){var m=$('.menu');if(!m)return;m.style.left='';m.style.right='';var W=document.documentElement.clientWidth,r=m.getBoundingClientRect(),g=8;
+function menuFit(){var m=$('.menu');if(!m)return;m.style.left='';m.style.right='';
+ /* Höhe nach dem sichtbaren Bereich (iPhone: ohne Safari-Leiste), damit unten nichts verschwindet */
+ var vh=window.innerHeight||document.documentElement.clientHeight,tp=m.getBoundingClientRect().top;m.style.maxHeight=Math.max(240,Math.round(vh-Math.max(tp,0)-12))+'px';
+ var W=document.documentElement.clientWidth,r=m.getBoundingClientRect(),g=8;
  if(r.left<g){var p=m.parentElement.getBoundingClientRect();m.style.right='auto';m.style.left=Math.round(g-p.left)+'px'}
  else if(r.right>W-g){var p2=m.parentElement.getBoundingClientRect();m.style.right=Math.round(p2.right-(W-g))+'px'}}
 function R(){applyLook();var a=$('#app');if(!a)return;
@@ -2077,7 +2080,7 @@ function fval(id){var e=$('#'+id);return e?e.value:''}
 function act(a,el){var D=el.dataset,i,it;
  switch(a){
  case'menu':menu=!menu;more=false;break;
- case'more':more=!more;break;
+ case'more':more=!more;save();R();if(more){var mm=$('.menu');if(mm)try{mm.scrollTo({top:mm.scrollHeight,behavior:'smooth'})}catch(x){mm.scrollTop=mm.scrollHeight}}return;
  case'nav':nav(D.v);return;
  case'quick':{var qn=quickNav();if(!qn)return;if(qn[0]==='lists'){sh={t:'listpick'};break}nav(qn[0]);return}
  case'listpick':S.curList=D.v;listAutoOn=false;sh=null;break;

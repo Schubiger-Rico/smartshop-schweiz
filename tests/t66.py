@@ -45,6 +45,17 @@ with sync_playwright() as p:
     pg.click('#hamb');pg.fill('#msq','Ideen');pg.wait_for_timeout(300)
     ok('Hilfe-Suche: Ideen',pg.locator('#msres [data-a=hgo]').count()>0)
     c.close()
+    # iPhone-Höhe (Safari-Leisten): «Im Bau» antippen → neue Einträge sofort sichtbar, Menü endet im Bild
+    for vh in (664,844):
+        c=b.new_context(viewport={'width':390,'height':vh});pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+        pg.goto(APP);pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{greet:'off',news:false,dm:'auto'}}))");pg.reload();pg.wait_for_timeout(300)
+        pg.click('#hamb');pg.wait_for_timeout(500)
+        ok('Menü endet im Bild ('+str(vh)+')',pg.evaluate("document.querySelector('.menu').getBoundingClientRect().bottom<=innerHeight"))
+        pg.click('.menu [data-a=more]');pg.wait_for_timeout(900)
+        vis=pg.evaluate("""()=>{var m=document.querySelector('.menu').getBoundingClientRect();return ['advice','kipro'].map(function(v){var r=document.querySelector('.menu [data-v='+v+']').getBoundingClientRect();return r.top>=m.top-1&&r.bottom<=m.bottom+1&&r.bottom<=innerHeight})}""")
+        ok('Im Bau: Ratgeber bis Premium-KI sofort sichtbar ('+str(vh)+')',vis==[True,True])
+        ok('… Menü endet im Bild ('+str(vh)+')',pg.evaluate("document.querySelector('.menu').getBoundingClientRect().bottom<=innerHeight"))
+        c.close()
     # Führung: Schritt «Ideen» klappt «Im Bau» auf, «Test» im Hauptmenü
     c=b.new_context(viewport={'width':390,'height':844});pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(APP);pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{greet:'off',news:false,dm:'auto'}}))");pg.reload();pg.wait_for_timeout(300)
