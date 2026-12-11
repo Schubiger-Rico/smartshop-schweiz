@@ -1163,3 +1163,8 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Technik: Datensatz bekommt `ls`; Abgleich wie bei Produkten (3-Wege gegen den letzten gemeinsamen Stand). Beitreten: eigene Listen bleiben und kommen dazu, gleich benannte werden zusammengelegt.
 - Firebase-Regeln erweitert (`ls`; `items`/`ls` nur als Objekt) → Rico muss die neuen Regeln einmal einsetzen. Bis dahin sendet sEBU nach einer Ablehnung ohne Listen weiter (Produkte kommen an, Listen-Namen noch nicht).
 - Geprüft: Emulator (Regeln 15 Fälle + 26 alte Fälle), echte App gegen Emulator (neue Regeln: Listen, Zusammenlegen, Umbenennen, Löschen; alte Regeln: Rückfall), Test t68. Neuheit n55.
+
+### Gewünscht, noch nicht gebaut – Rezept: Portionen «wie viel mal» (11.12.2026)
+- Rico 11.12.: «Bei Rezepte noch eine Frage Portion, wie viel mal, Standard 1.»
+- Vorschlag Claude: Im Bestätigungs-Fenster nach «Erkennen» (📋 Rezept) oben eine Zeile «🍽️ Wie viel mal? − 1 +» (Standard 1). Ändern rechnet alle Mengen sofort um (auch die Felder in der Liste); Zutaten ohne Menge (Salz, Pfeffer) bleiben, Stück werden aufgerundet (3 Eier × 1½ = 5 Eier). Gilt nur für Rezepte, nicht für «Sprechen».
+- Offen: Nur ganze Zahlen (1, 2, 3 …) oder auch halb (×½, ×1½)? Vorschlag: auch ½-Schritte.
