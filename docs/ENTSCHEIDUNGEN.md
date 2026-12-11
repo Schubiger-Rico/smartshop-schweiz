@@ -1125,8 +1125,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Später, wenn es passt: Führung als ruhige Zeile «👋 Neu hier?» (Starten/✕); Hand-Frage beim ersten Öffnen der Mengen-Räder (Rechts/Links/Beide, ✕ = rechts bleibt); ab dem 3. Öffnen «✨ Möchtest du mehr Funktionen sehen?» (Mehr zeigen / Selbst wählen / ✕). Alles nur einmal, alles wegtippbar.
 - Bestehende Nutzer merken nichts davon. Statt «Kurze Führung (1 Min.)» steht «Eine kurze Führung zeigt dir, was sEBU alles kann», weil die ganze Führung länger als 1 Minute dauert. Keine Neuheit (NEWS), weil nur neue Nutzer betroffen sind. Test t65.
 
-### Menü übersichtlicher (Wunsch 11.12.2026, noch nicht gebaut)
+### Menü übersichtlicher (umgesetzt 11.12.2026)
 - Rico 11.12.: «Kann man das Menü noch irgendwie anders organisieren, übersichtlicher?»
 - Heute: Suchfeld + 10 Einträge untereinander (Einkaufsliste, Einkaufslisten, Liste teilen, Favoriten, Geschäfte, Kundenkarten, Aktionen, Ideen, Einstellungen, Weiterempfehlen) + «⋯ Mehr» mit 5 (Ratgeber, Anlässe, Stammartikel, Premium-KI, Test & Feedback). Fertiges und «Ist noch im Bau» gemischt; «Test & Feedback» (wichtig) versteckt unter «Mehr».
 - Vorschlag Claude: Suchfeld bleibt; drei kleine Gruppen mit Überschrift: «Einkaufen» (Einkaufsliste, Einkaufslisten, Favoriten, Aktionen), «Unterwegs» (Geschäfte, Kundenkarten), «Gemeinsam» (Liste teilen, Weiterempfehlen); darunter Einstellungen und Test & Feedback (nach oben geholt); «▸ Im Bau» zugeklappt mit Ratgeber, Ideen, Anlässe, Stammartikel, Premium-KI. Kein Kachel-Raster (bricht bei grosser Schrift).
-- Wartet auf Ricos Entscheid.
+- Rico 11.12.: «go» → umgesetzt wie vorgeschlagen. Gruppen `MGRP`, `menuGroups()`; Überschriften `.mgh` (klein, grau, bei Menü «minimal» versteckt), Trennlinien `.msep`; ausgeblendete Einträge (Aktionen aus, Favoriten aus) fallen weg, leere Gruppe ohne Überschrift; «▸ Im Bau» (`more`) zugeklappt. Führung und Hilfe-Suche in der neuen Reihenfolge. Keine Neuheit (nur Anordnung). Test t66.
+- Dabei behoben: Bei kurzer Liste war das Menü unten abgeschnitten (`#app` mit `overflow-x:hidden` wurde zur Scroll-Box) → jetzt `overflow-x:clip`. Ebenso: Beim Einkauf steht ⋮ bei mittlerer Schrift links unter dem Titel, das Menü ragte links aus dem Bild → `menuFit()` öffnet es dann nach rechts.

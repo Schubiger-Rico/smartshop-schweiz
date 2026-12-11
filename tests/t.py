@@ -23,7 +23,7 @@ with sync_playwright() as p:
     pg.click('[data-a=shclose] [data-a=shclose]') if False else pg.mouse.click(200,20)
     for v in ['favs','deals','ideas','settings','advice','events','stamm','kipro','test']:
         pg.click('#hamb')
-        if v in('advice','events','stamm','kipro','test'):pg.click('[data-a=more]')
+        if v in('advice','ideas','events','stamm','kipro'):pg.click('[data-a=more]')
         pg.click('[data-a=nav][data-v=%s]'%v);pg.wait_for_timeout(100)
     pg.click('#hamb');pg.click('[data-a=nav][data-v=settings]')
     for s in ['profil','look','lang','cats','favs','gps','stores','learn','price','ai','plan','tour','data']:

@@ -138,7 +138,9 @@ with sync_playwright() as p:
     ok('WhatsApp-Knopf',np.locator('.sheet a[href^="https://wa.me/?text="]').count()==1)
     np.click('[data-a=invcopy]');np.wait_for_timeout(300);ok('Einladung kopiert','#join=' in np.evaluate('window.__clip'))
     # Neuheit + Hilfe-Suche
-    np.evaluate("()=>{var s=JSON.parse(localStorage.getItem('sebu.v1'));s.set.news=true;s.set.newsSeen='n53';localStorage.setItem('sebu.v1',JSON.stringify(s))}");np.reload();np.wait_for_timeout(600)
+    np.evaluate("()=>{var s=JSON.parse(localStorage.getItem('sebu.v1'));s.set.news=true;s.set.newsSeen='n53';localStorage.setItem('sebu.v1',JSON.stringify(s))}");np.reload()
+    try:np.wait_for_selector('[data-a=newsopen]',timeout=8000)
+    except Exception:pass
     if np.locator('[data-a=newsopen]').count():np.click('[data-a=newsopen]');np.wait_for_timeout(300)
     ok('Neuheit n54','Liste teilen ganz einfach' in np.inner_text('#app'))
     np.reload();np.wait_for_timeout(500)
