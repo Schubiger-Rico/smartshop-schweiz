@@ -1164,9 +1164,10 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Firebase-Regeln erweitert (`ls`; `items`/`ls` nur als Objekt) → Rico muss die neuen Regeln einmal einsetzen. Bis dahin sendet sEBU nach einer Ablehnung ohne Listen weiter (Produkte kommen an, Listen-Namen noch nicht).
 - Geprüft: Emulator (Regeln 15 Fälle + 26 alte Fälle), echte App gegen Emulator (neue Regeln: Listen, Zusammenlegen, Umbenennen, Löschen; alte Regeln: Rückfall), Test t68. Neuheit n55.
 
-### Gewünscht, noch nicht gebaut – Rezept: Portionen «wie viel mal» (11.12.2026)
+### Gebaut – Rezept: Portionen «wie viel mal» (11.12.2026)
 - Rico 11.12.: «Bei Rezepte noch eine Frage Portion, wie viel mal, Standard 1.»
 - Vorschlag Claude: Im Bestätigungs-Fenster nach «Erkennen» (📋 Rezept) oben eine Zeile «🍽️ Wie viel mal? − 1 +» (Standard 1). Ändern rechnet alle Mengen sofort um (auch die Felder in der Liste); Zutaten ohne Menge (Salz, Pfeffer) bleiben, Stück werden aufgerundet (3 Eier × 1½ = 5 Eier). Gilt nur für Rezepte, nicht für «Sprechen».
 - Rico 11.12.: «Dreh-Button wie bei Stückzahl» → Auswahl über ein waagrechtes Drehrad wie das Mengen-Rad (gleiche Hand-Einstellung, Klick pro Schritt), Standard 1.
 - Rico 11.12.: «Ja, halbe Schritte» → Rad mit ½, 1, 1½ … bis 10 (Standard 1).
-- Offen: Rad direkt oben im Bestätigungs-Fenster (Mengen darunter ändern sich beim Drehen sofort) oder Zeile «🍽️ 1×», die ein eigenes Rad-Fenster mit OK öffnet? Vorschlag: direkt im Fenster.
+- Rico 11.12.: «Direkt im Fenster, go» → gebaut: Rad oben im Bestätigungs-Fenster, Mengen ändern sich beim Drehen sofort. Stück & Co. aufgerundet, g/ml ganz, Zutaten ohne Menge bleiben ohne; getippte Menge zählt beim aktuellen Faktor; «Text ändern» behält den Faktor, ein neues Rezept beginnt bei 1. Nur bei Rezept, nicht bei Sprache. NEWS n58, Führung/Hilfe-Suche («Portionen», «verdoppeln», «halbieren»), Test t71.
+- Nebenbei behoben: Bei Schrift 40 auf schmalem Handy war das ✕ in den Zeilen (Rezept und Sprache) abgeschnitten – Menge, Einheit und ✕ rücken jetzt gemeinsam unter den Namen.

@@ -231,6 +231,10 @@ header *,.hrow *,.topbar *,.addw *,#setmore,[data-a=sub],.nm{overflow-wrap:norma
 /* Kategorie-Auswahl: Name darf schmaler werden, ▸ bleibt im Bild */
 .catm{flex-wrap:wrap}.catm>.btn{margin-left:auto}.catm .catpk{flex:1 1 0;min-width:min-content;overflow-wrap:normal}.catm .catpk.brk{min-width:0;flex-basis:100%;overflow-wrap:anywhere;flex-wrap:wrap;row-gap:.1em}
 .fsctl .fsb{flex:none}
+/* Rezept/Sprache: Zeilen mit Menge, Einheit und ✕ als Gruppe (rückt bei wenig Platz unter den Namen); Rad «Wie viel mal?» */
+.vrow{flex-wrap:wrap;gap:.3em;justify-content:flex-end}.vrow>input{flex:1 1 4.5em;min-width:0}.vrow .vq{display:flex;gap:.3em;align-items:center;flex:none;margin-left:auto;max-width:100%}
+.vrow .vq [data-f=q]{width:min(3.2em,24vw)}.vrow .vq [data-f=u]{width:min(3.6em,28vw)}
+.porth{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .6em;margin:.3em 0 .4em}.porth.lf{justify-content:flex-end}.porth .wh{font-family:Quicksand,"Trebuchet MS",sans-serif;font-size:1.15em;font-weight:700}.porth b{font-size:1.4em;font-weight:800;color:var(--grn);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1018,7 +1022,16 @@ function ocrImg(file){sh={t:'voice',src:'paste',st:'ocr',tx:'',ost:''};R();var w
     logger:function(m){if(!sh||sh.st!=='ocr')return;if(m.status==='recognizing text')stat(t('Lese Text … {0} %',Math.round((m.progress||0)*100)));else if(/load/.test(m.status||''))stat(t('Lade Texterkennung …'))}})
    .then(function(w){wk=w;return w.recognize(cv)}).then(function(r){if(wk)wk.terminate();if(!sh||sh.st!=='ocr')return;var tx=(r&&r.data&&r.data.text||'').trim().replace(/(\d)9g\b/g,'$1g').replace(/(\d)9(?=\s+[a-zäöü])/g,'$1g');if(!tx){ocrFail('Im Bild wurde kein Text gefunden.');return}sh.tx=tx;sh.l=parseRecipe(tx);sh.st='done';R()})
    .catch(function(){if(wk)try{wk.terminate()}catch(x){}ocrFail('Die Texterkennung hat nicht geklappt. Versuch es mit einem schärferen Bildschirmfoto.')})})})}
-function pasteOpen(tx){sh={t:'voice',st:'paste',src:'paste',tx:tx||''};if(tx){sh.l=parseRecipe(tx);sh.st='done'}R()}
+function pasteOpen(tx,f){sh={t:'voice',st:'paste',src:'paste',tx:tx||''};if(tx){sh.l=parseRecipe(tx);sh.st='done';if(f&&f!==1)portSet(f)}R()}
+/* Rezept «Wie viel mal?»: Drehrad ½ … 10 (Standard 1) rechnet alle Mengen um. x.b = Menge bei 1×; Stück & Co. werden aufgerundet, g/ml ganz, Rest auf 2 Stellen; ohne Menge bleibt ohne */
+var PORTV=[];for(var pk=1;pk<=20;pk++)PORTV.push(pk/2);
+var PCOUNT=/^(stk\.?|stück|dose|becher|bund|glas|pack\.?|beutel|fl\.?|×.*)$/i;
+function portLbl(f){var g=Math.floor(f);return f%1?(g||'')+'½':String(f)}
+function portQ(b,f,u){if(!b)return 0;var x=b*f;u=String(u||'').trim();if(PCOUNT.test(u))return Math.max(1,Math.ceil(x-1e-9));if(/^(g|ml)$/i.test(u))return Math.max(1,Math.round(x));return Math.round(x*100)/100}
+function portSet(f){if(!sh||!sh.l)return;sh.f=f;sh.l.forEach(function(x,i){if(x.b==null)x.b=x.q;x.q=portQ(x.b,f,x.u);var e=document.querySelector('[data-vi="'+i+'"][data-f=q]');if(e)e.value=x.q||''});var v=$('#wpv');if(v)v.textContent=portLbl(f)+'×'}
+function portHtml(){var hd=S.set.hand||'right',lf=hd==='left',f=sh.f||1,os='<div class="sp"></div>'+(lf?PORTV.slice().reverse():PORTV).map(function(v){return'<div class="o">'+portLbl(v)+'</div>'}).join('')+'<div class="sp"></div>';
+ return'<div class="port"><div class="porth'+(lf?' lf':'')+'"><span class="wh">🍽️ '+t('Wie viel mal?')+'</span><b id="wpv">'+portLbl(f)+'×</b></div><div class="wheels hz '+(lf?'left':'right')+'"><div class="wrow wp" aria-label="'+t('Wie viel mal das Rezept? Drehen rechnet alle Mengen um.')+'"><div class="wheel'+(lf?' rev':'')+'" id="wp">'+os+'</div><div class="band"><div class="bsel"></div></div></div></div><p class="small mute" style="margin:0 0 .4em">'+t('1 = wie im Rezept, 2 = doppelt, ½ = halb')+'</p></div>'}
+function portInit(){var w=$('#wp');if(!w||w._init||!sh||sh.t!=='voice')return;w._init=1;wSet(w,Math.max(0,PORTV.indexOf(sh.f||1)));wheelT=Date.now();w._last=wIdx(w);wheelMark(w,w._last)}
 var rec=null;
 function voiceStart(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;sh={t:'voice',st:SR?'hear':'none'};R();if(!SR)return;
  var vtx='';function vDone(){if(!sh||sh.t!=='voice'||sh.st!=='hear')return;var tx=vtx.split(/\bstopp?\b/i)[0].trim();if(!tx){sh.st='err';R();return}sh.tx=tx;sh.l=parseSpeech(tx);sh.st='done';R()}
@@ -1034,7 +1047,7 @@ function shVoice(){var ps=sh.src==='paste',h='<div class="vhd"><button class="bt
  if(sh.st==='none')return h+'<p>'+t('Die Spracherkennung ist hier nicht verfügbar.')+'</p><p class="small mute">'+t('Tipp ins Eingabefeld und nutze das Mikrofon 🎤 auf der iPhone-Tastatur. Mehrere Produkte mit Komma trennen.')+'</p><div class="seg">'+'</div>';
  if(sh.st==='hear')return h+'<p class="pulse" style="font-size:1.2em">'+t('Ich höre zu …')+'</p><p class="small mute">'+t('Zum Beispiel: «Brot 1 Stück und Mehl 1 Kilo – stopp». Die Menge darf vor oder nach dem Produkt stehen. Mit «stopp» bin ich sofort fertig, sonst nach einer kurzen Pause.')+'</p><div class="seg">'+'</div>';
  if(sh.st==='err')return h+'<p>'+t('Ich habe nichts verstanden.')+'</p><p class="small mute">'+t(sh.err==='not-allowed'?'Das Mikrofon ist für Safari nicht erlaubt. Erlaube es in den iPhone-Einstellungen oder nutze 🎤 auf der Tastatur.':'Sprich nach dem Tippen deutlich und nicht zu leise. Klappt es nicht, nutze 🎤 auf der Tastatur.')+'</p><div class="seg">'+'<button class="btn pri" data-a="voice">'+t('Nochmals')+'</button></div>';
- return h+(ps?'':'<p class="small mute">«'+esc(sh.tx)+'»</p>')+(sh.l.length?'<p class="small mute">'+t('Du kannst Produkt und Menge noch antippen und ändern.')+'</p>'+sh.l.map(function(x,i){return'<div class="row" style="flex-wrap:nowrap;gap:.3em"><span>'+esc(iconOf({name:x.n}))+'</span><input class="field" data-vi="'+i+'" data-f="n" value="'+esc(x.n)+'" style="flex:1;min-width:0"><input class="field" data-vi="'+i+'" data-f="q" inputmode="decimal" value="'+(x.q||'')+'" placeholder="0" style="width:3.2em"><input class="field" data-vi="'+i+'" data-f="u" value="'+esc(x.u)+'" style="width:3.6em"><button class="btn sq" data-a="vdel" data-v="'+i+'" aria-label="'+t('Entfernen')+'">✕</button></div>'}).join(''):'<p>'+t('Keine Produkte erkannt.')+'</p>')
+ return h+(ps?'':'<p class="small mute">«'+esc(sh.tx)+'»</p>')+(sh.l.length?(ps?portHtml():'')+'<p class="small mute">'+t('Du kannst Produkt und Menge noch antippen und ändern.')+'</p>'+sh.l.map(function(x,i){return'<div class="row vrow"><span>'+esc(iconOf({name:x.n}))+'</span><input class="field" data-vi="'+i+'" data-f="n" value="'+esc(x.n)+'"><span class="vq"><input class="field" data-vi="'+i+'" data-f="q" inputmode="decimal" value="'+(x.q||'')+'" placeholder="0"><input class="field" data-vi="'+i+'" data-f="u" value="'+esc(x.u)+'"><button class="btn sq" data-a="vdel" data-v="'+i+'" aria-label="'+t('Entfernen')+'">✕</button></span></div>'}).join(''):'<p>'+t('Keine Produkte erkannt.')+'</p>')
   +'<div class="seg" style="margin-top:.6em">'+''+(sh.l.length?'<button class="btn pri" data-a="voiceadd">＋ '+t('{0} auf die Liste',sh.l.length)+'</button>':'')+'<button class="btn" data-a="'+(ps?'pasteedit':'voice')+'">'+t(ps?'Text ändern':'Nochmals')+'</button></div>'+(ps?'<p class="small mute">'+t('Löffel und Prisen (EL, TL, Prise) lässt sEBU weg – nur das Produkt kommt auf die Liste.')+'</p>':'')}
 function fsCtl(){return'<div class="seg fsctl" style="align-items:center;flex-wrap:nowrap;margin:.3em 0 .7em"><button class="btn sq fsb" data-a="fsdn" aria-label="'+t('Schrift kleiner')+'">−</button><b id="fsv" style="flex:0 1 3.6em;min-width:min-content;text-align:center;font-size:1.4em">'+S.set.fs+' px</b><button class="btn sq fsb" data-a="fsup" aria-label="'+t('Schrift grösser')+'">+</button></div>'}
 /* ===== Erinnerung an Produkte für andere Läden ===== */
@@ -1110,7 +1123,8 @@ var NEWS=[
  ['n54','👥','Liste teilen ganz einfach: ⋮ → «👥 Liste teilen» → «Person einladen». Die andere Person tippt den Link an und ist verbunden – ohne Konto, ohne Einrichtung. Änderungen kommen sofort an.',[['list','.menu [data-v=teilen]','Hier im Menü: «👥 Liste teilen».',{'menu':1}]]],
  ['n55','📋','Geteilte Listen sind gleich: Wer verbunden ist, sieht dieselben Einkaufslisten mit denselben Namen – auch neue, umbenannte und gelöschte.',[['settings','#lnn','Eine neue Liste hier erscheint auch bei allen, mit denen du teilst.',{'sub':'lists'}]]],
  ['n56','↕️','Kategorien ohne Ziehen sortieren: Unter «Leichter bedienen» → Koordination gibt es «Pfeile ▲▼ statt Ziehen». Dann verschiebst du Kategorien mit einem Tipp.',[['settings','[data-chk=axArr]','Hier schaltest du die Pfeile ▲▼ ein.',{sub:'easy'}]]],
- ['n57','↩️','Zurück schliesst zuerst das Fenster: Die Zurück-Taste (Android) und das Zurückwischen im Browser schliessen ein offenes Fenster oder Menü und führen dann zur Einkaufsliste – sEBU bleibt offen.']];
+ ['n57','↩️','Zurück schliesst zuerst das Fenster: Die Zurück-Taste (Android) und das Zurückwischen im Browser schliessen ein offenes Fenster oder Menü und führen dann zur Einkaufsliste – sEBU bleibt offen.'],
+ ['n58','🍽️','Rezept umrechnen: Nach «Erkennen» rechnet das Rad «Wie viel mal?» alle Zutaten um – von ½ bis 10-mal, Standard 1.',[['list','.recb','Hier «📋 Rezept». Nach «Erkennen» steht oben das Rad «Wie viel mal?».']]]];
 function obBanner(){if(!S.ob.done||tour)return'';
  if(S.ob.tq===0)return'<div class="ban" id="tourban"><span style="flex:1 1 8em;min-width:0">👋 <b>'+t('Neu hier?')+'</b> '+t('Eine kurze Führung zeigt dir, was sEBU alles kann.')+'</span><button class="btn pri" style="flex:none;margin-left:auto" data-a="tourban">'+t('Starten')+'</button><button class="btn sq dealxb" data-a="tourbanx" aria-label="'+t('Ausblenden')+'">✕</button></div>';
  if(S.ob.vq===0&&S.set.view==='simple'&&(S.ob.opens||0)>=3)return'<div class="ban" id="viewban"><span style="flex:1 1 8em;min-width:0">✨ '+t('Möchtest du mehr Funktionen sehen?')+'</span><button class="btn pri" style="flex:none;margin-left:auto" data-a="viewmore">'+t('Mehr zeigen')+'</button><button class="btn" style="flex:none" data-a="viewpick">'+t('Selbst wählen')+'</button><button class="btn sq dealxb" data-a="viewbanx" aria-label="'+t('Ausblenden')+'">✕</button></div>';
@@ -1702,7 +1716,7 @@ AREAS.push(['Menü und Ansicht',[
  mn('recommend','💚 Weiterempfehlen: QR-Code zeigen oder speichern, Link kopieren oder teilen.','Am iPhone: «QR-Code speichern» öffnet das Teilen-Menü, dort «Bild sichern».\n<b>Wenn das Speichern nicht klappt:</b> das Bild lange drücken und «Zu Fotos hinzufügen» wählen.'),
  mn('settings','Einstellungen: alles, was du anpassen kannst.','Dazu gibt es eine eigene Führung, in der du gleich alles einstellen kannst.'),
  mn('test','Test und Feedback: Abo-Stufen ausprobieren und Rückmeldung geben.','Es ist nichts gesperrt. «Rückmeldung senden» öffnet eine fertige E-Mail an den Entwickler, du musst nur noch auf «Senden» tippen.\n<b>Wenn es nicht klappt:</b> Ist keine Mail-App eingerichtet, «Text kopieren» und den Text per WhatsApp oder SMS schicken.'),
- st('list','.recb','📋 Rezept (neben der Eingabe): Bildschirmfoto von den Zutaten wählen («🖼️ Aus Fotos wählen») oder die Zutatenliste kopieren und einfügen – jede Zeile wird ein Produkt mit Menge.','sEBU liest den Text im Bild selbst (gratis, ohne Schlüssel; beim ersten Mal wird die Texterkennung geladen). Du kontrollierst die Liste und tippst auf «＋ auf die Liste». Löffel und Prisen lässt sEBU weg.\n<b>Wenn die Erkennung Fehler macht:</b> Bildschirmfoto statt Kamerafoto nehmen, nur die Zutaten aufs Bild, oder «Text ändern» und korrigieren.\n<b>Wenn es nicht klappt:</b> Steht alles auf einer Zeile, setze im Textfeld nach jeder Zutat einen Zeilenumbruch. Fügst du mehrere Zeilen direkt ins Feld «Produkt eingeben» ein, öffnet sich das Fenster von selbst. Den Knopf blendest du unter Einstellungen → Einkaufsliste aus.'),
+ st('list','.recb','📋 Rezept (neben der Eingabe): Bildschirmfoto von den Zutaten wählen («🖼️ Aus Fotos wählen») oder die Zutatenliste kopieren und einfügen – jede Zeile wird ein Produkt mit Menge.','sEBU liest den Text im Bild selbst (gratis, ohne Schlüssel; beim ersten Mal wird die Texterkennung geladen). Du kontrollierst die Liste und tippst auf «＋ auf die Liste». Löffel und Prisen lässt sEBU weg.\n<b>🍽️ Wie viel mal? (Portionen umrechnen):</b> Das Rad oben im Fenster rechnet alle Mengen sofort um – von ½ (halb) bis 10, Standard 1 = wie im Rezept, 2 = doppelt. Stück werden aufgerundet (3 Eier × 1½ = 5), Zutaten ohne Menge bleiben ohne.\n<b>Wenn die Erkennung Fehler macht:</b> Bildschirmfoto statt Kamerafoto nehmen, nur die Zutaten aufs Bild, oder «Text ändern» und korrigieren.\n<b>Wenn es nicht klappt:</b> Steht alles auf einer Zeile, setze im Textfeld nach jeder Zutat einen Zeilenumbruch. Fügst du mehrere Zeilen direkt ins Feld «Produkt eingeben» ein, öffnet sich das Fenster von selbst. Den Knopf blendest du unter Einstellungen → Einkaufsliste aus.'),
  st('list','.menu [data-a=more]','Im Bau: Funktionen, die noch entstehen.','Dahinter stehen Ratgeber, Ideen, Anlässe, Stammartikel und Premium-KI. Du kannst sie schon ausprobieren, sie sind aber noch nicht fertig. Antippen klappt die Gruppe auf und zu.',{menu:1,ro:1}),
  mn('advice','Ratgeber: Fotografiere ein Produkt oder Regal und frage, was passt.','Du brauchst dafür einen eigenen KI-Schlüssel, oder du kopierst die Frage von Hand.',1),
  mn('ideas','Ideen: Vorschläge und Rezepte, deren Zutaten du auf die Liste legst.','Du stellst die Personenzahl ein, die Mengen rechnen sich um.',1),
@@ -2054,7 +2068,7 @@ function hU(x){return String(x).replace(/ä/g,'a').replace(/ö/g,'o').replace(/�
 var HSTOP=' wie wo was kann ich man mich mir du die der das den dem ein eine einen einem und oder mit von fur bei im in am an auf zu ist sind gibt es bitte mal noch ganz soll will mochte wird geht finde finden suche suchen '.split(' '),
  HACT='abstellen ausstellen ausschalten abschalten deaktivieren weg wegmachen ausblenden verstecken stoppen stopp aus einstellen einschalten anstellen aktivieren anschalten andern ein'.split(' ');
 function hFind(q){q=hU(norm(q)).replace(/[^a-z0-9éèàç ]+/g,' ').trim();if(q.length<2)return[];var all=q.split(/\s+/),ws=all.filter(function(w){return w&&HSTOP.indexOf(w)<0&&HACT.indexOf(w)<0}),act=all.some(function(w){return HACT.indexOf(w)>-1}),seen={},out=[],lim=8;
- var HSYN={familie:'teil',partner:'teil',partnerin:'teil',gemeinsam:'teil',verbinden:'teil',verknupfen:'teil',verknupfung:'teil',einladen:'teil',einladung:'teil',schriftgross:'textgross',schriftgrosse:'textgross',buchstabengross:'textgross',dunkelmodus:'dunkel',nachtmodus:'dunkel',darkmode:'dunkel',design:'dunkel',ton:'klick',vibration:'vibr',laut:'klick',spruch:'spruch',spruche:'spruch',witze:'witz',sortierung:'sortier',sortieren:'sortier',reihenfolge:'reihenfolg',tour:'fuhrung',anleitung:'fuhrung'};
+ var HSYN={familie:'teil',partner:'teil',partnerin:'teil',gemeinsam:'teil',verbinden:'teil',verknupfen:'teil',verknupfung:'teil',einladen:'teil',einladung:'teil',schriftgross:'textgross',schriftgrosse:'textgross',buchstabengross:'textgross',dunkelmodus:'dunkel',nachtmodus:'dunkel',darkmode:'dunkel',design:'dunkel',ton:'klick',vibration:'vibr',laut:'klick',spruch:'spruch',spruche:'spruch',witze:'witz',sortierung:'sortier',sortieren:'sortier',reihenfolge:'reihenfolg',tour:'fuhrung',anleitung:'fuhrung',verdoppeln:'doppelt',verdopple:'doppelt',halbieren:'halb',halbiere:'halb',umrechnen:'portion',umrechnung:'portion'};
  ws=ws.map(function(w){w=HSYN[w]||w;return w.length>5?w.replace(/(en|er|e|n|s)$/,''):w});
  var HALT={speicher:['sicher','backup'],sicher:['speicher','backup'],sicherung:['speicher','backup'],backup:['sicher','speicher'],datensicherung:['sicher','backup'],abspeicher:['sicher','speicher']};
  if(!ws.length){if(!act)return[];lim=40}
@@ -2151,7 +2165,7 @@ function R(){applyLook();var a=$('#app');if(!a)return;
  document.documentElement.classList.toggle('inopen',inOpen);
  if(dnFocus){dnFocus=false;var dnf=$('#dn');if(dnf&&inOpen)try{dnf.focus()}catch(x){}}
  if(sh&&sh.t==='scan'&&!sh.res){if(scan.st)scanAttach();else setTimeout(scanStart,0)}else if(scan.st)scanStop();
- if(rec&&(!sh||sh.t!=='voice'||sh.st!=='hear')){try{rec.abort()}catch(e){}rec=null}save();hlTour(tour&&tour.keep);if(tour)tour.keep=false;wheelInit();
+ if(rec&&(!sh||sh.t!=='voice'||sh.st!=='hear')){try{rec.abort()}catch(e){}rec=null}save();hlTour(tour&&tour.keep);if(tour)tour.keep=false;wheelInit();portInit();
  geo.sig=geoSig();geoSync();if(geo.def&&!geoBusy()){geo.def=0;setTimeout(gpsEval,60)}histSync()}
 function nav(v){dealOpen=null;inOpen=false;if(view==='advice'&&v!=='advice')kiReset();view=v;sub='main';if(v==='lists'){view='settings';sub='lists'}menu=false;more=false;sh=null;window.scrollTo(0,0);R()}
 
@@ -2205,7 +2219,7 @@ function act(a,el){var D=el.dataset,i,it;
  case'del':editId=null;rmAsk(D.id,'i');return;
  case'voice':voiceStart();return;
  case'paste':menu=false;inOpen=false;pasteOpen();return;
- case'pastego':{var ptx=fval('pastetx');if(!ptx.trim()){say(t('Bitte zuerst eine Zutatenliste einfügen.'));return}pasteOpen(ptx);return}
+ case'pastego':{var ptx=fval('pastetx');if(!ptx.trim()){say(t('Bitte zuerst eine Zutatenliste einfügen.'));return}pasteOpen(ptx,sh&&sh.f);return}
  case'pasteedit':sh.st='paste';R();return;
  case'pasteclip':clipText(function(x,img,bl){var ta=$('#pastetx');if(!x&&bl){ocrImg(bl);return}if(!x){if(ta)ta.focus();say(t(img?'In der Zwischenablage ist ein Bild, kein Text. Markiere im Rezept den Text und kopiere ihn.':'sEBU findet keinen Text in der Zwischenablage. Tippe lange ins Feld und wähle «Einsetzen».')+(clipTypes?' ('+clipTypes+')':''),'err');return}if(sh&&sh.src==='paste')sh.tx=x;if(ta)ta.value=x;else R()});return;
  case'vdel':if(sh&&sh.l){sh.l.splice(+D.v,1)}break;
@@ -2418,7 +2432,7 @@ document.addEventListener('click',function(e){
  act(el.dataset.a,el)});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='dn'){e.preventDefault();var b=$('[data-a=add]');if(b)act('add',b)}});
 document.addEventListener('input',function(e){var t0=e.target,id=t0.id;
- if(t0.dataset&&t0.dataset.vi!=null&&sh&&sh.l&&sh.l[+t0.dataset.vi]){var vx=sh.l[+t0.dataset.vi],vf=t0.dataset.f;vx[vf]=vf==='q'?(parseFloat(String(t0.value).replace(',','.'))||0):t0.value;return}
+ if(t0.dataset&&t0.dataset.vi!=null&&sh&&sh.l&&sh.l[+t0.dataset.vi]){var vx=sh.l[+t0.dataset.vi],vf=t0.dataset.f;vx[vf]=vf==='q'?(parseFloat(String(t0.value).replace(',','.'))||0):t0.value;if(vf==='q')vx.b=vx.q/(sh.f||1);return}
  if(id==='dn'){draft.n=t0.value;updInput()}
  else if(id==='dq'){t0.value=t0.value.replace(/[^0-9.,]/g,'').slice(0,3);draft.q=t0.value}
  else if(id==='du')draft.u=t0.value;
@@ -2513,7 +2527,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ins
 window.addEventListener('appinstalled',function(){instEv=null;if(!S.ob.done&&!S.ob.home){S.ob.home=1;save()}R()});
 document.addEventListener('visibilitychange',function(){if(document.hidden){dealHid=false;remHid=false;remOpen=true;geoSync();return}greetShow();openTick();nearHid=null;if(S.set.gps!=='off'&&(S.set.gpsLive!==false||Date.now()-lastGps>120000))gpsDetect();snap();cloudBak()});
 
-document.addEventListener('scroll',function(e){var w=e.target;if(!w.classList||!w.classList.contains('wheel'))return;var o0=w.querySelector('.o');if(o0){var li=wIdx(w);if(li!==w._last){w._last=li;wheelMark(w,li);if(Date.now()-wheelT>=400)tick()}}if(Date.now()-wheelT<400)return;clearTimeout(w._t);
+document.addEventListener('scroll',function(e){var w=e.target;if(!w.classList||!w.classList.contains('wheel'))return;var o0=w.querySelector('.o');if(o0){var li=wIdx(w);if(li!==w._last){w._last=li;wheelMark(w,li);if(Date.now()-wheelT>=400)tick();if(w.id==='wp'&&(w._touched||Date.now()-wheelT>=400))portSet(PORTV[Math.min(PORTV.length-1,Math.max(0,li))])}}if(w.id==='wp')return;if(Date.now()-wheelT<400)return;clearTimeout(w._t);
  w._t=setTimeout(function(){var o=w.querySelector('.o');if(!o)return;var i=wIdx(w);
   var f0=$(w.id==='wq'?'#qm':'#um');if(!f0||f0.dataset.typed)return;if(w.id==='wq')f0.value=qVal(w);else{var u=allUnits()[Math.min(allUnits().length-1,Math.max(0,i))];f0.value=u;qRebuild(u)}},120)},true);
 /* Drehrad angefasst: «OK» liest dann den Wert direkt vom Rad (auch wenn es noch nachläuft); Getipptes im Feld hat Vorrang, bis das Rad wieder angefasst wird */
