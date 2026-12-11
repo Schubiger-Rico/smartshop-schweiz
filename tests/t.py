@@ -5,7 +5,11 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'net::' not in m.text else None)
     pg.goto('file://'+__import__('os').getcwd()+'/index.html');pg.wait_for_timeout(500)
-    pg.click('[data-a=onname][data-skip]');pg.click('[data-a=onhand][data-v=right]');pg.click('[data-a=onacc][data-v="0"]');pg.click('[data-a=onsize]');pg.click('[data-a=onview]');pg.click('[data-a=ontour][data-v="0"]');pg.click('[data-a=onset][data-v="0"]')
+    pg.click('[data-a=onname]');pg.click('[data-a=tourbanx]')
+    # neue Nutzer starten mit «Einfach»; ab dem 3. Öffnen Angebot «Mehr zeigen» → Umfänglich
+    pg.evaluate("var s=JSON.parse(localStorage.getItem('sebu.v1'));s.ob.opens=3;localStorage.setItem('sebu.v1',JSON.stringify(s))");pg.reload();pg.wait_for_timeout(300)
+    if pg.locator('#greet').count():pg.click('#greet')
+    pg.click('[data-a=viewmore]')
     pg.fill('#dn','Rüebli');pg.click('[data-a=qty]');pg.fill('#qm','2');pg.click('[data-a=qtyok]');pg.click('[data-a=add]')
     pg.fill('#dn','Zopfmehl');pg.click('[data-a=add]')
     pg.fill('#dn','Xyzzy');pg.click('[data-a=add]')

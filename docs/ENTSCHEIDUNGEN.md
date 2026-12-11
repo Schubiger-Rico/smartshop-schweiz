@@ -1118,3 +1118,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Antwort: Claude hat kein dauerhaftes Gratis-Angebot. Gemini gratis ist für Apps mit Nutzern in der Schweiz nicht erlaubt (nur bezahlt) und Google nutzt Gratis-Anfragen selbst. Mistral gratis: Anfragen dürfen fürs Training verwendet werden → nur für Ricos eigene Tests, nicht für Nutzer.
 - Vorschlag Claude: Ratgeber von Sonnet 5.5 (ca. 1 Rappen pro Frage) auf Haiku 5.5 umstellen (ca. 20× günstiger, 5 Dollar ≈ 10'000 Fragen). Später mit Abo ein gemeinsamer Schlüssel über einen kleinen Server (Rico zahlt), dann braucht niemand einen eigenen Schlüssel.
 - Rico 11.12.: «Warten». Nichts gebaut.
+
+### Kürzerer Einstieg (11.12.2026, umgesetzt)
+- Rico 11.12.: «Was kann ich besser machen gegenüber der Konkurrenz?» → Vorschlag: Einstieg kürzen (vorher 6–7 Fragen vor der ersten Liste). «Wann würdest du die Anfangsfragen einbringen?» → Plan, Rico: «Ändere das».
+- Umgesetzt: Home-Bildschirm-Frage bleibt zuerst (nur im Handy-Browser, sonst gehen auf dem iPhone Produkte verloren) → ein Bildschirm mit Name + Schriftgrösse + Knopf «Mühe mit Sehen oder Koordination?» → «Los geht’s» direkt zur Liste. Neue Nutzer starten mit Ansicht «Einfach».
+- Später, wenn es passt: Führung als ruhige Zeile «👋 Neu hier?» (Starten/✕); Hand-Frage beim ersten Öffnen der Mengen-Räder (Rechts/Links/Beide, ✕ = rechts bleibt); ab dem 3. Öffnen «✨ Möchtest du mehr Funktionen sehen?» (Mehr zeigen / Selbst wählen / ✕). Alles nur einmal, alles wegtippbar.
+- Bestehende Nutzer merken nichts davon. Statt «Kurze Führung (1 Min.)» steht «Eine kurze Führung zeigt dir, was sEBU alles kann», weil die ganze Führung länger als 1 Minute dauert. Keine Neuheit (NEWS), weil nur neue Nutzer betroffen sind. Test t65.

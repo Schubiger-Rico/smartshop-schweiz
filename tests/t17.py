@@ -19,7 +19,7 @@ print(errs)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800});pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.clear()");pg.reload()
-    pg.click('[data-a=onname][data-skip]');pg.click('[data-a=onhand][data-v=right]');pg.click('[data-a=onacc][data-v="0"]');pg.click('[data-a=fsup]');pg.click('[data-a=fsup]');print('fs shown',pg.inner_text('#fsv'))
+    pg.click('[data-a=fsup]');pg.click('[data-a=fsup]');print('fs shown',pg.inner_text('#fsv'))
     pg.screenshot(path='s17.png');b.close()
 print(errs)
 # Hinweis verschwindet nach 3× Wischen, Letzte Produkte ohne Auswahl in der Liste
