@@ -1124,3 +1124,9 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Umgesetzt: Home-Bildschirm-Frage bleibt zuerst (nur im Handy-Browser, sonst gehen auf dem iPhone Produkte verloren) → ein Bildschirm mit Name + Schriftgrösse + Knopf «Mühe mit Sehen oder Koordination?» → «Los geht’s» direkt zur Liste. Neue Nutzer starten mit Ansicht «Einfach».
 - Später, wenn es passt: Führung als ruhige Zeile «👋 Neu hier?» (Starten/✕); Hand-Frage beim ersten Öffnen der Mengen-Räder (Rechts/Links/Beide, ✕ = rechts bleibt); ab dem 3. Öffnen «✨ Möchtest du mehr Funktionen sehen?» (Mehr zeigen / Selbst wählen / ✕). Alles nur einmal, alles wegtippbar.
 - Bestehende Nutzer merken nichts davon. Statt «Kurze Führung (1 Min.)» steht «Eine kurze Führung zeigt dir, was sEBU alles kann», weil die ganze Führung länger als 1 Minute dauert. Keine Neuheit (NEWS), weil nur neue Nutzer betroffen sind. Test t65.
+
+### Menü übersichtlicher (Wunsch 11.12.2026, noch nicht gebaut)
+- Rico 11.12.: «Kann man das Menü noch irgendwie anders organisieren, übersichtlicher?»
+- Heute: Suchfeld + 10 Einträge untereinander (Einkaufsliste, Einkaufslisten, Liste teilen, Favoriten, Geschäfte, Kundenkarten, Aktionen, Ideen, Einstellungen, Weiterempfehlen) + «⋯ Mehr» mit 5 (Ratgeber, Anlässe, Stammartikel, Premium-KI, Test & Feedback). Fertiges und «Ist noch im Bau» gemischt; «Test & Feedback» (wichtig) versteckt unter «Mehr».
+- Vorschlag Claude: Suchfeld bleibt; drei kleine Gruppen mit Überschrift: «Einkaufen» (Einkaufsliste, Einkaufslisten, Favoriten, Aktionen), «Unterwegs» (Geschäfte, Kundenkarten), «Gemeinsam» (Liste teilen, Weiterempfehlen); darunter Einstellungen und Test & Feedback (nach oben geholt); «▸ Im Bau» zugeklappt mit Ratgeber, Ideen, Anlässe, Stammartikel, Premium-KI. Kein Kachel-Raster (bricht bei grosser Schrift).
+- Wartet auf Ricos Entscheid.
