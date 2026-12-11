@@ -1168,4 +1168,5 @@ Rico möchte sehen, wie viele sEBU benutzen. Plan: GoatCounter (gratis, ohne Coo
 - Rico 11.12.: «Bei Rezepte noch eine Frage Portion, wie viel mal, Standard 1.»
 - Vorschlag Claude: Im Bestätigungs-Fenster nach «Erkennen» (📋 Rezept) oben eine Zeile «🍽️ Wie viel mal? − 1 +» (Standard 1). Ändern rechnet alle Mengen sofort um (auch die Felder in der Liste); Zutaten ohne Menge (Salz, Pfeffer) bleiben, Stück werden aufgerundet (3 Eier × 1½ = 5 Eier). Gilt nur für Rezepte, nicht für «Sprechen».
 - Rico 11.12.: «Dreh-Button wie bei Stückzahl» → Auswahl über ein waagrechtes Drehrad wie das Mengen-Rad (gleiche Hand-Einstellung, Klick pro Schritt), Standard 1.
-- Offen: Auf dem Rad nur ganze Zahlen (1–10) oder auch halbe (½, 1½ …)? Vorschlag: ½-Schritte bis 10.
+- Rico 11.12.: «Ja, halbe Schritte» → Rad mit ½, 1, 1½ … bis 10 (Standard 1).
+- Offen: Rad direkt oben im Bestätigungs-Fenster (Mengen darunter ändern sich beim Drehen sofort) oder Zeile «🍽️ 1×», die ein eigenes Rad-Fenster mit OK öffnet? Vorschlag: direkt im Fenster.
