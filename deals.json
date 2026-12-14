@@ -1,756 +1,6 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-14",
  "deals": [
-  {
-   "chain": "Otto's",
-   "product": "Coca-Cola Classic, Zero oder Zero Koffein 6×1,5 l",
-   "price": 7.5,
-   "normal": 14.35,
-   "qty": 9,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Mövenpick Kaffee Bohnen (Der Himmlische, Espresso, Crema)",
-   "price": 13.95,
-   "normal": 21.8,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Mövenpick Kaffee Kapseln 50 Stk. (Nespresso-kompatibel)",
-   "price": 12.95,
-   "normal": 19.75,
-   "qty": 50,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Borotalco Deo 2×150 ml oder Roll-on 2×50 ml",
-   "price": 7.95,
-   "normal": 11.9,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Leggenda Primitivo di Manduria DOP Rotwein 75 cl",
-   "price": 15.95,
-   "normal": 32.5,
-   "qty": 0.75,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Ben's Original Reis Langkorn 1 kg",
-   "price": 6.95,
-   "normal": 12.5,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Ben's Original Reis Langkorn 2×1 kg",
-   "price": 7.95,
-   "normal": 13.0,
-   "qty": 2,
-   "unit": "kg",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Ben's Original Risotto Reis",
-   "price": 6.95,
-   "normal": 11.9,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Tela Haushaltspapier 16 Rollen",
-   "price": 11.95,
-   "normal": 26.0,
-   "qty": 16,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "X-Tra Waschmittel Caps, Gel oder Pulver 80 WG",
-   "price": 14.95,
-   "normal": 31.9,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "X-Tra Waschmittel flüssig 100 WG",
-   "price": 14.95,
-   "normal": 28.5,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "YSL Black Opium Parfum EdP 50 ml",
-   "price": 79.9,
-   "normal": 155.0,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Gisada Ambassador Homme Parfum EdP 100 ml",
-   "price": 69.9,
-   "normal": 144.0,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Brunex Freizeitbekleidung",
-   "price": 8.95,
-   "normal": 17.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Daunenjacke",
-   "price": 19.95,
-   "normal": 39.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Kofferkommode Sky MDF",
-   "price": 79.9,
-   "normal": 99.9,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Sherpa Pumori Winterstiefel",
-   "price": 99.95,
-   "normal": 149.0,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Airwick Lufterfrischer Nachfüller 2×250 ml",
-   "price": 7.95,
-   "normal": 17.9,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Airwick Lufterfrischer Gerät + Nachfüller",
-   "price": 9.95,
-   "normal": 19.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Johnson's Baby Shampoo 500 ml",
-   "price": 3.95,
-   "normal": 6.55,
-   "qty": 500,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Pampers Premium Protection Windeln",
-   "price": 28.95,
-   "normal": 44.85,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Filetti Waschmittel 2×37 WG",
-   "price": 7.95,
-   "normal": 11.9,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Filetti Weichspüler 2×1,5 l",
-   "price": 19.95,
-   "normal": 29.9,
-   "qty": 3,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Dettol Flüssigseife Nachfüller 2×250 ml",
-   "price": 6.95,
-   "normal": 9.9,
-   "qty": 500,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Tena Discreet Einlagen 24 Stk.",
-   "price": 7.95,
-   "normal": 11.6,
-   "qty": 24,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Tena Men Einlagen 24 Stk.",
-   "price": 9.95,
-   "normal": 15.9,
-   "qty": 24,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Durgol Entkalker 2×1,5 l",
-   "price": 13.45,
-   "normal": 20.7,
-   "qty": 3,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Durgol Swiss Espresso Entkalker 3×125 ml",
-   "price": 9.9,
-   "normal": 14.85,
-   "qty": 375,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Durgol Bad- oder WC-Reiniger 2×600 ml",
-   "price": 9.75,
-   "normal": 13.0,
-   "qty": 1.2,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Listerine Mundspülung 2×500 ml",
-   "price": 7.5,
-   "normal": 10.8,
-   "qty": 1,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Finish Quantum Geschirrspültabs 125 Stk.",
-   "price": 15.95,
-   "normal": 32.5,
-   "qty": 125,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Finish Klarspüler 800 ml",
-   "price": 4.95,
-   "normal": 7.9,
-   "qty": 800,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Finish Maschinenpfleger 2×250 ml",
-   "price": 7.5,
-   "normal": 13.9,
-   "qty": 500,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Finish Maschinenpfleger Tabs 2×4",
-   "price": 7.95,
-   "normal": 15.9,
-   "qty": 8,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Signal Zahnpasta 4×125 ml",
-   "price": 6.95,
-   "normal": 13.2,
-   "qty": 500,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Signal Zahnpasta 4×100 ml",
-   "price": 7.95,
-   "normal": 15.0,
-   "qty": 400,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Signal Zahnbürsten 4er-Pack",
-   "price": 6.95,
-   "normal": 13.8,
-   "qty": 4,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Celebrations Schokolade 340 g",
-   "price": 5.95,
-   "normal": 8.95,
-   "qty": 340,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Toffifee White 125 g",
-   "price": 1.75,
-   "normal": 2.2,
-   "qty": 125,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Munz Schoko Banane 20×19 g",
-   "price": 9.95,
-   "normal": 15.7,
-   "qty": 380,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Ricola Bonbons 2×50 g",
-   "price": 2.95,
-   "normal": 6.4,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "TUC Cracker 6×100 g",
-   "price": 6.5,
-   "normal": 11.7,
-   "qty": 600,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Ültje Pistazien 2×150 g",
-   "price": 6.95,
-   "normal": 9.9,
-   "qty": 300,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Ültje Nüsse Cashews oder Mandeln & Erdnüsse 2×200 g",
-   "price": 7.95,
-   "normal": 11.9,
-   "qty": 400,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Werther's Caramel Popcorn 140 g",
-   "price": 2.95,
-   "normal": 3.95,
-   "qty": 140,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "De Cecco Teigwaren Spaghetti, Penne oder Farfalle 1 kg",
-   "price": 3.5,
-   "normal": 5.9,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Sais Friture 100 Frittieröl 3 l",
-   "price": 15.95,
-   "normal": 19.95,
-   "qty": 3,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Sais Astra Cocos Kokosfett 450 g",
-   "price": 4.95,
-   "normal": 6.4,
-   "qty": 450,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Rama Culinesse 700 ml",
-   "price": 5.2,
-   "normal": 7.8,
-   "qty": 700,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Lusol Besteck-Set Pescara 70-teilig",
-   "price": 89.0,
-   "normal": 355.0,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Ohmex Airfryer Heissluftfritteuse 2×5,5 l",
-   "price": 99.0,
-   "normal": 149.0,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Evian Mineralwasser 6×1,5 l",
-   "price": 3.45,
-   "normal": 6.95,
-   "qty": 9,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Backstar Backpapier 2 Rollen",
-   "price": 5.0,
-   "normal": 7.0,
-   "qty": 2,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Varta Batterien AA oder AAA 10+10",
-   "price": 15.95,
-   "normal": 44.5,
-   "qty": 20,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Rotel Akkustaubsauger",
-   "price": 69.0,
-   "normal": 279.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Bratensauce Granulat 850 g oder Paste 800 g",
-   "price": 15.5,
-   "normal": 19.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Fleischbouillon Paste 850 g",
-   "price": 18.75,
-   "normal": 24.95,
-   "qty": 850,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Rindsbouillon Granulat 600 g",
-   "price": 14.95,
-   "normal": 19.95,
-   "qty": 600,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Gemüsebouillon Pulver 600 g",
-   "price": 16.95,
-   "normal": 24.95,
-   "qty": 600,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Gemüseextrakt 850 g",
-   "price": 19.95,
-   "normal": 24.95,
-   "qty": 850,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Hühnerbouillon",
-   "price": 14.95,
-   "normal": 19.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Aromat 1 kg",
-   "price": 12.95,
-   "normal": 16.5,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Aromat Trio-Pack 270 g",
-   "price": 4.2,
-   "normal": 5.2,
-   "qty": 270,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Maizena Maisstärke 400 g",
-   "price": 2.6,
-   "normal": 3.5,
-   "qty": 400,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Asia Quick Noodles 5×70 g",
-   "price": 6.95,
-   "normal": 10.5,
-   "qty": 350,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Herbmix Salatsauce",
-   "price": 5.2,
-   "normal": 8.1,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Knorr Stocki Kartoffelstock 2×440 g",
-   "price": 11.95,
-   "normal": 15.85,
-   "qty": 880,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Chirat Gurken 2×800 g",
-   "price": 6.95,
-   "normal": 9.0,
-   "qty": 1600,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Chirat Silberzwiebeln oder Maiskölbchen",
-   "price": 6.95,
-   "normal": 9.9,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Kressi Kräuter Essig 3×1 l",
-   "price": 7.95,
-   "normal": 10.5,
-   "qty": 3,
-   "unit": "lt",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Namdong Ramen Nudeln 120 g",
-   "price": 1.5,
-   "normal": 1.95,
-   "qty": 120,
-   "unit": "g",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Namdong Pot Nudeln",
-   "price": 1.95,
-   "normal": 2.5,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Hellmann's Mayonnaise 430 ml",
-   "price": 3.45,
-   "normal": 4.5,
-   "qty": 430,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Hellmann's Ketchup 430 ml",
-   "price": 2.95,
-   "normal": 3.65,
-   "qty": 430,
-   "unit": "ml",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Otto's",
-   "product": "Streu mi Gewürzmischung",
-   "price": 3.5,
-   "normal": 4.5,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-11-30",
-   "to": "2026-12-12"
-  },
   {
    "chain": "Migros",
    "product": "Coca-Cola Classic, Zero Zucker oder Zero Koffein 6×1,5 l",
@@ -810,1056 +60,6 @@
    "unit": "g",
    "from": "2026-12-17",
    "to": "2026-12-24"
-  },
-  {
-   "chain": "Coop",
-   "product": "Primagusto Clementinen, Kiste à 2,3 kg",
-   "price": 6.8,
-   "normal": 11.35,
-   "qty": 2.3,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Poulet-Minifilet, per 100 g",
-   "price": 1.4,
-   "normal": 2.8,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturafarm Schweinshuftsteak, per 100 g",
-   "price": 1.65,
-   "normal": 2.8,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coca-Cola Zero oder Classic 6×1,5 l (ab 2 Stück)",
-   "price": 8.0,
-   "normal": 14.35,
-   "qty": 9,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Amarone della Valpolicella Fratelli Zeni 2023, 6×75 cl",
-   "price": 74.85,
-   "normal": 149.7,
-   "qty": 4.5,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Blondorangen, Netz à 2 kg",
-   "price": 2.2,
-   "normal": 2.8,
-   "qty": 2,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Zitrusfrüchte, Tragtasche füllen (mind. 3,4 kg)",
-   "price": 7.4,
-   "normal": 9.25,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Primagusto Ananas extrasüss, per Stück",
-   "price": 3.95,
-   "normal": 4.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Primagusto Bananen, per kg",
-   "price": 3.1,
-   "normal": 3.95,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Feigen weiss, 300 g",
-   "price": 3.95,
-   "normal": 5.95,
-   "qty": 300,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Primagusto Erdnüsse, 750 g",
-   "price": 4.95,
-   "normal": 8.9,
-   "qty": 750,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Avocado, per Stück (ab 2 Stück)",
-   "price": 1.45,
-   "normal": 2.1,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Primagusto Cherry-Rispentomaten, 300 g",
-   "price": 2.95,
-   "normal": 4.95,
-   "qty": 300,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Betty Bossi Eisbergsalat, 280 g",
-   "price": 2.3,
-   "normal": 2.85,
-   "qty": 280,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Lammnierstück, per 100 g",
-   "price": 3.85,
-   "normal": 5.5,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Rindshuftsteak Angus, per 100 g",
-   "price": 2.95,
-   "normal": 5.95,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Bell Beefburger gewürzt, 4×125 g",
-   "price": 7.75,
-   "normal": 12.95,
-   "qty": 500,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturafarm Natura-Beef Rindshohrückensteak, per 100 g",
-   "price": 6.4,
-   "normal": 8.0,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Poulet-Unterschenkel, per 100 g",
-   "price": 1.0,
-   "normal": 1.5,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturafarm Speck geräuchert, per 100 g",
-   "price": 2.1,
-   "normal": 2.7,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Citterio Salami Bindone, per 100 g",
-   "price": 3.85,
-   "normal": 4.85,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Wienerli, 10 Paar, 1 kg",
-   "price": 8.95,
-   "normal": 13.75,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Bell Serrano Gran Reserva, 130 g",
-   "price": 7.95,
-   "normal": 8.95,
-   "qty": 130,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturafarm Bündnerfleisch, per 100 g",
-   "price": 8.5,
-   "normal": 11.1,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Hinterschinken Rustico, 180 g",
-   "price": 7.95,
-   "normal": 11.0,
-   "qty": 180,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Labeyrie Cœur de Filet de Saumon Fumé (Rauchlachs), 300 g",
-   "price": 18.95,
-   "normal": 37.9,
-   "qty": 300,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Lachsfilet ohne Haut, 600 g",
-   "price": 19.95,
-   "normal": 31.5,
-   "qty": 600,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Dorschfilet Royal, 450 g",
-   "price": 16.95,
-   "normal": 29.9,
-   "qty": 450,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Crevetten roh, geschält, 350 g",
-   "price": 16.95,
-   "normal": 22.4,
-   "qty": 350,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Motta Panettone «L'Eccellente», 750 g",
-   "price": 12.4,
-   "normal": 15.5,
-   "qty": 750,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Linzer- oder Aprikosentorte, 450 g",
-   "price": 3.5,
-   "normal": 4.4,
-   "qty": 450,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Haselnussrollen, -Birnweggen oder -Mandelrollen, 4×60 g",
-   "price": 3.15,
-   "normal": 4.25,
-   "qty": 240,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Betty Bossi Butter-Mailänderli-Teig, 2×500 g (ab 2 Stück)",
-   "price": 7.35,
-   "normal": 9.2,
-   "qty": 1000,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Cremeschnitten weiss, 4×90 g",
-   "price": 4.7,
-   "normal": 5.9,
-   "qty": 360,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Holzofenbrot hell, 500 g",
-   "price": 3.6,
-   "normal": 4.6,
-   "qty": 500,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Frischback-Baguettes, 6 Stück, 900 g",
-   "price": 5.95,
-   "normal": 7.5,
-   "qty": 900,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Raclette Käse assortiert, Scheiben, 2×400 g",
-   "price": 15.95,
-   "normal": 23.9,
-   "qty": 800,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Raclette Käse surchoix, Scheiben, 2×400 g",
-   "price": 16.5,
-   "normal": 21.0,
-   "qty": 800,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Le Gruyère surchoix AOP Käse, per 100 g",
-   "price": 1.6,
-   "normal": 2.3,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Appenzeller Käse kräftig-würzig, per 100 g",
-   "price": 1.55,
-   "normal": 1.95,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Tilsiter Käse grün XL, per 100 g",
-   "price": 1.3,
-   "normal": 1.65,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Emmentaler Käse surchoix AOP, per 100 g",
-   "price": 1.65,
-   "normal": 2.1,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Emmentaler & Le Gruyère Käse gerieben, 2×250 g",
-   "price": 8.95,
-   "normal": 11.0,
-   "qty": 500,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Le Gruyère Käse gerieben, 3×130 g",
-   "price": 6.95,
-   "normal": 8.85,
-   "qty": 390,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Butter Mödeli, 2×200 g",
-   "price": 8.7,
-   "normal": 9.4,
-   "qty": 400,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Vollrahm (Rahm) UHT, 3×500 ml",
-   "price": 7.7,
-   "normal": 11.4,
-   "qty": 1.5,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Nestlé LC1 Joghurt Blutorange-Ingwer, 4×150 g",
-   "price": 3.5,
-   "normal": 4.4,
-   "qty": 600,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Tortelli al Limone, 2×250 g",
-   "price": 9.95,
-   "normal": 13.9,
-   "qty": 500,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Wild Foods Bio-Wood Smoked (vegan), 130 g",
-   "price": 6.95,
-   "normal": 8.95,
-   "qty": 130,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Gemüsespätzli, 3×300 g",
-   "price": 8.85,
-   "normal": 11.85,
-   "qty": 900,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Lasagne Bolognese, 3×400 g",
-   "price": 7.9,
-   "normal": 11.85,
-   "qty": 1200,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Fondue Chinoise Rind, tiefgekühlt, 450 g (ab 2 Stück)",
-   "price": 17.95,
-   "normal": 29.95,
-   "qty": 450,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Backofen-Rösti-Kroketten, 1 kg",
-   "price": 5.75,
-   "normal": 8.25,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Gemüse tiefgekühlt, z. B. Gemüsemischung 600 g (ab 2 Stück)",
-   "price": 3.15,
-   "normal": 4.5,
-   "qty": 600,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Pizza tiefgekühlt, z. B. Italpizza Margherita 410 g (ab 2 Stück)",
-   "price": 2.8,
-   "normal": 4.7,
-   "qty": 410,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Halba Napolitains Schokolade, 1 kg",
-   "price": 14.95,
-   "normal": 29.9,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Cailler Tafelschokolade Milch-Nuss, 10×100 g",
-   "price": 19.95,
-   "normal": 32.0,
-   "qty": 1000,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Lindt Lindor Kugeln Milch Weihnachten, 200 g",
-   "price": 10.35,
-   "normal": 12.95,
-   "qty": 200,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Wernli Zimtsterne, 230 g (ab 2 Stück)",
-   "price": 3.7,
-   "normal": 4.95,
-   "qty": 230,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Flûtes mit Salz, 2×125 g (ab 2 Stück)",
-   "price": 5.6,
-   "normal": 7.0,
-   "qty": 250,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Zweifel Original Chips Paprika, 3×175 g",
-   "price": 9.45,
-   "normal": 12.6,
-   "qty": 525,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Sabo Sonnenblumenöl, 1 l (ab 2 Stück)",
-   "price": 4.6,
-   "normal": 6.6,
-   "qty": 1,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Barilla Tomatensauce Basilico, 400 g (ab 2 Stück)",
-   "price": 1.8,
-   "normal": 3.0,
-   "qty": 400,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Tomaten passiert, 3×700 g",
-   "price": 7.0,
-   "normal": 10.5,
-   "qty": 2100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Passata al Basilico, 3×700 g",
-   "price": 7.9,
-   "normal": 11.85,
-   "qty": 2100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Basmatireis (Reis), 1 kg (ab 2 Stück)",
-   "price": 4.4,
-   "normal": 5.5,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Kühne Gourmet süsse Gürkchen (Gurken), 300 g (ab 2 Stück)",
-   "price": 3.15,
-   "normal": 3.95,
-   "qty": 300,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Morcheln getrocknet, 3×15 g",
-   "price": 15.8,
-   "normal": 23.7,
-   "qty": 45,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Incarom Original, 2×400 g",
-   "price": 11.25,
-   "normal": 18.8,
-   "qty": 800,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Starbucks House Blend Kaffee, 10 Kapseln (ab 2 Stück)",
-   "price": 3.85,
-   "normal": 5.5,
-   "qty": 10,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Lavazza Qualità Oro Kaffee Bohnen, 3×500 g",
-   "price": 26.95,
-   "normal": 39.6,
-   "qty": 1500,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Pfefferminztee (Tee), 20 Portionen (ab 2 Stück)",
-   "price": 2.2,
-   "normal": 2.95,
-   "qty": 20,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Seeberger Mango getrocknet, 100 g (ab 2 Stück)",
-   "price": 3.95,
-   "normal": 4.95,
-   "qty": 100,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Dar-Vida Cracker Thymian & Salz, 184 g (ab 3 Stück)",
-   "price": 3.15,
-   "normal": 3.95,
-   "qty": 184,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Feldschlösschen Bier Original, Dosen, 24×50 cl",
-   "price": 27.6,
-   "normal": 46.0,
-   "qty": 12,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Heineken Bier, Dosen, 24×50 cl",
-   "price": 27.6,
-   "normal": 55.2,
-   "qty": 12,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Tell Lagerbier, Dosen, 24×50 cl",
-   "price": 11.95,
-   "normal": 17.95,
-   "qty": 12,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Grimbergen Bier Blonde, 6×25 cl (ab 2 Stück)",
-   "price": 8.95,
-   "normal": 11.95,
-   "qty": 1.5,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Corona Bier Extra, 18×33 cl",
-   "price": 16.7,
-   "normal": 27.9,
-   "qty": 5.94,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "S. Pellegrino Mineralwasser mit Kohlensäure, 6×1,25 l (ab 2 Stück)",
-   "price": 4.6,
-   "normal": 6.9,
-   "qty": 7.5,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Swiss Alpina Mineralwasser, 6×1,5 l (ab 2 Stück)",
-   "price": 3.2,
-   "normal": 6.4,
-   "qty": 9,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Hohes C Orangensaft oder Multivitaminsaft, 6×1 l",
-   "price": 12.7,
-   "normal": 21.9,
-   "qty": 6,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Orangensaft Fairtrade, 4×1 l (ab 2 Stück)",
-   "price": 5.0,
-   "normal": 7.2,
-   "qty": 4,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Volvic Tee Minze oder Pfirsich, 6×1,5 l (ab 2 Stück)",
-   "price": 6.95,
-   "normal": 12.9,
-   "qty": 9,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Sprite Zero oder Regular, 6×1,5 l (ab 2 Stück)",
-   "price": 8.2,
-   "normal": 14.7,
-   "qty": 9,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Sodastream Duo CQC ohne Zylinder",
-   "price": 59.95,
-   "normal": 74.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop CO2-CQC-Zylinder für Sodastream",
-   "price": 9.95,
-   "normal": 12.95,
-   "qty": 1,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Grether's Pastillen Blackcurrant, 110 g (ab 2 Stück)",
-   "price": 5.7,
-   "normal": 7.6,
-   "qty": 110,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Parodontax Zahnpasta Complete Protection, 75 ml (ab 2 Stück)",
-   "price": 5.95,
-   "normal": 7.95,
-   "qty": 75,
-   "unit": "ml",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Lavera Zahncreme fluoridfrei, 75 ml (ab 2 Stück)",
-   "price": 3.7,
-   "normal": 4.95,
-   "qty": 75,
-   "unit": "ml",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Kleenex Kosmetiktücher The Original, 4×72 Stück",
-   "price": 5.4,
-   "normal": 8.0,
-   "qty": 288,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Persil Gel Color Waschmittel, 3,6 l",
-   "price": 27.95,
-   "normal": 51.0,
-   "qty": 3.6,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Tempo feuchte Toilettentücher, 4×42 Stück",
-   "price": 7.95,
-   "normal": 13.6,
-   "qty": 168,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Tempo Toilettenpapier Premium 4-lagig, 24 Rollen",
-   "price": 16.5,
-   "normal": 28.0,
-   "qty": 24,
-   "unit": "Stk.",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Gourmet Gold Feine Pastete Katzenfutter, 24×85 g (ab 3 Stück)",
-   "price": 14.6,
-   "normal": 20.9,
-   "qty": 2040,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Vitakraft Cat Liquid Snack, 16×15 g (ab 3 Stück)",
-   "price": 5.25,
-   "normal": 7.5,
-   "qty": 240,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Vogelfutter gemischt, 2,5 kg (ab 2 Stück)",
-   "price": 4.85,
-   "normal": 6.95,
-   "qty": 2.5,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Mollini Mozzarella, 3×150 g",
-   "price": 3.95,
-   "normal": 5.1,
-   "qty": 450,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Naturaplan Bio-Riesencrevetten Black Tiger, tiefgekühlt, 800 g",
-   "price": 29.9,
-   "normal": 46.0,
-   "qty": 800,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "The Green Mountain Plant-Based Filet, 2×280 g",
-   "price": 14.3,
-   "normal": 17.9,
-   "qty": 560,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Chipeño Sauce Original, 300 ml (ab 2 Stück)",
-   "price": 4.85,
-   "normal": 6.5,
-   "qty": 300,
-   "unit": "ml",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Zweifel Original Chips Nature, 3×175 g",
-   "price": 9.45,
-   "normal": 12.6,
-   "qty": 525,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Dahli Ministollen mit Marzipan, 80 g",
-   "price": 1.8,
-   "normal": 2.3,
-   "qty": 80,
-   "unit": "g",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Weissmehl (Mehl), 10×1 kg",
-   "price": 13.3,
-   "normal": 19.0,
-   "qty": 10,
-   "unit": "kg",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
-  },
-  {
-   "chain": "Coop",
-   "product": "Coop Himbeersirup (Sirup), 75 cl (ab 2 Stück)",
-   "price": 2.2,
-   "normal": 2.95,
-   "qty": 0.75,
-   "unit": "lt",
-   "from": "2026-12-03",
-   "to": "2026-12-09"
   },
   {
    "chain": "Otto's",
@@ -2343,36 +543,6 @@
   },
   {
    "chain": "Aldi",
-   "product": "Lachsfilets 250 g (tiefgekühlt)",
-   "price": 2.89,
-   "normal": 5.95,
-   "qty": 250,
-   "unit": "g",
-   "from": "2026-12-10",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Aldi",
-   "product": "Nutella 1 kg",
-   "price": 5.29,
-   "normal": 6.6,
-   "qty": 1,
-   "unit": "kg",
-   "from": "2026-12-10",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Aldi",
-   "product": "Felix Katzenfutter in Gelée 60×85 g",
-   "price": 14.99,
-   "normal": 19.95,
-   "qty": 5.1,
-   "unit": "kg",
-   "from": "2026-12-10",
-   "to": "2026-12-12"
-  },
-  {
-   "chain": "Aldi",
    "product": "Fondue Chinoise Rind 400 g",
    "price": 13.89,
    "normal": 19.89,
@@ -2710,6 +880,716 @@
    "unit": "ml",
    "from": "2026-12-14",
    "to": "2026-12-16"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Coca-Cola Classic oder Zero 18×50 cl",
+   "price": 15.95,
+   "normal": 27.9,
+   "qty": 9,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Coca-Cola, Fanta (Orange, Exotic, Mango, Shokata) oder Sprite 12×50 cl",
+   "price": 10.95,
+   "normal": 18.6,
+   "qty": 6,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Aalto Ribera del Duero DO 2024 Rotwein 75 cl",
+   "price": 39.95,
+   "normal": 55,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Celebrations Schokolade Dose 550 g",
+   "price": 8.95,
+   "normal": 12.7,
+   "qty": 550,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lindt Lindor Kugeln 500 g",
+   "price": 14.95,
+   "normal": 32.35,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lindt Lindor Kugeln 200 g (Salted Caramel, Erdbeere & Rahm, Tiramisù, Himbeere & Rahm, Extra Dark)",
+   "price": 5.95,
+   "normal": 12.95,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Starbucks Kaffee Kapseln 36 Stk. (Nespresso-kompatibel)",
+   "price": 11.95,
+   "normal": 17.95,
+   "qty": 36,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Giorgio Armani Sì Femme EdP 50 ml",
+   "price": 69.9,
+   "normal": 155,
+   "qty": 50,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hakle Toilettenpapier Traumweich 16 Rollen",
+   "price": 7.95,
+   "normal": 16.7,
+   "qty": 16,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hakle Toilettenpapier Pflegende Sauberkeit 24 Rollen",
+   "price": 15.95,
+   "normal": 29.2,
+   "qty": 24,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hakle Toilettenpapier 30 Rollen",
+   "price": 15.95,
+   "normal": 33.15,
+   "qty": 30,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Zewa Haushaltspapier XXL 16 Rollen",
+   "price": 13.5,
+   "normal": 29,
+   "qty": 16,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sofa Venice mit 2 elektrischen Relaxfunktionen",
+   "price": 499,
+   "normal": 999,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ariel Professional Waschmittel Pods 2×50 WG",
+   "price": 29.95,
+   "normal": 86.3,
+   "qty": 100,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ariel Professional Waschmittel flüssig 111 WG",
+   "price": 26.95,
+   "normal": 59.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ariel Professional Waschmittel Pulver 110 WG",
+   "price": 29.95,
+   "normal": 71.5,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Freegun Boxershorts",
+   "price": 8.95,
+   "normal": 29.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sherpa Dorje Damenjacke 3-in-1",
+   "price": 139,
+   "normal": 199,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Chio Maxi Mix 1 kg",
+   "price": 6.95,
+   "normal": 11.5,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Zweifel Chips Big Pack 380 g (Paprika, Nature, Salt & Vinegar, Poulet im Chörbli)",
+   "price": 5.9,
+   "normal": 8.05,
+   "qty": 380,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Paulaner Spezi 24×33 cl",
+   "price": 19.95,
+   "normal": 34.8,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Nestea Eistee Lemon oder Peach 24×33 cl",
+   "price": 13.95,
+   "normal": 23.85,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sanbitter alkoholfrei 10×10 cl",
+   "price": 3.95,
+   "normal": 6.6,
+   "qty": 1,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "San Pellegrino Mineralwasser 6×1,25 l",
+   "price": 5.95,
+   "normal": 8.25,
+   "qty": 7.5,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Evian Mineralwasser ohne Kohlensäure 24×50 cl",
+   "price": 11.95,
+   "normal": 22.8,
+   "qty": 12,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sessantanni Primitivo di Manduria DOC 2020 Rotwein 75 cl",
+   "price": 19.95,
+   "normal": 28.95,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ojo de Ibiza Tierra Sur 2022 Rotwein 75 cl",
+   "price": 26.95,
+   "normal": 39.5,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Champagne Pommery Brut Royal 75 cl",
+   "price": 32.95,
+   "normal": 46.95,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Corona Extra oder Cero 0,0 % Bier 6×33 cl",
+   "price": 5.95,
+   "normal": 10.5,
+   "qty": 1.98,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Grattamacco Bolgheri Rosso 2023 Rotwein 75 cl",
+   "price": 19.95,
+   "normal": 29.9,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Astrales Ribera del Duero DO 2022 Rotwein 75 cl",
+   "price": 24.95,
+   "normal": 39.8,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Faustino I Gran Reserva Rioja 2016 Rotwein 75 cl",
+   "price": 13.5,
+   "normal": 21.95,
+   "qty": 0.75,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Heineken Bier 24×33 cl",
+   "price": 22.95,
+   "normal": 36,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Perfect Mousse Coloration",
+   "price": 5.5,
+   "normal": 7.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gillette Rasiergel 2×200 ml",
+   "price": 5.5,
+   "normal": 7.9,
+   "qty": 400,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gillette Rasierschaum 2×200 ml",
+   "price": 4.25,
+   "normal": 5.9,
+   "qty": 400,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gillette Mach3 Rasierer mit 12 Klingen",
+   "price": 24.95,
+   "normal": 42.95,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gillette Mach3 Rasierklingen 12 Stk. XXL",
+   "price": 24.95,
+   "normal": 37.4,
+   "qty": 12,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gillette Rasierklingen 14 Stk.",
+   "price": 34.95,
+   "normal": 52.4,
+   "qty": 14,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Gillette Blue II Einwegrasierer 2×20 Stk.",
+   "price": 11.95,
+   "normal": 17.9,
+   "qty": 40,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Pantene Pro-V Shampoo 2×500 ml",
+   "price": 9.95,
+   "normal": 14.8,
+   "qty": 1,
+   "unit": "lt",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Pantene Pro-V Haarmaske 300 ml",
+   "price": 4.95,
+   "normal": 7.95,
+   "qty": 300,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Pantene Pro-V Ampullen 3×15 ml",
+   "price": 2.95,
+   "normal": 5.85,
+   "qty": 45,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Pampers Baby-Dry Windeln Maxi Economy Pack (Gr. 3–8)",
+   "price": 28.95,
+   "normal": 47.6,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Pampers Feuchttücher 9×80 Stk.",
+   "price": 16.95,
+   "normal": 44.55,
+   "qty": 720,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Pampers Feuchttücher 9×48 Stk.",
+   "price": 19.95,
+   "normal": 44.55,
+   "qty": 432,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "YSL Black Opium Femme EdP 30 ml",
+   "price": 59.9,
+   "normal": 110,
+   "qty": 30,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Prada Paradoxe Femme EdP 50 ml",
+   "price": 74.9,
+   "normal": 170,
+   "qty": 50,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Versace Crystal Emerald Femme EdP 50 ml",
+   "price": 59.95,
+   "normal": 115,
+   "qty": 50,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lancôme Trésor Femme EdP 30 ml",
+   "price": 39.95,
+   "normal": 85,
+   "qty": 30,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Kenzo Flower Femme EdP 30 ml",
+   "price": 35.9,
+   "normal": 90,
+   "qty": 30,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Dolce & Gabbana Light Blue Femme EdP 100 ml",
+   "price": 74.95,
+   "normal": 205.95,
+   "qty": 100,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Dior Sauvage Homme EdP 60 ml",
+   "price": 89.9,
+   "normal": 125,
+   "qty": 60,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Giorgio Armani Acqua di Giò Homme EdT 50 ml",
+   "price": 49.9,
+   "normal": 105,
+   "qty": 50,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hugo Boss The Scent Homme EdT 100 ml",
+   "price": 49.9,
+   "normal": 145,
+   "qty": 100,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Paco Rabanne 1 Million Homme EdT 50 ml",
+   "price": 55.9,
+   "normal": 102.95,
+   "qty": 50,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Azzaro Homme EdT 100 ml",
+   "price": 34.9,
+   "normal": 110,
+   "qty": 100,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Chio Jumpys Sunny Paprika Chips 3×100 g",
+   "price": 4.95,
+   "normal": 8.55,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hardegger Fondue 2×800 g",
+   "price": 14.95,
+   "normal": 17.9,
+   "qty": 1.6,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hardegger Fondue Appenzeller 2×400 g",
+   "price": 9.95,
+   "normal": 13.9,
+   "qty": 800,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Caputo Mehl Nuvola 1 kg",
+   "price": 3.3,
+   "normal": 4.2,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Caputo Mehl Pizzeria oder Semola 1 kg",
+   "price": 2.95,
+   "normal": 3.8,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ovomaltine Crisp Müesli 2×500 g",
+   "price": 10.95,
+   "normal": 13.9,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Alprose Prestige Schokolade 40×100 g",
+   "price": 39.9,
+   "normal": 59.9,
+   "qty": 4,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Thomy Mayonnaise oder Thomynaise Duo (2×265 g / 2×280 g)",
+   "price": 4.7,
+   "normal": 5.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Thomy Senf mild 2×200 g",
+   "price": 3.1,
+   "normal": 3.9,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "DAR-VIDA Cracker Fromage oder Thym & Sel 4×184 g",
+   "price": 9.45,
+   "normal": 15.8,
+   "qty": 736,
+   "unit": "g",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hero Rösti Original 3×500 g",
+   "price": 7.6,
+   "normal": 11.4,
+   "qty": 1.5,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hero Berner Rösti 3×500 g",
+   "price": 9.95,
+   "normal": 14.2,
+   "qty": 1.5,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Rituals Raumduft 70 ml",
+   "price": 14.95,
+   "normal": 21.95,
+   "qty": 70,
+   "unit": "ml",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sheba Fresh & Fine Katzenfutter 50×50 g",
+   "price": 19.95,
+   "normal": 34.95,
+   "qty": 2.5,
+   "unit": "kg",
+   "from": "2026-12-14",
+   "to": "2026-12-26"
   }
  ]
 }
