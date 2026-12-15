@@ -9,7 +9,7 @@ barcode.get('ean13','209912345678',writer=ImageWriter()).save(img)
 def st(pg):return pg.evaluate("JSON.parse(localStorage.getItem('sebu.v1'))")
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800});pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.route('**/@zxing/**',lambda r:r.fulfill(path=ZXP) if ZXP else r.continue_())
+    pg.route('**/@zxing/**',lambda r:r.fulfill(path=ZXP,headers={'Access-Control-Allow-Origin':'*','Content-Type':'application/javascript'}) if ZXP else r.continue_())
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{newsSeen:'n31',greet:'off'}}))");pg.reload()
     pg.click('#hamb');pg.click('.menu [data-v=cards]');pg.fill('#cdn','Cumulus')
     pg.set_input_files('[data-chg=cardimg]',img+'.png');pg.wait_for_timeout(4000)

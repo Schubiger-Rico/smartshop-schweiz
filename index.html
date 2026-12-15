@@ -916,7 +916,7 @@ function bakBlock(){var l=bakList(),h='<h3 id="bakh">'+t('Automatische Sicherung
 var scan={st:null,loop:null,zx:null,busy:false};
 function scanStop(){if(scan.loop){clearInterval(scan.loop);scan.loop=null}if(scan.st){scan.st.getTracks().forEach(function(x){x.stop()});scan.st=null}}
 function scanMsg(m){var e=$('#scs');if(e)e.textContent=m}
-function loadZX(cb){if(window.ZXing){cb(true);return}var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=function(){cb(!!window.ZXing)};sc.onerror=function(){cb(false)};document.head.appendChild(sc)}
+function loadZX(cb){if(window.ZXing){cb(true);return}ldJs('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js','sha384-BzBxP10ZE72aitqj5UMmUsbKFliP/DZqA8Wq+BNNhlIJDGoEd1tpkMYXOg9+n6sB',function(){return!!window.ZXing},cb)}
 function zxDecode(cv){var Z=window.ZXing;if(!Z)return null;if(!scan.zx){scan.zx=new Z.MultiFormatReader();var hm=new Map();hm.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.CODE_39,Z.BarcodeFormat.ITF,Z.BarcodeFormat.AZTEC,Z.BarcodeFormat.QR_CODE]);hm.set(Z.DecodeHintType.TRY_HARDER,true);scan.zx.setHints(hm)}
  try{return scan.zx.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch(e){return null}}
 function decodeCanvas(cv,cb){if('BarcodeDetector' in window){try{new BarcodeDetector({formats:sh&&sh.card?['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','qr_code','aztec','pdf417','data_matrix']:['ean_13','ean_8','upc_a','upc_e']}).detect(cv).then(function(r){cb(r&&r[0]?r[0].rawValue:zxDecode(cv))},function(){cb(zxDecode(cv))});return}catch(e){}}cb(zxDecode(cv))}
@@ -992,7 +992,8 @@ function parseRecipe(tx){var out=[],lines=String(tx||'').replace(/\r/g,'').split
   (q?[r]:r.split(/\s+(?:und|&)\s+/)).forEach(function(n){n=n.trim();if(n&&!out.some(function(o){return o.n.toLowerCase()===n.toLowerCase()}))out.push({n:n.charAt(0).toUpperCase()+n.slice(1),q:q,u:u})})});
  return out}
 /* Zwischenablage lesen: reiner Text, sonst formatierter Text (HTML) aus PDF/Webseite */
-function htmlTxt(h){var d=document.createElement('div');d.innerHTML=String(h).replace(/<(br|\/p|\/li|\/div|\/tr|\/h\d)[^>]*>/gi,'$&\n');return(d.textContent||'').replace(/\u00a0/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
+/* fremdes HTML nur über DOMParser lesen: führt keinen Code aus und lädt keine Bilder (innerHTML in ein div würde z. B. <img onerror> ausführen) */
+function htmlTxt(h){var d;try{d=new DOMParser().parseFromString(String(h).replace(/<(br|\/p|\/li|\/div|\/tr|\/h\d)[^>]*>/gi,'$&\n'),'text/html').body}catch(e){return String(h).replace(/<[^>]*>/g,' ').trim()}return((d&&d.textContent)||'').replace(/\u00a0/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
 function rtfTxt(r){return String(r).replace(/\{\\(fonttbl|colortbl|stylesheet|info|\*\\expandedcolortbl)[^{}]*(\{[^{}]*\}[^{}]*)*\}/g,'').replace(/\\par[d]?\b ?/g,'\n').replace(/\{\\\*[^{}]*\}/g,'').replace(/\\'([0-9a-f]{2})/gi,function(m,h){return String.fromCharCode(parseInt(h,16))}).replace(/\\u(-?\d+) ?\??/g,function(m,n){n=+n;return String.fromCharCode(n<0?n+65536:n)}).replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'').replace(/\n\s*\n+/g,'\n').trim()}
 var clipTypes='';
 function clipText(cb){var cl=navigator.clipboard;if(!cl){cb('');return}
@@ -1007,7 +1008,9 @@ function clipText(cb){var cl=navigator.clipboard;if(!cl){cb('');return}
   Promise.all(jobs).then(function(r){var x=r.join('\n').trim();if(x)cb(x);else viaRead()}).catch(viaRead)}).catch(viaRead)}
 /* Texterkennung aus Bild (Tesseract.js, gratis, im Gerät; beim ersten Mal aus dem Internet geladen) */
 var OCRB='https://cdn.jsdelivr.net/npm/';
-function loadOCR(cb){if(window.Tesseract){cb(true);return}var sc=document.createElement('script');sc.src=OCRB+'tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=function(){cb(!!window.Tesseract)};sc.onerror=function(){cb(false)};document.head.appendChild(sc)}
+/* Fremde Skripte nur mit Prüfsumme (SRI): verändert jemand die Datei unterwegs, lädt der Browser sie nicht */
+function ldJs(u,h,ok,cb){var sc=document.createElement('script');sc.src=u;sc.integrity=h;sc.crossOrigin='anonymous';sc.onload=function(){cb(ok())};sc.onerror=function(){cb(false)};document.head.appendChild(sc)}
+function loadOCR(cb){if(window.Tesseract){cb(true);return}ldJs(OCRB+'tesseract.js@5.1.1/dist/tesseract.min.js','sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F',function(){return!!window.Tesseract},cb)}
 function ocrPrep(file,cb){var u=URL.createObjectURL(file),im=new Image();
  im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,k=w<1200?Math.min(2.5,1200/w):1,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);var g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);
   try{var d=g.getImageData(0,0,c.width,c.height),p=d.data,sm=0,i,y;for(i=0;i<p.length;i+=4)sm+=p[i]*.3+p[i+1]*.59+p[i+2]*.11;var inv=sm/(p.length/4)<128;for(i=0;i<p.length;i+=4){y=p[i]*.3+p[i+1]*.59+p[i+2]*.11;if(inv)y=255-y;p[i]=p[i+1]=p[i+2]=y}g.putImageData(d,0,0)}catch(x){}

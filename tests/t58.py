@@ -67,5 +67,17 @@ with sync_playwright() as p:
     for sb in ['lists','cats','look']: act(pg,'sub',v=sb);check(pg,'Einstellungen '+sb)
     act(pg,'cardshow',id=s['cards'][0]['id']);check(pg,'Kundenkarte');closeall(pg)
     print('4 nichts ausgeführt, nichts eingeschleust',found==[], found[:3])
+    # 5 Rezept aus Zwischenablage als HTML (präparierte Webseite): kein Code, Text kommt an
+    closeall(pg)
+    if pg.locator('[data-a=onname]').count():act(pg,'onname')
+    act(pg,'nav',v='list');act(pg,'paste');pg.wait_for_selector('#pastetx')
+    def paste(sel,h):
+        pg.evaluate('''([sel,h])=>{window.pwn=0;var dt=new DataTransfer();dt.setData('text/html',h);var e=new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true});var el=document.querySelector(sel);el.focus();el.dispatchEvent(e)}''',[sel,h]);pg.wait_for_timeout(700)
+    H='<img src=x onerror="window.pwn=1"><svg><image href=x onerror="window.pwn=2"></svg><p>200 g Mehl</p><p>3 Eier</p><iframe srcdoc="<script>parent.pwn=3</script>"></iframe>'
+    paste('#pastetx',H);v=pg.input_value('#pastetx')
+    print('5 HTML ins Rezeptfeld: kein Code',pg.evaluate('window.pwn')==0,'Text da','200 g Mehl' in v and '3 Eier' in v)
+    pg.click('.vhd .bk');pg.wait_for_timeout(200)
+    paste('#dn',H);print('5 HTML ins Produktfeld: kein Code',pg.evaluate('window.pwn')==0,'Rezept offen',pg.locator('input[data-f=n]').count()>=2)
+    closeall(pg)
     print(errs)
     b.close()

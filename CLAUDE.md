@@ -18,7 +18,7 @@ Besitzer: Rico (GitHub `Schubiger-Rico`), Schweiz, Deutsch, arbeitet mobil vom N
 - Wegleitung/Tour: Bei Einstellungen immer erklären, wofür welcher Wert geeignet ist und «Wenn es nicht klappt, probiere …», damit niemand denkt, die App sei schlecht, wenn nur die Einstellung nicht passt.
 - Nach jeder Änderung: Tests laufen lassen (siehe unten), dann auf `main` committen und pushen. GitHub Pages ist nach etwa einer Minute live. Rico sagen, was geändert wurde (1–3 Sätze) und was er tun muss (meist nichts; bei Symbolwechsel iPhone-Homescreen-Symbol neu hinzufügen).
 - Nie Geheimnisse (API-Schlüssel) ins Repo schreiben.
-- **Sicherheit:** Jeder Text aus Daten (Produkt-, Laden-, Listennamen, Kennungen) kommt in HTML nur mit `esc()`. Daten von aussen (geteilte Liste `remoteFull`, Sicherung laden, Laden aus localStorage) laufen durch `cleanItem`/`cleanState` (Kennungen nur `[\w-]`, Läden nur Text-Liste, Farben nur `#rgb…`). Test t58.
+- **Sicherheit:** Jeder Text aus Daten (Produkt-, Laden-, Listennamen, Kennungen) kommt in HTML nur mit `esc()`. Daten von aussen (geteilte Liste `remoteFull`, Sicherung laden, Laden aus localStorage) laufen durch `cleanItem`/`cleanState` (Kennungen nur `[\w-]`, Läden nur Text-Liste, Farben nur `#rgb…`). Test t58 (auch HTML aus der Zwischenablage: fremdes HTML nur über `DOMParser` lesen, nie per `innerHTML`, `htmlTxt`). Nachgeladene Skripte (ZXing, Tesseract) nur über `ldJs()` mit Prüfsumme (SRI sha384); bei neuer Version Prüfsumme neu berechnen und in den Tests die Antwort mit `Access-Control-Allow-Origin:*` ausliefern.
 
 ## Dateien
 - `index.html` – die ganze App (HTML + CSS + ein JS in einer IIFE am Ende). **Quelle der Wahrheit, direkt hier ändern.**
