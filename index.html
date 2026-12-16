@@ -88,7 +88,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 input[type=color]{padding:0;width:calc(var(--fs)*2.5);cursor:pointer}
 .mute{color:var(--mute)}.small{font-size:.85em}
 .sheet{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet>div{background:var(--card);border-radius:1em 1em 0 0;max-height:88vh;overflow:auto;padding:1em;width:100%;max-width:40em;border:1px solid var(--line)}
+.sheet{bottom:var(--kb,0px)}
+.sheet>div{background:var(--card);border-radius:1em 1em 0 0;max-height:min(88vh,calc(var(--vvh,100vh) - 12px));overflow:auto;padding:1em;width:100%;max-width:40em;border:1px solid var(--line)}
 .grid{display:flex;flex-wrap:wrap;gap:.35em}
 .grid .ic{cursor:pointer}
 .hl{position:relative;z-index:65;box-shadow:0 0 0 .25em var(--acc),0 0 0 100vmax #0009!important;border-radius:.7em}
@@ -2159,6 +2160,12 @@ function menuTop(){var m=$('.menu'),hb=$('#hamb');if(!m||!hb||m.style.position!=
  m.style.top=t+'px';m.style.maxHeight=Math.max(240,Math.round(vh-t-12))+'px'}
 window.addEventListener('scroll',menuTop,{passive:true});window.addEventListener('resize',function(){menuFit()});
 if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){menuFit()});
+/* iPhone-Tastatur: Fenster sitzen am unteren Seitenrand, die Tastatur schiebt sie nicht hoch → Suchfeld lag dahinter. --kb = Höhe der Tastatur, --vvh = sichtbare Höhe (Fenster endet über der Tastatur) */
+function kbFit(){var vv=window.visualViewport,r=document.documentElement,kb=0;if(!vv)return;if(vv.scale<=1.02){kb=Math.round(window.innerHeight-vv.height-vv.offsetTop);if(kb<80)kb=0}
+ if(kb){r.style.setProperty('--kb',kb+'px');r.style.setProperty('--vvh',Math.round(vv.height)+'px')}else{r.style.removeProperty('--kb');r.style.removeProperty('--vvh')}
+ if(kb){var ac=document.activeElement,sd=$('.sheet>div');if(ac&&sd&&sd.contains(ac))setTimeout(function(){try{ac.scrollIntoView({block:'nearest',behavior:'auto'})}catch(e){}},60)}}
+if(window.visualViewport){window.visualViewport.addEventListener('resize',kbFit);window.visualViewport.addEventListener('scroll',kbFit)}
+document.addEventListener('focusin',function(e){if(window.visualViewport&&e.target&&e.target.closest&&e.target.closest('.sheet'))setTimeout(kbFit,350)});
 function R(){applyLook();var a=$('#app');if(!a)return;
  if(!S.ob.done){a.innerHTML=joinInv?'<div style="padding:1em 0"><div class="brand" style="font-size:2.2em">sEBU</div></div>'+joinBody(1):vOnb();save();return}
  var b='';switch(view){case'list':b=vList();break;case'favs':b=vFavs();break;case'shops':b=vShops();break;case'cards':b=vCards();break;case'recommend':b=vRec();break;case'deals':b=vDeals();break;case'ideas':b=vIdeas();break;case'settings':b=vSettings();break;
