@@ -2149,6 +2149,13 @@ function badgeUp(){var bd=$('.tbadge'),tt=$('.ttl'),hr=$('.hrow');if(!bd||!tt||!
  tt.insertBefore(bd,sb);var B=bd.getBoundingClientRect(),R=br.getBoundingClientRect(),T=tt.getBoundingClientRect(),m=(B.top+B.bottom)/2;
  if(!(m>R.top&&m<R.bottom)||B.right>T.right+1||B.left<T.left-1){sp.appendChild(bd);return}
  bd.classList.add('tup');if(!hr.querySelector('#hamb')&&!hr.querySelector('.shoprow')&&!hr.querySelector('.topbar'))hr.classList.add('hgone')}
+/* Lage der Kopfzeile nach dem Anpassen merken; lädt die Schrift später (iPhone, font-display:swap), wird neu angepasst, falls der Untertitel jetzt anders liegt */
+function hdrLow(){var tt=$('.ttl'),br=tt&&tt.querySelector('.brand'),sb=tt&&tt.querySelector('.sub');return br&&sb?(sb.offsetTop>br.offsetTop+br.offsetHeight/2?'1':'0'):''}
+function hdrMark(){var tt=$('.ttl');if(tt)tt.dataset.lw=hdrLow()}
+var hdrN=0,hdrT=0;
+function hdrRefit(){clearTimeout(hdrT);hdrT=setTimeout(function(){var tt=$('.ttl');if(!tt||hdrN>=3||tour||sh||inOpen)return;var ac=document.activeElement;if(ac&&/^(INPUT|TEXTAREA|SELECT)$/.test(ac.tagName))return;
+ if(hdrLow()===tt.dataset.lw&&tt.scrollWidth<=tt.clientWidth+3)return;hdrN++;R()},80)}
+if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(hdrRefit);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',hdrRefit)}
 function hlTour(keep){if(!tour)return;var s=tour.steps[tour.i];if(!s)return;var e=tourEl(s.sel);if(e){e.classList.add('hl');if(!keep&&e.scrollIntoView){e.scrollIntoView({block:'start'});window.scrollBy(0,-60)}}menuTop();tourPos(e)}
 /* Erklärfeld unter das leuchtende Feld setzen (passt es nicht, darüber; sonst unten mit Scrollen) */
 function tourPos(e){var tc=$('.tc');if(!tc)return;var c=tc.firstElementChild,H=window.innerHeight;tc.style.top='';tc.style.bottom='';if(c){c.style.maxHeight='';c.style.overflowY=''}
@@ -2182,7 +2189,7 @@ function R(){applyLook();var a=$('#app');if(!a)return;
  var tw=['ideas','events','stamm','kipro'].indexOf(view)>-1||(view==='settings'&&(sub==='plan'||sub==='lang'));if(tw)b=testBan()+b;else if(view==='deals')b=testBan(1)+b;
  document.documentElement.classList.toggle('touring',!!tour);
  a.innerHTML=head()+b+sheetHtml()+tourCard()+undoHtml();
- subFit();barUp();badgeUp();tileFit();addFit();fitText();catFit();menuFit();
+ subFit();barUp();badgeUp();hdrMark();tileFit();addFit();fitText();catFit();menuFit();
  document.documentElement.classList.toggle('inopen',inOpen);
  if(dnFocus){dnFocus=false;var dnf=$('#dn');if(dnf&&inOpen)try{dnf.focus()}catch(x){}}
  if(sh&&sh.t==='scan'&&!sh.res){if(scan.st)scanAttach();else setTimeout(scanStart,0)}else if(scan.st)scanStop();
