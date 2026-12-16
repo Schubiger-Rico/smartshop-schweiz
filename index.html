@@ -98,7 +98,7 @@ input[type=color]{padding:0;width:calc(var(--fs)*2.5);cursor:pointer}
 .tc .tm p{margin:.35em 0}
 .tc>.card>.seg{position:sticky;bottom:-.1em;background:var(--card);padding:.3em 0}
 .tb{background:#ffe066;color:#3a2e00;border:2px dashed #b38f00;border-radius:.8em;padding:.7em .9em;margin:.2em 0 .8em}.tbh{font-weight:800;font-size:1.3em;margin-bottom:.2em}
-.undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1em + env(safe-area-inset-bottom,0px));z-index:85;display:flex;gap:.6em;align-items:center;background:var(--ink);color:var(--bg);padding:.4em .5em .4em 1em;border-radius:.8em;box-shadow:0 .3em 1em #0005;max-width:92vw}
+.undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1em + var(--kb,0px) + env(safe-area-inset-bottom,0px));z-index:85;display:flex;gap:.6em;align-items:center;background:var(--ink);color:var(--bg);padding:.4em .5em .4em 1em;border-radius:.8em;box-shadow:0 .3em 1em #0005;max-width:92vw}
 .ns{display:inline-block;min-width:1.6em;text-align:center;font-weight:800;color:#fff;border-radius:.4em;padding:0 .3em}
 .card.urg{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 13%,var(--card))}.card.urg .nm{font-size:1.25em;font-weight:800}.urgb.on{background:var(--red);border-color:var(--red);color:#fff}
 html.compact .card{min-height:0;padding:1px .3em;margin-bottom:.2em;gap:.3em;line-height:1.15}html.compact .card .btn.sq,html.compact .card .ic{width:calc(var(--rh)*.7);height:calc(var(--rh)*.7);min-width:0;min-height:0;font-size:.85em}html.compact .card.urg .nm{font-size:1.15em}
@@ -107,7 +107,7 @@ html.compact .card{min-height:0;padding:1px .3em;margin-bottom:.2em;gap:.3em;lin
 .btn,.ic{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .btn.sq.fsb{width:calc(var(--rh)*1.3);height:calc(var(--rh)*1.3);font-size:1.6em;font-weight:700;border:clamp(1px,calc(var(--rh)*.08),3px) solid var(--dg);border-radius:20%;color:var(--ink)}
 .catm{display:flex;gap:.4em;align-items:center}.catpk{display:flex;align-items:center;gap:.6em;width:100%;text-align:left;font:inherit;font-size:1.1em;padding:.35em .6em;margin:.2em 0;border:1px solid var(--line);border-radius:.7em;background:var(--card);color:var(--ink);cursor:pointer}.catpk .ci{font-size:1.4em;line-height:1}.catpk.sub{width:calc(100% - 1.6em);margin-left:1.6em;font-size:1em}.catpk.cur{outline:2px solid var(--acc)}
-.shoprow{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;flex:1 1 auto;min-width:0}.shoprow .stop{margin-left:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrow.hshop>span.mute{display:none}.hrow.hshop{align-items:flex-start}
+.shoprow{display:flex;flex-wrap:nowrap;gap:.4em;align-items:center;flex:1 1 auto;min-width:0}.shoprow>*{flex:none}.shoprow .stop{margin-left:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:5em}.shoprow.wrap{flex-wrap:wrap}.shoprow.wrap>.stop{flex:0 1 auto;min-width:0}.hrow.hshop>span.mute{display:none}.hrow.hshop{align-items:flex-start}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:.5em;margin:-.2em 0 .5em;flex-wrap:nowrap}.hrow>span{white-space:nowrap;flex:1 1 auto}.topbar.up{flex:0 0 auto;margin:0!important;overflow:visible;align-items:center}
 .btn.sq.dealxb{width:calc(var(--rh)*1.2);height:calc(var(--rh)*1.2);font-size:1.35em;font-weight:700;flex:0 0 auto;margin-left:.4em}
 .btn.sq#hamb{overflow:visible;min-width:0;width:calc(var(--rh)*.8);font-size:1.5em;font-weight:900;line-height:1;padding:0}
@@ -159,7 +159,7 @@ html.bigb{--rh:calc(var(--fs)*2.4)}html.bigb .seg{gap:.6em}html.bigb .card{margi
 .sw i{display:inline-block;width:var(--rh);height:var(--rh);border-radius:.7em;border:2px solid var(--card);outline:1px solid var(--line);cursor:pointer;margin-right:.3em}
 @keyframes pu{50%{box-shadow:0 0 0 .4em var(--grn)}}
 .pulse{animation:pu 1.4s 1}
-#toast{position:fixed;left:50%;bottom:calc(1.5em + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5em 1em;border-radius:.7em;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90;width:max-content;max-width:min(90vw,26em);box-sizing:border-box;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(1.5em + var(--kb,0px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5em 1em;border-radius:.7em;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90;width:max-content;max-width:min(90vw,26em);box-sizing:border-box;text-align:center}
 #toast.show{opacity:1}
 #toast.err{pointer-events:auto;cursor:pointer;padding-right:2.4em}#toast.err::after{content:'✕';position:absolute;right:.8em;top:50%;transform:translateY(-50%);opacity:.85}
 a{color:var(--lnk)}
@@ -2105,7 +2105,7 @@ if(g.v==='settings'){view='settings';sub=g.sub||'main'}else if(g.v)view=g.v;if(g
 function menuHtml(){var m=S.set.mode;return'<div class="menu '+(m==='minimal'?'min':m==='gross'?'big':'')+'"><input class="field" id="msq" placeholder="🔎 '+t('Was suchst du?')+'" autocomplete="off" style="width:100%;margin-bottom:.3em"><div id="msres"></div>'+menuGroups()+'<div class="msep"></div><button data-a="more" class="mmore" aria-expanded="'+(more?'true':'false')+'"><span>'+(more?'▾':'▸')+'</span><span class="ml">'+t('Im Bau')+'</span></button>'+(more?MORE.map(navBtn).join(''):'')+'</div>'}
 function menuGroups(){var vis=NAV.filter(function(n){return !(n[0]==='deals'&&S.set.dm==='off')&&!(n[0]==='favs'&&!on('fav'))}),by={},used={};vis.forEach(function(n){by[n[0]]=n});
  var h=MGRP.map(function(g,gi){var it=g[1].map(function(id){used[id]=1;return by[id]}).filter(Boolean);if(gi===MGRP.length-1)vis.forEach(function(n){if(!used[n[0]])it.push(n)});if(!it.length)return'';return(g[0]?'<div class="mgh">'+t(g[0])+'</div>':'<div class="msep"></div>')+it.map(navBtn).join('')}).join('');return h}
-function head(){return'<header><div class="ttl"><div class="brand">sEBU</div><span class="sub">'+t('smarter EinkaufsBerater')+'</span></div>'+(S.shop?cardBtn()+parkBtn()+'<button class="btn stop" data-a="shopend" aria-label="'+t('Einkauf beenden')+'">⏹ '+esc(S.shop.store)+'</button>':'')+'</header>'+(S.set.testBan!==false?'<div class="tph"><button class="tbadge" data-a="nav" data-v="test">'+t('Testphase')+'</button></div>':'')+'<div class="hrow"><span class="mute"></span>'+greetHtml()+'<div style="position:relative"><button class="btn sq" data-a="menu" id="hamb" aria-label="'+t('Menü')+'">⋮</button>'+(menu?menuHtml():'')+'</div></div>'}
+function head(){return'<header><div class="ttl"><div class="brand">sEBU</div><span class="sub">'+t('smarter EinkaufsBerater')+'</span></div>'+(S.shop?cardBtn()+parkBtn()+'<button class="btn stop" data-a="shopend" aria-label="'+t('Einkauf beenden')+'">⏹ '+esc(S.shop.store)+'</button>':'')+'</header>'+'<div class="hrow"><span class="mute">'+(S.set.testBan!==false?'<button class="tbadge" data-a="nav" data-v="test">'+t('Testphase')+'</button>':'')+'</span>'+greetHtml()+'<div style="position:relative"><button class="btn sq" data-a="menu" id="hamb" aria-label="'+t('Menü')+'">⋮</button>'+(menu?menuHtml():'')+'</div></div>'}
 /* 4 Knöpfe neben «Hallo …», wenn Platz; sonst bleiben sie in eigener Zeile */
 /* Untertitel bei grosser Schrift etwas kleiner, damit «sEBU» und Untertitel auf eine Zeile passen */
 function subFit(){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.querySelector('.brand');if(!sb||!br)return;sb.style.fontSize='';
@@ -2113,7 +2113,7 @@ function subFit(){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.que
  for(var f=.85;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!low())return}sb.style.fontSize=''}
 /* Während des Einkaufs: passen 💳 🅿️ ⏹ nicht neben den Titel (grosse Schrift), kommen sie in die Zeile darunter, ⋮ rechts daneben */
 function shopFit(hr){var hd=$('header');if(!S.shop||!hd||!hr)return false;var bs=[].slice.call(hd.children).filter(function(e){return!e.classList.contains('ttl')});if(!bs.length||hd.scrollWidth<=hd.clientWidth+1)return false;
- var row=document.createElement('div');row.className='shoprow';bs.forEach(function(b){row.appendChild(b)});hr.insertBefore(row,hr.lastElementChild);hr.classList.add('hshop');subFit();return true}
+ var row=document.createElement('div');row.className='shoprow';bs.forEach(function(b){row.appendChild(b)});hr.insertBefore(row,hr.lastElementChild);hr.classList.add('hshop');if(row.scrollWidth>row.clientWidth+1)row.classList.add('wrap');subFit();return true}
 /* Beschriftungen in Kacheln (🎤 Sprechen, 📋 Rezept …) verkleinern, bis sie ganz sichtbar sind */
 function tileFit(){[].forEach.call(document.querySelectorAll('#setmore,[data-a=sub]'),function(sm){sm.style.fontSize='';for(var g=.95;g>=.6&&sm.scrollWidth>sm.clientWidth+1;g-=.05)sm.style.fontSize=g.toFixed(2)+'em'});
  var ts=[].slice.call(document.querySelectorAll('.addw:not(.open) .addbtns .btn,.addw:not(.open) .nmph'));if(!ts.length)return;
@@ -2137,8 +2137,8 @@ function barUp(){var tb=$('.topbar'),hr=$('.hrow');if(!hr)return;if(shopFit(hr))
 function hambUp(hr){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.querySelector('.brand'),hw=hr.lastElementChild;if(!sb||!br||!hw||!hw.querySelector('#hamb'))return;
  var mid=function(e){return e.offsetTop+e.offsetHeight/2},line1=function(e){var m=mid(e);return m>br.offsetTop&&m<br.offsetTop+br.offsetHeight};
  tt.classList.add('hup');tt.appendChild(hw);hw.classList.add('hupb');
- for(var f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(line1(sb)&&line1(hw)){hr.classList.add('hgone');return}}
- for(f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!line1(sb)&&Math.abs(mid(hw)-mid(sb))<sb.offsetHeight){hr.classList.add('hgone');return}}sb.style.fontSize='';
+ for(var f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(line1(sb)&&line1(hw)){if(!hr.querySelector('.tbadge'))hr.classList.add('hgone');return}}
+ for(f=.95;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!line1(sb)&&Math.abs(mid(hw)-mid(sb))<sb.offsetHeight){if(!hr.querySelector('.tbadge'))hr.classList.add('hgone');return}}sb.style.fontSize='';
  tt.classList.remove('hup');hw.classList.remove('hupb');hr.appendChild(hw);subFit()}
 function hlTour(keep){if(!tour)return;var s=tour.steps[tour.i];if(!s)return;var e=tourEl(s.sel);if(e){e.classList.add('hl');if(!keep&&e.scrollIntoView){e.scrollIntoView({block:'start'});window.scrollBy(0,-60)}}menuTop();tourPos(e)}
 /* Erklärfeld unter das leuchtende Feld setzen (passt es nicht, darüber; sonst unten mit Scrollen) */
