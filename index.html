@@ -2146,8 +2146,8 @@ function hambUp(hr){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.q
 /* «Testphase»: rutscht der Untertitel unter «sEBU» (kein Platz daneben), steht das Schild rechts neben «sEBU» statt in der Zeile darunter */
 function badgeUp(){var bd=$('.tbadge'),tt=$('.ttl'),hr=$('.hrow');if(!bd||!tt||!hr)return;var br=tt.querySelector('.brand'),sb=tt.querySelector('.sub'),sp=bd.parentNode;if(!br||!sb||sp===tt)return;
  if(!(sb.offsetTop>br.offsetTop+br.offsetHeight/2))return;
- var ov=tt.scrollWidth-tt.clientWidth;tt.insertBefore(bd,sb);var m=bd.offsetTop+bd.offsetHeight/2;
- if(!(m>br.offsetTop&&m<br.offsetTop+br.offsetHeight)||tt.scrollWidth-tt.clientWidth>Math.max(ov,1)){sp.appendChild(bd);return}
+ tt.insertBefore(bd,sb);var B=bd.getBoundingClientRect(),R=br.getBoundingClientRect(),T=tt.getBoundingClientRect(),m=(B.top+B.bottom)/2;
+ if(!(m>R.top&&m<R.bottom)||B.right>T.right+1||B.left<T.left-1){sp.appendChild(bd);return}
  bd.classList.add('tup');if(!hr.querySelector('#hamb')&&!hr.querySelector('.shoprow')&&!hr.querySelector('.topbar'))hr.classList.add('hgone')}
 function hlTour(keep){if(!tour)return;var s=tour.steps[tour.i];if(!s)return;var e=tourEl(s.sel);if(e){e.classList.add('hl');if(!keep&&e.scrollIntoView){e.scrollIntoView({block:'start'});window.scrollBy(0,-60)}}menuTop();tourPos(e)}
 /* Erklärfeld unter das leuchtende Feld setzen (passt es nicht, darüber; sonst unten mit Scrollen) */
