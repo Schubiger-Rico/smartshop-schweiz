@@ -825,7 +825,7 @@ function catsLine(){var o={};S.items.forEach(function(i){var c=i.cat&&cat(i.cat)
 function banner(){
  if(pick)return'<div class="ban" id="pickban"><span>'+t(pick.length>2?'Welcher Laden? Mehrere sind fast gleich nah.':'Welcher Laden? Zwei sind fast gleich nah.')+'<br><span class="small mute">'+t('Ich merke mir deine Wahl.')+'</span></span><div class="seg">'+pick.map(function(x,i){var n=itemsAt(x);return'<button class="btn pri" data-a="pick" data-v="'+i+'"><span>'+esc(x.name)+' ·\u00a0'+dTxt(x.d)+(n?' <small>('+(n===1?t('1 Produkt'):t('{0} Produkte',n))+')</small>':'')+'</span></button>'}).join('')+'<button class="btn" data-a="storepick">'+t('Anderer …')+'</button><button class="btn" data-a="pickno">'+t('Keiner')+'</button></div></div>';
  if(pend)return'<div class="ban"><span>'+t('Du scheinst bei {0} zu sein ({1}).','<b>'+esc(pend.name)+'</b>',dTxt(pend.d))+'</span><div class="seg"><button class="btn pri" data-a="yes">'+t('Ja')+'</button><button class="btn" data-a="no">'+t('Nein')+'</button></div></div>';
- if(cur)return'<div class="ban"><span>📍 <b>'+esc(cur.name)+'</b>'+(cur.d!=null?' · '+dTxt(cur.d):'')+'</span><button class="btn sq" data-a="no" aria-label="'+t('Filiale verwerfen')+'">✕</button></div>'
+ if(cur)return(S.shop?'':'<div class="ban"><span>📍 <b>'+esc(cur.name)+'</b>'+(cur.d!=null?' · '+dTxt(cur.d):'')+'</span><button class="btn sq" data-a="no" aria-label="'+t('Filiale verwerfen')+'">✕</button></div>')
   +(S.set.cats&&S.items.length?'<div class="ban"><span class="small">'+esc(catsLine())+'</span></div>':'');
  if(nearOff.length&&!S.shop)return'<div class="ban" id="nearban"><span>🏪 '+t('In der Nähe – bist du in einem dieser Läden?')+'</span><div class="seg">'+nearOff.map(nearBtn).join('')+'<button class="btn" data-a="storepick">'+t('Anderer …')+'</button><button class="btn sq" data-a="nearno" aria-label="'+t('Nicht anbieten')+'">✕</button></div></div>';
  return''}
@@ -1060,9 +1060,10 @@ var remOpen=true,remHid=false;
 function remOf(i){var r=i.rem||S.set.rem||{};return r}
 function otherItems(){var st=S.shop;return S.items.filter(function(i){if(!hasShop(i))return false;if(st){var k=shopNames(i);return k.indexOf(st.store)<0&&k.indexOf(st.chain)<0}return !curMatch(i)})}
 function remList(){return otherItems().filter(function(i){var r=remOf(i);return r.always||(r.open&&remOpen&&!remHid)||(r.start&&S.shop&&!S.shop.remSeen)})}
+var remDet=false;
 function remBanner(){var l=remList();if(!l.length)return'';
  var fix=l.every(function(i){return remOf(i).always}),n=shopNames(l[0])[0];
- return'<div class="ban remban" style="flex-wrap:wrap;align-items:flex-start"><span style="flex:1 1 0;min-width:0">🏪 '+t('Für andere Läden noch')+': <b>'+esc(itemsTxt(l))+'</b></span>'+(fix?'':'<button class="btn sq dealxb" data-a="remx" aria-label="'+t('Erinnerung ausblenden')+'">✕</button>')+'<div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.4em">'+mapBtn(n)+'<button class="btn" data-a="remoff">🔕 '+t('Nicht mehr erinnern')+'</button></div></div>'}
+ return'<div class="ban remban" style="flex-wrap:wrap;align-items:flex-start"><button class="remtog" data-a="remdet" aria-expanded="'+(remDet?'true':'false')+'" style="flex:1 1 0;min-width:0;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer">🏪 '+t('Für andere Läden noch')+': <b>'+esc(itemsTxt(l))+'</b> <span class="mute">'+(remDet?'▾':'▸')+'</span></button>'+(fix?'':'<button class="btn sq dealxb" data-a="remx" aria-label="'+t('Erinnerung ausblenden')+'">✕</button>')+(remDet?'<div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.4em">'+mapBtn(n)+'<button class="btn" data-a="remoff">🔕 '+t('Nicht mehr erinnern')+'</button></div>':'')+'</div>'}
 function remRows(r,pre){return REMK.map(function(k){return'<div class="row" style="flex-wrap:nowrap"><span style="flex:1">'+k[1]+' '+t(k[2])+'</span><input type="checkbox" data-'+pre+'="'+k[0]+'"'+(r[k[0]]?' checked':'')+' style="width:1.4em;height:1.4em"></div>'}).join('')}
 function remSetBlock(){return'<h3 id="remoth">🏪 '+t('Erinnerung an andere Läden')+'</h3><p class="small mute">'+t('Wann soll dich sEBU an Produkte erinnern, die du einem anderen Laden zugeordnet hast? Mehrere möglich.')+'</p>'+remRows(S.set.rem||{},'remg')
   +rowC(t('Beim Zuordnen eines Ladens fragen'),'remAsk',S.set.remAsk!==false)}
@@ -2244,6 +2245,7 @@ function act(a,el){var D=el.dataset,i,it;
  case'dealsopen':{var dl=S.items.filter(function(i){return watched(i)&&realDeals(i)[0]}).map(function(i){return i.id});sh={t:'deal',ids:dl};break}
  case'dealwatch':{var dw=findItem(D.id);if(dw){dw.fire=!dw.fire;save()}sh=dw?{t:'deal',ids:[dw.id]}:null;break}
  case'remoff':{remList().forEach(function(i){i.rem={open:false,start:false,end:false,always:false}});say(t('Ich erinnere nicht mehr daran. Die Produkte bleiben unter «Geschäfte».'));break}
+ case'remdet':remDet=!remDet;break;
  case'remx':remHid=true;if(S.shop)S.shop.remSeen=true;break;
  case'remok':{var rr={};document.querySelectorAll('[data-remp]').forEach(function(x){rr[x.dataset.remp]=x.checked});if(sh.id==='draft')draft.rem=rr;else{var ri=findItem(sh.id);if(ri)ri.rem=rr}sh=null;break}
  case'remno':S.set.remAsk=false;sh=null;say(t('Ich frage nicht mehr. Wieder einschalten: Einstellungen → Einkaufsliste.'));break;
