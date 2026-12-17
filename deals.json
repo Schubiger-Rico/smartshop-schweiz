@@ -2300,6 +2300,986 @@
    "unit": "ml",
    "from": "2026-12-17",
    "to": "2026-12-24"
+  },
+  {
+   "chain": "Coop",
+   "product": "Primagusto Orangen blond Netz 1,5 kg",
+   "price": 3.95,
+   "normal": 6.75,
+   "qty": 1.5,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Bell Fondue Chinoise Rind, per 100 g",
+   "price": 6.9,
+   "normal": 9.9,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Schweinsnierstücksteaks 4 Stück ca. 640 g, per 100 g",
+   "price": 1.85,
+   "normal": 3.2,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Zweifel Chips Paprika Big Pack XXL 380 g",
+   "price": 4.8,
+   "normal": 8.05,
+   "qty": 380,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Rioja DOCa Reserva Ondarre 2020 6×75 cl",
+   "price": 44.85,
+   "normal": 89.7,
+   "qty": 4.5,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Litschis Fairtrade Netz 500 g",
+   "price": 3.6,
+   "normal": 4.8,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Primagusto Zitrone, pro Stück",
+   "price": 0.95,
+   "normal": 1.2,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Bananen Fairtrade, per kg",
+   "price": 2.6,
+   "normal": 3.2,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Mini-Feigen Türkei 500 g",
+   "price": 4.75,
+   "normal": 5.95,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Primagusto Kartoffeln Celtane IP-Suisse 1,5 kg",
+   "price": 3.4,
+   "normal": 4.95,
+   "qty": 1.5,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Broccoli, per kg",
+   "price": 3.95,
+   "normal": 5.4,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Jungsalat 150 g",
+   "price": 5.95,
+   "normal": 6.95,
+   "qty": 150,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Primagusto Heidelbeeren Schale 200 g",
+   "price": 3.95,
+   "normal": 4.95,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Primagusto Erdnüsse Beutel 750 g",
+   "price": 4.95,
+   "normal": 8.9,
+   "qty": 750,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Betty Bossi Salatbouquet 350 g",
+   "price": 5.5,
+   "normal": 6.5,
+   "qty": 350,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Schweinsfilet im Teig 800 g",
+   "price": 21.9,
+   "normal": 36.5,
+   "qty": 800,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Bell Quick Nüssli Naturafarm ca. 1,1 kg, per kg",
+   "price": 18.5,
+   "normal": 37.0,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Schweinsragout ca. 600 g, per 100 g",
+   "price": 0.8,
+   "normal": 1.65,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturafarm Natura-Veal Kalbssteak, per 100 g",
+   "price": 8.8,
+   "normal": 11.0,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Bell Schweinsbratwurst roh 3×130 g",
+   "price": 5.95,
+   "normal": 8.25,
+   "qty": 390,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Lammfilet 3 Stück ca. 230 g, per 100 g",
+   "price": 4.2,
+   "normal": 5.5,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Bell Beefburger gewürzt 4×125 g",
+   "price": 7.75,
+   "normal": 12.95,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturafarm Hinterschinken 3×160 g",
+   "price": 9.95,
+   "normal": 15.3,
+   "qty": 480,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Bell Landjäger 500 g",
+   "price": 9.95,
+   "normal": 16.9,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Rauchlachs aus Zucht 300 g",
+   "price": 9.9,
+   "normal": 19.85,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Crevetten ASC roh 340 g",
+   "price": 15.95,
+   "normal": 20.05,
+   "qty": 340,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturafarm Cervelas 3×200 g",
+   "price": 5.95,
+   "normal": 8.25,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Citterio Salami Bindone am Stück ca. 430 g, per 100 g",
+   "price": 3.85,
+   "normal": 4.85,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Lachsfilet ohne Haut ASC 2×200 g",
+   "price": 14.95,
+   "normal": 21.0,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Kalbsschulterbraten ca. 740 g, per kg",
+   "price": 16.5,
+   "normal": 28.0,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Emmi Kaltbach Raclette Scheiben 2×300 g",
+   "price": 15.9,
+   "normal": 19.9,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Gerber Fondue L'Original 2×800 g",
+   "price": 19.95,
+   "normal": 29.9,
+   "qty": 1.6,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Emmi Luzerner Rahmkäse ca. 290 g, per 100 g",
+   "price": 2.2,
+   "normal": 2.8,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Le Gruyère mild AOP Keil ca. 800 g, per 100 g",
+   "price": 1.5,
+   "normal": 1.9,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Galbani Mozzarella 3×150 g",
+   "price": 5.95,
+   "normal": 7.5,
+   "qty": 450,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Le Gruyère AOP gerieben 3×130 g",
+   "price": 6.95,
+   "normal": 8.85,
+   "qty": 390,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Bio-Nusskäse ca. 200 g, per 100 g",
+   "price": 3.2,
+   "normal": 3.8,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Die Butter Mödeli 4×250 g",
+   "price": 14.5,
+   "normal": 15.8,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Galbani Mascarpone 3×250 g",
+   "price": 9.95,
+   "normal": 12.45,
+   "qty": 750,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Milchdrink IP-Suisse UHT 1,5 % 12×1 Liter",
+   "price": 16.95,
+   "normal": 19.8,
+   "qty": 12,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Philadelphia Nature 2×200 g",
+   "price": 4.4,
+   "normal": 5.5,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Früchtequark Himbeere 4×125 g",
+   "price": 2.0,
+   "normal": 2.5,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Cornets 4×70 g",
+   "price": 5.75,
+   "normal": 7.2,
+   "qty": 280,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Danone Activia Früchte-Mix 8×115 g",
+   "price": 5.2,
+   "normal": 6.95,
+   "qty": 920,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Madeleines Nature 2×220 g",
+   "price": 4.7,
+   "normal": 5.9,
+   "qty": 440,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Appenzeller Bärli-Biber 10 Stück 750 g",
+   "price": 13.6,
+   "normal": 17.0,
+   "qty": 750,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Leisi Kuchenteig ausgewallt rund 2×230 g (ab 2 Stück)",
+   "price": 4.05,
+   "normal": 5.8,
+   "qty": 460,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Betty Bossi Butter-Mailänderli-Teig 500 g (ab 3 Stück)",
+   "price": 3.05,
+   "normal": 4.6,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Steinofen-Nussbrot 400 g",
+   "price": 3.6,
+   "normal": 4.5,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Andros Blondorangensaft gekühlt 1 Liter (ab 2 Stück)",
+   "price": 4.6,
+   "normal": 5.8,
+   "qty": 1,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Innocent Plus Smoothie Green Antioxidant 300 ml (ab 2 Stück)",
+   "price": 3.4,
+   "normal": 4.3,
+   "qty": 300,
+   "unit": "ml",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Knöpfli 3×500 g",
+   "price": 8.95,
+   "normal": 11.85,
+   "qty": 1.5,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Rana Cappelletti con Prosciutto di Parma 4×250 g",
+   "price": 16.95,
+   "normal": 26.4,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Lasagne Bolognese Rind 900 g",
+   "price": 6.35,
+   "normal": 7.95,
+   "qty": 900,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Rindshamburger tiefgekühlt 30×80 g",
+   "price": 26.95,
+   "normal": 48.55,
+   "qty": 2.4,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Lachsfilets ASC tiefgekühlt 1 kg",
+   "price": 22.8,
+   "normal": 38.0,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Chäschüechli tiefgekühlt 12×70 g (ab 2 Stück)",
+   "price": 5.75,
+   "normal": 8.25,
+   "qty": 840,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Backofen-Frites tiefgekühlt 2 kg",
+   "price": 6.6,
+   "normal": 11.0,
+   "qty": 2,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Himbeeren ungezuckert tiefgekühlt 300 g (ab 2 Stück)",
+   "price": 5.4,
+   "normal": 6.8,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Viennetta Vanille tiefgekühlt 650 ml",
+   "price": 4.85,
+   "normal": 6.95,
+   "qty": 650,
+   "unit": "ml",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Chicco d'Oro Tradition Bohnen oder gemahlen 3×500 g",
+   "price": 25.95,
+   "normal": 38.7,
+   "qty": 1.5,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Starbucks House Blend 10 Kapseln (ab 2 Stück)",
+   "price": 3.3,
+   "normal": 5.5,
+   "qty": 10,
+   "unit": "Stk.",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Twinings Earl Grey Tee 20 Portionen (ab 2 Stück)",
+   "price": 2.5,
+   "normal": 3.15,
+   "qty": 20,
+   "unit": "Stk.",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Roland Zwieback Classic 250 g (ab 3 Stück)",
+   "price": 3.05,
+   "normal": 4.4,
+   "qty": 250,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Bonne Maman Intense Aprikosenkonfitüre 335 g (ab 2 Stück)",
+   "price": 4.2,
+   "normal": 5.3,
+   "qty": 335,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Schweizer Bio-Kristallzucker 10×1 kg",
+   "price": 18.75,
+   "normal": 25.0,
+   "qty": 10,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Dr. Oetker Bourbon-Vanille-Zucker 3×8 g (ab 2 Stück)",
+   "price": 2.35,
+   "normal": 2.95,
+   "qty": 24,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Mandeln gemahlen 200 g (ab 2 Stück)",
+   "price": 2.4,
+   "normal": 3.6,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Minor Original Gigapack 45×22 g",
+   "price": 19.95,
+   "normal": 43.05,
+   "qty": 990,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Lindt Tafelschokolade Milch-Nuss 5×100 g (ab 3 Stück)",
+   "price": 11.2,
+   "normal": 16.0,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Kambly Butterfly 3×100 g (ab 3 Stück)",
+   "price": 9.9,
+   "normal": 13.2,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Rapsöl IP-Suisse 1 Liter (ab 2 Stück)",
+   "price": 3.95,
+   "normal": 4.95,
+   "qty": 1,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "San Giuliano Olivenöl extra vergine 1 Liter",
+   "price": 12.65,
+   "normal": 18.95,
+   "qty": 1,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Lacroix Kalbsfond 400 ml (ab 2 Stück)",
+   "price": 4.75,
+   "normal": 5.95,
+   "qty": 400,
+   "unit": "ml",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Chirat Maiskölbchen 125 g (ab 2 Stück)",
+   "price": 3.95,
+   "normal": 4.95,
+   "qty": 125,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Ananas Rainforest Alliance 4 Scheiben 140 g (ab 2 Stück)",
+   "price": 1.2,
+   "normal": 1.5,
+   "qty": 140,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Thai Kitchen Kokosnussmilch 6×250 ml",
+   "price": 10.95,
+   "normal": 16.8,
+   "qty": 1.5,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Mutti Tomatenpolpa 3×400 g",
+   "price": 4.65,
+   "normal": 5.85,
+   "qty": 1.2,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Tom's Best Jasminreis Fairtrade 1 kg (ab 2 Stück)",
+   "price": 3.15,
+   "normal": 3.95,
+   "qty": 1,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Knorr Stocki 3×3 Portionen 330 g (ab 2 Stück)",
+   "price": 4.75,
+   "normal": 5.95,
+   "qty": 330,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Buitoni Pizza La Classica Due Formaggi 2 Stück 640 g (ab 2 Stück)",
+   "price": 4.75,
+   "normal": 7.95,
+   "qty": 640,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Feinkristallzucker IP-Suisse 10×1 kg",
+   "price": 10.8,
+   "normal": 18.0,
+   "qty": 10,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Bier Gran Alpin Senza alkoholfrei 6×33 cl (ab 2 Stück)",
+   "price": 7.45,
+   "normal": 9.95,
+   "qty": 1.98,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Cailler dunkle Schokoladentropfen 200 g (ab 2 Stück)",
+   "price": 5.1,
+   "normal": 6.4,
+   "qty": 200,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Zweifel Chips Nature Big Pack XXL 380 g",
+   "price": 4.8,
+   "normal": 8.05,
+   "qty": 380,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Nestea Lemon oder Peach 6×1,5 Liter (ab 2 Stück)",
+   "price": 7.05,
+   "normal": 11.95,
+   "qty": 9,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Granini Orangensaft oder Fruchtcocktail 6×1 Liter (ab 2 Stück)",
+   "price": 12.95,
+   "normal": 22.2,
+   "qty": 6,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Superbock Bier 24×33 cl",
+   "price": 17.95,
+   "normal": 31.8,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Poulet-Délice tiefgekühlt 1,5 kg",
+   "price": 14.95,
+   "normal": 21.75,
+   "qty": 1.5,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Steinpilze getrocknet 3×25 g",
+   "price": 9.2,
+   "normal": 13.8,
+   "qty": 75,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop gehackte Tomaten 12×400 g",
+   "price": 10.8,
+   "normal": 18.0,
+   "qty": 4.8,
+   "unit": "kg",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Karl's Sauce Andalouse 300 ml (ab 2 Stück)",
+   "price": 1.85,
+   "normal": 2.8,
+   "qty": 300,
+   "unit": "ml",
+   "from": "2026-12-17",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Baumnusshälften 100 g (ab 2 Stück, nur 17.12.)",
+   "price": 2.45,
+   "normal": 3.5,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-17",
+   "to": "2026-12-17"
+  },
+  {
+   "chain": "Coop",
+   "product": "Valais AOC Johannisberg Fleur du Rhône 2024 75 cl (18.–19.12.)",
+   "price": 9.55,
+   "normal": 11.95,
+   "qty": 750,
+   "unit": "ml",
+   "from": "2026-12-18",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coca-Cola Classic Dosen 24×33 cl (nur 19.12.)",
+   "price": 13.0,
+   "normal": 26.0,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-19",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Coop",
+   "product": "Coop Angus Rindsentrecôte Uruguay 2 Stück ca. 420 g, per 100 g (nur 19.12.)",
+   "price": 3.5,
+   "normal": 5.95,
+   "qty": 100,
+   "unit": "g",
+   "from": "2026-12-19",
+   "to": "2026-12-19"
+  },
+  {
+   "chain": "Coop",
+   "product": "Barilla Spaghetti Nr. 5 500 g (ab 2 Stück, nur 21.12.)",
+   "price": 1.25,
+   "normal": 2.5,
+   "qty": 500,
+   "unit": "g",
+   "from": "2026-12-21",
+   "to": "2026-12-21"
+  },
+  {
+   "chain": "Coop",
+   "product": "Naturaplan Bio-Prosecco DOCG Superiore Raphael Dal Bo 6×75 cl (nur 22.12.)",
+   "price": 50.85,
+   "normal": 101.7,
+   "qty": 4.5,
+   "unit": "lt",
+   "from": "2026-12-22",
+   "to": "2026-12-22"
   }
  ]
 }
