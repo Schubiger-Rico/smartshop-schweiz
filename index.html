@@ -2115,7 +2115,10 @@ function subFit(){var tt=$('.ttl'),sb=tt&&tt.querySelector('.sub'),br=tt&&tt.que
  var low=function(){return sb.offsetTop>br.offsetTop+br.offsetHeight/2};if(!low())return;
  for(var f=.85;f>=.6;f-=.05){sb.style.fontSize=f.toFixed(2)+'em';if(!low())return}sb.style.fontSize=''}
 /* Während des Einkaufs: passen 💳 🅿️ ⏹ nicht neben den Titel (grosse Schrift), kommen sie in die Zeile darunter, ⋮ rechts daneben */
-function shopFit(hr){var hd=$('header');if(!S.shop||!hd||!hr)return false;var bs=[].slice.call(hd.children).filter(function(e){return!e.classList.contains('ttl')});if(!bs.length||hd.scrollWidth<=hd.clientWidth+1)return false;
+function shopFit(hr){var hd=$('header');if(!S.shop||!hd||!hr)return false;var bs=[].slice.call(hd.children).filter(function(e){return!e.classList.contains('ttl')});if(!bs.length)return false;
+ /* Quetscht der Platz neben den Knöpfen den Untertitel (bricht er mitten im Titel um), gilt das auch als «passt nicht» – nicht nur ein Überlaufen der Kopfzeile */
+ var sb=hd.querySelector('.sub'),wr=false;if(sb){var rg=document.createRange();rg.selectNodeContents(sb);var tp={};[].forEach.call(rg.getClientRects(),function(q){tp[Math.round(q.top)]=1});wr=Object.keys(tp).length>1}
+ if(hd.scrollWidth<=hd.clientWidth+1&&!wr)return false;
  var row=document.createElement('div');row.className='shoprow';bs.forEach(function(b){row.appendChild(b)});hr.insertBefore(row,hr.lastElementChild);hr.classList.add('hshop');if(row.scrollWidth>row.clientWidth+1)row.classList.add('wrap');subFit();return true}
 /* Beschriftungen in Kacheln (🎤 Sprechen, 📋 Rezept …) verkleinern, bis sie ganz sichtbar sind */
 function tileFit(){[].forEach.call(document.querySelectorAll('#setmore,[data-a=sub]'),function(sm){sm.style.fontSize='';for(var g=.95;g>=.6&&sm.scrollWidth>sm.clientWidth+1;g-=.05)sm.style.fontSize=g.toFixed(2)+'em'});
