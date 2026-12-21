@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "deals": [
   {
    "chain": "Otto's",
@@ -3280,6 +3280,416 @@
    "unit": "lt",
    "from": "2026-12-22",
    "to": "2026-12-22"
+  },
+  {
+   "chain": "Otto's",
+   "product": "San Pellegrino Mineralwasser mit Kohlensäure 24×50 cl",
+   "price": 10.95,
+   "normal": 24,
+   "qty": 12,
+   "unit": "lt",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "San Pellegrino Limonata, Aranciata oder Chinotto 24×33 cl",
+   "price": 15.95,
+   "normal": 23,
+   "qty": 7.92,
+   "unit": "lt",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Birra Moretti Bier 24×50 cl",
+   "price": 29.95,
+   "normal": 52.8,
+   "qty": 12,
+   "unit": "lt",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Toffifee 5×125 g (4+1 gratis)",
+   "price": 7.95,
+   "normal": 10,
+   "qty": 625,
+   "unit": "g",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Barilla Spaghetti, Penne Rigate oder Fusilli 2×1 kg",
+   "price": 4.95,
+   "normal": 9.9,
+   "qty": 2,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Mastro Lorenzo Kaffeebohnen Crema, Classico oder Intenso 2×1 kg",
+   "price": 27.95,
+   "normal": 37.8,
+   "qty": 2,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hugo Boss Bottled Homme EdT 100 ml",
+   "price": 49.9,
+   "normal": 129,
+   "qty": 100,
+   "unit": "ml",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Elmex Zahnpasta 2×75 ml",
+   "price": 6.75,
+   "normal": 9.8,
+   "qty": 150,
+   "unit": "ml",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Elmex Zahnbürsten Duo-Pack",
+   "price": 4.95,
+   "normal": 7.4,
+   "qty": 2,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Elmex Mundspülung 2×400 ml",
+   "price": 8.95,
+   "normal": 13,
+   "qty": 800,
+   "unit": "ml",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Plenty Haushaltspapier 16 Rollen",
+   "price": 14.95,
+   "normal": 29,
+   "qty": 16,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Swiffer Dry Wischtücher Nachfüllpack 90 Stück",
+   "price": 12.95,
+   "normal": 32.5,
+   "qty": 90,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Swiffer Bodenwischtücher Wet Citrus Nachfüllpack 48 Stück",
+   "price": 12.95,
+   "normal": 28.5,
+   "qty": 48,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Swiffer Staubmagnet 23 Stück",
+   "price": 12.95,
+   "normal": 19.1,
+   "qty": 23,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Boxspringbett Porto 120×200 cm",
+   "price": 599,
+   "normal": 999,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Boxspringbett Porto 140×200 cm",
+   "price": 639,
+   "normal": 1079,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Persil Power Caps 74 WG",
+   "price": 19.95,
+   "normal": 48.2,
+   "qty": 74,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Persil Gel 100 WG",
+   "price": 24.95,
+   "normal": 59.8,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Persil Universal Pulver 90 WG",
+   "price": 24.95,
+   "normal": 57.35,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Jersey-Fixleintuch 90/100×200 cm",
+   "price": 9.95,
+   "normal": 19.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Jersey-Fixleintuch 140/160×200 cm",
+   "price": 14.95,
+   "normal": 29.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Jersey-Fixleintuch 180/200×200 cm",
+   "price": 19.95,
+   "normal": 39.9,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Sassa Soft-BH",
+   "price": 22.95,
+   "normal": 59,
+   "qty": 1,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Rohner Thermo-Leggings 2 Paar",
+   "price": 14.95,
+   "normal": 22.9,
+   "qty": 2,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Thomy Mayonnaise 620 ml",
+   "price": 4.95,
+   "normal": 6.5,
+   "qty": 620,
+   "unit": "ml",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Thomy Cocktail- oder Burgersauce 620 ml",
+   "price": 5.95,
+   "normal": 9.3,
+   "qty": 620,
+   "unit": "ml",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Mutti Tomaten Passata, Polpa 2×700 g",
+   "price": 3.95,
+   "normal": 5.4,
+   "qty": 1.4,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Mutti Tomaten Polpa 3×400 g",
+   "price": 3.95,
+   "normal": 5.3,
+   "qty": 1.2,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Mutti Pizza Sauce aromatizzata 400 g",
+   "price": 1.95,
+   "normal": 2.6,
+   "qty": 400,
+   "unit": "g",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Ben's Original Langkornreis 10 Min. 2,5 kg",
+   "price": 8.5,
+   "normal": 16.25,
+   "qty": 2.5,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Kägi Fret Classic oder Kokosnuss 24×25 g",
+   "price": 12.95,
+   "normal": 21.95,
+   "qty": 600,
+   "unit": "g",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Maggi Würze 800 ml",
+   "price": 6.9,
+   "normal": 10.5,
+   "qty": 800,
+   "unit": "ml",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Prima Salzstangen mit Erdnussfüllung 3×100 g",
+   "price": 2.5,
+   "normal": 4.05,
+   "qty": 300,
+   "unit": "g",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "L'OR Kaffeekapseln Lungo Profondo, Espresso Colombia oder Supremo 50 Stk.",
+   "price": 15.95,
+   "normal": 22.95,
+   "qty": 50,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Tassimo Milka, Jacobs Latte Macchiato Classico oder Caramel 8 Kapseln",
+   "price": 5.95,
+   "normal": 7.95,
+   "qty": 8,
+   "unit": "Stk.",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Lipton Eistee Peach, Lemon, Mango & Passionfruit oder Raspberry 24×50 cl",
+   "price": 17.95,
+   "normal": 28.8,
+   "qty": 12,
+   "unit": "lt",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Capri-Sun Monster Alarm, Multivitamin oder Zero 10×20 cl",
+   "price": 2.95,
+   "normal": 4.95,
+   "qty": 2,
+   "unit": "lt",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Cesar Landragout in Sauce 24×150 g",
+   "price": 19.95,
+   "normal": 31.95,
+   "qty": 3.6,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Felix Gemischte Vielfalt in Gelée 60×85 g",
+   "price": 19.95,
+   "normal": 39.75,
+   "qty": 5.1,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Whiskas 1+ Huhn oder Rind 1,9 kg",
+   "price": 7.45,
+   "normal": 9.9,
+   "qty": 1.9,
+   "unit": "kg",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
+  },
+  {
+   "chain": "Otto's",
+   "product": "Hugo Boss Ma Vie Femme EdP 75 ml",
+   "price": 39.95,
+   "normal": 129.95,
+   "qty": 75,
+   "unit": "ml",
+   "from": "2026-12-21",
+   "to": "2027-01-02"
   }
  ]
 }
