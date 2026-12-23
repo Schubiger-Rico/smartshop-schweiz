@@ -25,7 +25,7 @@ def ctx(b):
     c.route(FB+'/**',handler);c.route(DEF+'/**',defh);pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));return c,pg
 def st(pg):return json.loads(pg.evaluate("localStorage.getItem('sebu.v1')") or '{}')
 def setst(pg,s,url=APP):pg.goto(APP);pg.evaluate("s=>localStorage.setItem('sebu.v1',JSON.stringify(s))",s);pg.goto('about:blank');pg.goto(url);pg.wait_for_timeout(700)
-def names(pg):return sorted(l['name'] for l in st(pg).get('lists',[]))
+def names(pg):return sorted(l['name'] for l in st(pg).get('lists',[]) if not l.get('secret'))
 def wait(pg,cond,ms=12000):
     for _ in range(ms//250):
         if cond():return True
@@ -52,7 +52,7 @@ with sync_playwright() as p:
         'items':[{'id':'e1','name':'Käse','qty':1,'unit':'Stk','list':'Lev'},{'id':'e2','name':'Brot','qty':1,'unit':'Stk','list':'Lcp'}]},APP+link[link.index('#'):])
     ok('Einladung: Listen kommen dazu','Einkaufslisten bleiben' in e.inner_text('.sheet'))
     e.click('.sheet [data-a=joingo]');e.wait_for_timeout(1200)
-    se=st(e);ids={l['id']:l['name'] for l in se['lists']};li={i['name']:i.get('list') for i in se['items']}
+    se=st(e);ids={l['id']:l['name'] for l in se['lists'] if not l.get('secret')};li={i['name']:i.get('list') for i in se['items']}
     ok('Eva: gleiche Listen, eigene dazu, gleich benannte zusammengelegt',sorted(ids.values())==['Aligro','Allgemein','Coop','Party'] and 'Lev' not in ids and ids.get('Lalg')=='Aligro')
     ok('Eva: Produkte in der richtigen Liste',li.get('Käse')=='Lalg' and li.get('Mehl')=='Lalg' and li.get('Brot')=='Lcp' and li.get('Milch') in (None,'L0'))
     ok('Eva: Laden der Liste mitgekommen',[l for l in se['lists'] if l['id']=='Lalg'][0].get('store')=='Aligro Bern')
@@ -83,7 +83,7 @@ with sync_playwright() as p:
           'ls':{'Lev1':{'name':'<img src=x onerror="window.__x=1">'},'"><b>':{'name':'kaputt'},'Lok':{'name':'A'*200,'store':5},'Lzz':'text'}}
     store['evilevilevil.json']=json.dumps(evil)
     cx,x=ctx(b);setst(x,{'ob':{'done':True,'name':'Ich'},'set':{'greet':'off','news':False,'fbUrl':FB},'share':{'code':'evilevilevil','t':1,'dev':'ich'},'items':[]})
-    x.wait_for_timeout(1500);sx=st(x);lid=[l['id'] for l in sx.get('lists',[])]
+    x.wait_for_timeout(1500);sx=st(x);lid=[l['id'] for l in sx.get('lists',[]) if not l.get('secret')]
     ok('Präparierte Listen: nur gültige Kennungen',sorted(lid)==['L0','Lev1','Lok'])
     ok('Präparierte Listen: Name gekürzt, Laden nur Text',[l for l in sx['lists'] if l['id']=='Lok'][0]['name']=='A'*60 and 'store' not in [l for l in sx['lists'] if l['id']=='Lok'][0])
     lists(x);x.wait_for_timeout(200)

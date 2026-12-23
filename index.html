@@ -595,7 +595,7 @@ function addItem(name,qty,unit,c,s,why,x){
  if(qty>0){if(rt==='Zu wenig')qty=Math.round(qty*120)/100;else if(rt==='Zu viel')qty=Math.round(qty*80)/100}
  var d=S.items.filter(function(x){return norm(x.name)===norm(name)&&x.unit===unit&&listOf(x)===curL()})[0];
  if(d){d.qty=Math.round((d.qty+qty)*100)/100;say(t('Zusammengeführt: {0} ({1})',d.name,fmt(d)));return d}
- S.learn.cnt=S.learn.cnt||{};S.learn.cnt[norm(name)]=(S.learn.cnt[norm(name)]||0)+1;
+ S.learn.cnt=S.learn.cnt||{};if(curL()!==SEC)S.learn.cnt[norm(name)]=(S.learn.cnt[norm(name)]||0)+1;
  if(!c){var det=detect(name);if(det){c=det.cat;s=det.sub;why=det.why}}
  var it={id:uid(),name:name,qty:qty,unit:unit,fire:S.set.dm==='auto',cat:c||null,sub:s||null,why:why||''};if(curL()!=='L0')it.list=curL();if(x){if(x.stores&&x.stores.length)it.stores=x.stores.slice();if(x.type)it.type=x.type;if(x.text)it.stext=x.text}S.items.push(it);return it}
 function autoFav(i){var f=S.favs.filter(function(x){return norm(x.name)===norm(i.name)})[0];
@@ -604,7 +604,7 @@ function autoFav(i){var f=S.favs.filter(function(x){return norm(x.name)===norm(i
  var n=S.hist.filter(function(h){return norm(h.name)===norm(i.name)}).length;
  if(n>=+S.set.favAfter)S.favs.push({id:uid(),name:i.name,qty:i.qty,unit:i.unit,cat:i.cat,sub:i.sub})}
 function checkItem(id){var i=findItem(id);if(!i)return;
- S.items=S.items.filter(function(x){return x.id!==id});
+ S.items=S.items.filter(function(x){return x.id!==id});if(isSec(i))return;
  S.recent=S.recent.filter(function(x){return norm(x.name)!==norm(i.name)});
  S.recent.unshift({id:uid(),name:i.name,qty:i.qty,unit:i.unit,cat:i.cat,sub:i.sub,stores:i.stores,type:i.type,stext:i.stext});S.recent=S.recent.slice(0,200);
  S.hist.unshift({id:uid(),name:i.name,qty:i.qty,unit:i.unit,date:new Date().toISOString(),price:null,store:cur?cur.name:(S.shop?S.shop.store:null),deal:!!i.fire,cat:i.cat,sub:i.sub,ev:S.cev});
@@ -621,19 +621,19 @@ function shopEnd(quiet){var s=S.shop;if(!s)return;S.shop=null;if(listAutoOn){lis
    s.seq.forEach(function(c,i){var r=i/(s.seq.length-1),e=o[c]||[0,0];o[c]=[e[0]+r,e[1]+1]});S.learn.order[k]=o});
   if(!quiet)say(t('Reihenfolge für {0} gelernt.',s.store))}
  else if(!quiet)say(t('Einkauf beendet.'));
- if(!quiet){var op=openElse(s).filter(function(i){return remOf(i).end});endHint=op.length?{n:op.map(function(i){return i.id})}:null;urgEnd=S.items.some(function(i){return i.urg});remNextShow=S.items.some(function(i){return i.remNext})}}
+ if(!quiet){var op=openElse(s).filter(function(i){return remOf(i).end});endHint=op.length?{n:op.map(function(i){return i.id})}:null;urgEnd=pub().some(function(i){return i.urg});remNextShow=pub().some(function(i){return i.remNext})}}
 function shopNames(i){var k=(i.stores||[]).slice();if(i.stext)k.push(i.stext);return k}
-function openElse(s){return S.items.filter(function(i){if(!hasShop(i))return false;var k=shopNames(i);return k.length&&k.indexOf(s.store)<0&&k.indexOf(s.chain)<0})}
-function todayItems(){return S.items.filter(function(i){return i.today===ld()&&hasShop(i)})}
+function openElse(s){return pub().filter(function(i){if(!hasShop(i))return false;var k=shopNames(i);return k.length&&k.indexOf(s.store)<0&&k.indexOf(s.chain)<0})}
+function todayItems(){return pub().filter(function(i){return i.today===ld()&&hasShop(i)})}
 function hintOf(n){var m=S.mine.filter(function(x){return x.name===n})[0];return m&&m.hint?m.hint:''}
 function itemsTxt(l){return l.map(function(i){return i.name+' ('+shopNames(i).join(', ')+')'}).join(', ')}
 function openBanner(){var rnb=remNextBanner();if(rnb)return rnb+openBannerU();return openBannerU()}
-function openBannerU(){var l=[],u=urgEnd&&S.items.filter(function(i){return i.urg});if(u&&!u.length)urgEnd=false;
+function openBannerU(){var l=[],u=urgEnd&&pub().filter(function(i){return i.urg});if(u&&!u.length)urgEnd=false;
  var uh=u&&u.length?'<div class="ban" style="display:block;border:2px solid var(--red)"><div style="font-size:1.15em"><b>❗ '+t('Dringend noch offen')+': '+esc(u.map(function(i){return i.name}).join(', '))+'</b></div><div class="seg" style="margin-top:.4em"><button class="btn" data-a="urgok">'+t('Verstanden')+'</button></div></div>':'';
  return uh+openBanner0()}
 function remLbl(){return S.set.remMode==='ios'?t('Erinnerung beim Wegfahren'):t('Nach dem Einkaufen erinnern')}
 var remNextShow=false;
-function remNextBanner(){if(!remNextShow)return'';var l=S.items.filter(function(i){return i.remNext});if(!l.length){remNextShow=false;return''}
+function remNextBanner(){if(!remNextShow)return'';var l=pub().filter(function(i){return i.remNext});if(!l.length){remNextShow=false;return''}
  return'<div class="ban" style="display:block;border:2px solid var(--acc)"><div>🔔 <b>'+t('Erinnerung')+':</b> '+t('noch holen')+': <b>'+esc(itemsTxt(l))+'</b></div><div class="seg" style="margin-top:.4em">'+mapBtn(shopNames(l[0])[0])+'<button class="btn pri" data-a="remnextok">'+t('Verstanden')+'</button><button class="btn" data-a="remnextoff">'+t('Nicht mehr erinnern')+'</button></div></div>'}
 function openBanner0(){var l=[];
  if(endHint){l=endHint.n.map(findItem).filter(Boolean);if(!l.length)endHint=null}
@@ -724,7 +724,7 @@ function nearFetch(c){geo.qBusy=1;var la=c.latitude,lo=c.longitude,q='[out:json]
 function declinedNow(c){var o={};Object.keys(declined).forEach(function(k){var p=declined[k];if(p&&p.lat!=null&&c&&dist(c.latitude,c.longitude,p.lat,p.lon)>300)delete declined[k];else o[nk(k)]=1});return o}
 function decl(n){declined[n]=geo.c&&Date.now()-geo.t<120000?{lat:geo.c.latitude,lon:geo.c.longitude}:1}
 function hideNear(){nearOff=[];nearHid=geo.c?{lat:geo.c.latitude,lon:geo.c.longitude}:null}
-function itemsAt(s){var a=nk(s.name),b=s.chain?nk(s.chain):'';return S.items.filter(function(i){var l=(i.stores||[]).slice();if(i.stext)l.push(i.stext);return l.some(function(x){var k=nk(x);return k&&(k===a||k===b)})}).length}
+function itemsAt(s){var a=nk(s.name),b=s.chain?nk(s.chain):'';return pub().filter(function(i){var l=(i.stores||[]).slice();if(i.stext)l.push(i.stext);return l.some(function(x){var k=nk(x);return k&&(k===a||k===b)})}).length}
 /* «Welcher Laden?»: Läden mit Produkten auf der Liste zuerst, dann die oft besuchten, dann die nahen */
 function pickSort(g){var vis=visits();return g.slice().sort(function(a,b){return(itemsAt(b)-itemsAt(a))||((vis[b.name]||0)-(vis[a.name]||0))||a.d-b.d}).slice(0,4)}
 /* Gelernte Wahl: der Laden, der früher gegen alle anderen der Gruppe gewählt wurde */
@@ -809,7 +809,7 @@ function gpsDetect(manual){
  if(S.set.gps==='off')return;
  geoState(function(st){if(st==='granted'||(st==='unknown'&&S.set.geoAsked)){geo.ok=1;if(S.set.gpsLive===false)geo.one=1;geoSync();if(geo.c&&Date.now()-geo.t<10000)geoSoon()}})}
 function typeCheck(c){if(!navigator.onLine)return;
- var act=S.types.filter(function(x){return x.on!==false&&x.id!=='sonst'&&S.items.some(function(i){return i.type===x.id})});if(!act.length){nearT=[];return}
+ var act=S.types.filter(function(x){return x.on!==false&&x.id!=='sonst'&&pub().some(function(i){return i.type===x.id})});if(!act.length){nearT=[];return}
  var r=Math.max(25,rad()),ll=r+','+c.latitude+','+c.longitude,parts=[];
  act.forEach(function(x){if(x.custom){var k=String(x.kw||x.name).replace(/["\\]/g,'');parts.push('nwr["name"~"'+k+'",i](around:'+ll+');')}else{var o=OSMT[x.id];if(o.shop)parts.push('nwr["shop"~"'+o.shop+'"](around:'+ll+');');if(o.amenity)parts.push('nwr["amenity"="'+o.amenity+'"](around:'+ll+');')}});
  var q='[out:json][timeout:15];('+parts.join('')+');out center tags;';
@@ -820,14 +820,14 @@ function typeCheck(c){if(!navigator.onLine)return;
   nearT=Object.keys(res).map(function(k){return res[k]});
   nearT.forEach(function(n){if(!dismissedNow[n.key]&&S.dismiss.indexOf(n.key)<0){dismissedNow[n.key]=1;if(S.set.vib&&navigator.vibrate)navigator.vibrate(120)}});
   var sg=nearT.map(function(n){return n.key}).join('|');if(sg!==typeCheck.sg){typeCheck.sg=sg;if(geoBusy())geo.def=1;else R()}},function(){})}
-function typBanner(){var h='';nearT.forEach(function(n){if(S.dismiss.indexOf(n.key)>-1)return;var c=S.items.filter(function(i){return i.type===n.id}).length,tp=typeOf(n.id);if(!c||!tp)return;
+function typBanner(){var h='';nearT.forEach(function(n){if(S.dismiss.indexOf(n.key)>-1)return;var c=pub().filter(function(i){return i.type===n.id}).length,tp=typeOf(n.id);if(!c||!tp)return;
  h+='<div class="ban"><span>'+tp.icon+' '+t('{0} in der Nähe: {1} zu besorgen',esc(tname(tp)),c===1?t('1 Ding'):t('{0} Dinge',c))+'</span><span class="seg"><button class="btn pri" data-a="typego">'+t('Ansehen')+'</button><button class="btn sq" data-a="typeno" data-k="'+esc(n.key)+'" aria-label="'+t('Schliessen')+'">✕</button></span></div>'});return h}
-function catsLine(){var o={};S.items.forEach(function(i){var c=i.cat&&cat(i.cat);var k=c?cname(c):t('Übrige');o[k]=(o[k]||0)+1});return Object.keys(o).map(function(k){return k+' ('+o[k]+')'}).join(' · ')}
+function catsLine(){var o={};pub().forEach(function(i){var c=i.cat&&cat(i.cat);var k=c?cname(c):t('Übrige');o[k]=(o[k]||0)+1});return Object.keys(o).map(function(k){return k+' ('+o[k]+')'}).join(' · ')}
 function banner(){
  if(pick)return'<div class="ban" id="pickban"><span>'+t(pick.length>2?'Welcher Laden? Mehrere sind fast gleich nah.':'Welcher Laden? Zwei sind fast gleich nah.')+'<br><span class="small mute">'+t('Ich merke mir deine Wahl.')+'</span></span><div class="seg">'+pick.map(function(x,i){var n=itemsAt(x);return'<button class="btn pri" data-a="pick" data-v="'+i+'"><span>'+esc(x.name)+' ·\u00a0'+dTxt(x.d)+(n?' <small>('+(n===1?t('1 Produkt'):t('{0} Produkte',n))+')</small>':'')+'</span></button>'}).join('')+'<button class="btn" data-a="storepick">'+t('Anderer …')+'</button><button class="btn" data-a="pickno">'+t('Keiner')+'</button></div></div>';
  if(pend)return'<div class="ban"><span>'+t('Du scheinst bei {0} zu sein ({1}).','<b>'+esc(pend.name)+'</b>',dTxt(pend.d))+'</span><div class="seg"><button class="btn pri" data-a="yes">'+t('Ja')+'</button><button class="btn" data-a="no">'+t('Nein')+'</button></div></div>';
  if(cur)return(S.shop?'':'<div class="ban"><span>📍 <b>'+esc(cur.name)+'</b>'+(cur.d!=null?' · '+dTxt(cur.d):'')+'</span><button class="btn sq" data-a="no" aria-label="'+t('Filiale verwerfen')+'">✕</button></div>')
-  +(S.set.cats&&S.items.length?'<div class="ban"><span class="small">'+esc(catsLine())+'</span></div>':'');
+  +(S.set.cats&&pub().length?'<div class="ban"><span class="small">'+esc(catsLine())+'</span></div>':'');
  if(nearOff.length&&!S.shop)return'<div class="ban" id="nearban"><span>🏪 '+t('In der Nähe – bist du in einem dieser Läden?')+'</span><div class="seg">'+nearOff.map(nearBtn).join('')+'<button class="btn" data-a="storepick">'+t('Anderer …')+'</button><button class="btn sq" data-a="nearno" aria-label="'+t('Nicht anbieten')+'">✕</button></div></div>';
  return''}
 function quickNav(){var q=S.set.quick;if(!q)return null;return NAV.concat(MORE).filter(function(n){return n[0]===q})[0]||null}
@@ -1059,7 +1059,7 @@ function fsCtl(){return'<div class="seg fsctl" style="align-items:center;flex-wr
 var REMK=[['open','📲','Bei jedem Öffnen der App'],['start','🛒','Vor dem Einkaufen (beim Start)'],['end','⏹','Nach dem Einkaufen (beim Ende)'],['always','📌','Dauernd, bis gekauft']];
 var remOpen=true,remHid=false;
 function remOf(i){var r=i.rem||S.set.rem||{};return r}
-function otherItems(){var st=S.shop;return S.items.filter(function(i){if(!hasShop(i))return false;if(st){var k=shopNames(i);return k.indexOf(st.store)<0&&k.indexOf(st.chain)<0}return !curMatch(i)})}
+function otherItems(){var st=S.shop;return pub().filter(function(i){if(!hasShop(i))return false;if(st){var k=shopNames(i);return k.indexOf(st.store)<0&&k.indexOf(st.chain)<0}return !curMatch(i)})}
 function remList(){return otherItems().filter(function(i){var r=remOf(i);return r.always||(r.open&&remOpen&&!remHid)||(r.start&&S.shop&&!S.shop.remSeen)})}
 var remDet=false;
 function remBanner(){var l=remList();if(!l.length)return'';
@@ -1131,7 +1131,8 @@ var NEWS=[
  ['n56','↕️','Kategorien ohne Ziehen sortieren: Unter «Leichter bedienen» → Koordination gibt es «Pfeile ▲▼ statt Ziehen». Dann verschiebst du Kategorien mit einem Tipp.',[['settings','[data-chk=axArr]','Hier schaltest du die Pfeile ▲▼ ein.',{sub:'easy'}]]],
  ['n57','↩️','Zurück schliesst zuerst das Fenster: Die Zurück-Taste (Android) und das Zurückwischen im Browser schliessen ein offenes Fenster oder Menü und führen dann zur Einkaufsliste – sEBU bleibt offen.'],
  ['n58','🍽️','Rezept umrechnen: Nach «Erkennen» rechnet das Rad «Wie viel mal?» alle Zutaten um – von ½ bis 10-mal, Standard 1.',[['list','.recb','Hier «📋 Rezept». Nach «Erkennen» steht oben das Rad «Wie viel mal?».']]],
- ['n59','🏪','Produkte des Ladens zuoberst: Bist du im Laden oder im Einkauf, stehen die Produkte, die du diesem Laden zugeordnet hast, ganz oben. Abschaltbar unter Einstellungen → Einkaufsliste.',[['settings','[data-chk=shopFirst]','Hier schaltest du es ein oder aus.',{'sub':'liste'}]]]];
+ ['n59','🏪','Produkte des Ladens zuoberst: Bist du im Laden oder im Einkauf, stehen die Produkte, die du diesem Laden zugeordnet hast, ganz oben. Abschaltbar unter Einstellungen → Einkaufsliste.',[['settings','[data-chk=shopFirst]','Hier schaltest du es ein oder aus.',{'sub':'liste'}]]],
+ ['n60','🔒','Geheimliste: Sobald du eine Liste mit jemandem teilst, bekommst du eine eigene, geheime Liste, zum Beispiel für Geschenke. Sie bleibt nur auf deinem Handy, die andere Person sieht sie nie. Du findest sie bei den Einkaufslisten.',[['settings','#lnn','Hier legst du Listen an. Sobald du teilst, steht darüber zusätzlich deine 🔒 Geheimliste: «Wählen» öffnet sie, den Namen kannst du ändern.',{'sub':'lists'}]]]];
 function obBanner(){if(!S.ob.done||tour)return'';
  if(S.ob.tq===0)return'<div class="ban" id="tourban"><span style="flex:1 1 8em;min-width:0">👋 <b>'+t('Neu hier?')+'</b> '+t('Eine kurze Führung zeigt dir, was sEBU alles kann.')+'</span><button class="btn pri" style="flex:none;margin-left:auto" data-a="tourban">'+t('Starten')+'</button><button class="btn sq dealxb" data-a="tourbanx" aria-label="'+t('Ausblenden')+'">✕</button></div>';
  if(S.ob.vq===0&&S.set.view==='simple'&&(S.ob.opens||0)>=3)return'<div class="ban" id="viewban"><span style="flex:1 1 8em;min-width:0">✨ '+t('Möchtest du mehr Funktionen sehen?')+'</span><button class="btn pri" style="flex:none;margin-left:auto" data-a="viewmore">'+t('Mehr zeigen')+'</button><button class="btn" style="flex:none" data-a="viewpick">'+t('Selbst wählen')+'</button><button class="btn sq dealxb" data-a="viewbanx" aria-label="'+t('Ausblenden')+'">✕</button></div>';
@@ -1152,7 +1153,7 @@ function shPhoto(){var i=findItem(sh.id)||{},ph=photoOf(i);return'<h2>📸 '+esc
  +'<div class="seg" style="margin-top:.6em"><label class="btn pri">📸 '+t('Neues Foto')+'<input type="file" accept="image/*" capture="environment" data-chg="photoitem" data-id="'+esc(sh.id)+'" style="display:none"></label>'+(ph?'<button class="btn" data-a="photodel" data-id="'+esc(sh.id)+'">🗑 '+t('Foto entfernen')+'</button>':'')+'<button class="btn" data-a="catpick" data-id="'+esc(sh.id)+'">🗂 '+t('Kategorie ändern')+'</button><button class="btn" data-a="shclose">'+t('Schliessen')+'</button></div>'}
 /* ===== Eigene Läden: Standort nachträglich speichern ===== */
 function knownStore(n){var k=nk(n);return S.mine.some(function(m){return nk(m.name)===k})||allCh().some(function(c){return nk(c)===k})}
-function noLocStores(){var o={};S.items.forEach(function(i){if(i.stext&&!knownStore(i.stext))o[i.stext]=1;(i.stores||[]).forEach(function(x){if(!knownStore(x))o[x]=1})});return Object.keys(o)}
+function noLocStores(){var o={};pub().forEach(function(i){if(i.stext&&!knownStore(i.stext))o[i.stext]=1;(i.stores||[]).forEach(function(x){if(!knownStore(x))o[x]=1})});return Object.keys(o)}
 function locBtn(n){return'<button class="btn" data-a="locsave" data-n="'+esc(n)+'">📍 '+t('Hier bin ich – Standort speichern')+'</button>'}
 function locBanner(){if(S.set.locAsk===false||S.shop)return'';var l=noLocStores().filter(function(n){return !(S.set.noLoc||{})[n]});if(!l.length)return'';var n=l[0];
  return'<div class="ban" style="display:block"><div>📍 '+t('Bist du gerade bei «{0}»? Dann speichere den Standort, und sEBU erkennt den Laden künftig selbst.',esc(n))+'</div><div class="seg" style="margin-top:.4em">'+locBtn(n)+'<button class="btn" data-a="locno" data-n="'+esc(n)+'">'+t('Nicht fragen')+'</button></div></div>'}
@@ -1163,27 +1164,36 @@ function fmtCHF(v){return(+v).toFixed(2)}
 function shPrice(){return'<h2>💰 '+t('Preis?')+'</h2><p class="small mute">'+t('Freiwillig: Was hat «{0}» gekostet?',esc(sh.name))+(sh.store?' ('+esc(sh.store)+')':'')+'</p><div class="seg"><input class="field" id="prc" inputmode="decimal" placeholder="CHF" style="flex:1 1 6em" autocomplete="off"><button class="btn pri" data-a="pricesave">'+t('Speichern')+'</button><button class="btn" data-a="shclose">'+t('Überspringen')+'</button></div>'}
 /* ===== Mehrere Einkaufslisten (Standard «Allgemein» = L0) ===== */
 var listAutoOn=false,listDelId=null;
-function listsSorted(){return(S.lists||[]).slice().sort(function(a,b){return a.id==='L0'?-1:b.id==='L0'?1:abc(a.name,b.name)})}
+function listsSorted(){return(S.lists||[]).slice().sort(function(a,b){return a.id==='L0'?-1:b.id==='L0'?1:a.secret?1:b.secret?-1:abc(a.name,b.name)})}
 function listById(id){return(S.lists||[]).filter(function(l){return l.id===id})[0]}
 function listOf(i){return i&&i.list&&listById(i.list)?i.list:'L0'}
 function curL(){return listById(S.curList)?S.curList:'L0'}
-function lname(l){return l.id==='L0'&&l.name==='Allgemein'?t('Allgemein'):l.name}
+var SEC='LSEC';
+function secList(){return(S.lists||[]).filter(function(l){return l.id===SEC})[0]}
+function isSec(i){return !!i&&i.list===SEC}
+function pub(){return S.items.filter(function(i){return !isSec(i)})}
+/* Geheimliste (NEWS n60): erscheint nach der ersten Verbindung, bleibt nur auf diesem Gerät (nie im Teilen, nie in Letzte/Verlauf/Aktionen) */
+function secEnsure(){var ch=false;if(shareOn()&&!S.secOk){S.secOk=1;ch=true}
+ var l=secList();if(S.secOk&&!l){S.lists.push({id:SEC,name:'Geheimliste',secret:true});ch=true}else if(l&&!l.secret){l.secret=true;ch=true}
+ if(!S.secOk&&l){S.secOk=1;ch=true}if(ch)save()}
+function lname(l){return l.secret?'🔒 '+l.name:l.id==='L0'&&l.name==='Allgemein'?t('Allgemein'):l.name}
 function listForStore(f){if(!f)return null;return(S.lists||[]).filter(function(l){return l.store&&(l.store===f.name||l.store===f.chain)})[0]||null}
 function listBar(){if(!S.lists||S.lists.length<2)return'';var c=curL(),h='<div class="seg lbar" id="lbar" style="margin-bottom:.5em;flex-wrap:wrap">';
  S.lists.forEach(function(l){var n=S.items.filter(function(i){return listOf(i)===l.id}).length;h+='<button class="chip'+(l.id===c?' sel':'')+'" data-a="listset" data-v="'+l.id+'">🧾 '+esc(lname(l))+(n?' ('+n+')':'')+'</button>'});
  return h+'</div>'}
 function storeOpts(){var o=[],seen={};function a(n){if(n&&!seen[n]){seen[n]=1;o.push(n)}}S.mine.forEach(function(m){if(!(m.auto&&m.chain))a(m.name)});noLocStores().forEach(a);allCh().filter(chainOn).forEach(a);return o.sort(abc)}
 function listsBlock(){var h='<p class="small mute">'+t('Statt jedes Produkt einem Laden zuzuordnen, legst du eine eigene Liste an, zum Beispiel «Aligro». Die aktive Liste wählst du hier mit «Wählen» – oder schneller über den Schnellstart-Knopf, wenn du dort «Einkaufslisten» einstellst. Mit einem Laden öffnet sich die Liste von selbst, wenn du dort bist.')+'</p>',so=storeOpts();
- listsSorted().forEach(function(l,ix){var ac=l.id===curL();h+='<div class="card" style="flex-wrap:wrap;gap:.4em"><button class="btn'+(ac?' pri':'')+'" data-a="listset" data-v="'+l.id+'" aria-label="'+t('Als aktive Liste wählen')+'">'+(ac?'✓ '+t('Aktiv'):t('Wählen'))+'</button><input class="field" data-chg="lname" data-id="'+l.id+'" value="'+esc(lname(l))+'" style="flex:1 1 8em"><select class="field" data-chg="lstore" data-id="'+l.id+'" style="flex:1 1 8em;height:calc(var(--rh)*.8)"><option value="">'+t('Kein Laden')+'</option>'+so.map(function(n){return'<option value="'+esc(n)+'"'+(l.store===n?' selected':'')+'>📍 '+esc(n)+'</option>'}).join('')+'</select>'+(l.id==='L0'?'':'<button class="btn sq" data-a="listdel" data-id="'+l.id+'" aria-label="'+t('Liste löschen')+'">✕</button>')+'</div>'});
+ listsSorted().forEach(function(l,ix){var ac=l.id===curL();h+='<div class="card"'+(l.secret?' id="listsec"':'')+' style="flex-wrap:wrap;gap:.4em"><button class="btn'+(ac?' pri':'')+'" data-a="listset" data-v="'+l.id+'" aria-label="'+t('Als aktive Liste wählen')+'">'+(ac?'✓ '+t('Aktiv'):t('Wählen'))+'</button><input class="field" data-chg="lname" data-id="'+l.id+'" value="'+esc(l.secret?l.name:lname(l))+'" style="flex:1 1 8em">'+(l.secret?'':'<select class="field" data-chg="lstore" data-id="'+l.id+'" style="flex:1 1 8em;height:calc(var(--rh)*.8)"><option value="">'+t('Kein Laden')+'</option>'+so.map(function(n){return'<option value="'+esc(n)+'"'+(l.store===n?' selected':'')+'>📍 '+esc(n)+'</option>'}).join('')+'</select>')+(l.id==='L0'||l.secret?'':'<button class="btn sq" data-a="listdel" data-id="'+l.id+'" aria-label="'+t('Liste löschen')+'">✕</button>')+'</div>'});
  h+='<h3 id="listnew">＋ '+t('Neue Liste')+'</h3><div class="seg"><input class="field" id="lnn" placeholder="'+t('Name, z. B. Aligro')+'" style="flex:1"><button class="btn pri" data-a="listadd">＋ '+t('Liste')+'</button></div>';
  if(shareOn())h+='<p class="small mute" id="listshared">👥 '+t('Du teilst deine Listen: Neue, umbenannte und gelöschte Listen gelten auch für alle, mit denen du teilst. Welche Liste offen ist, wählt jede Person selbst.')+'</p>';
+ if(secList())h+='<p class="small mute">🔒 '+t('Die Geheimliste bleibt nur auf diesem Handy. Die Person, mit der du teilst, sieht sie nie. Sie erscheint nicht unter «Letzte Produkte», im Verlauf oder bei den Aktionen.')+'</p>';
  return h+rowC(t('Liste automatisch öffnen, wenn ich im Laden bin'),'listAuto',S.set.listAuto!==false)}
 /* ===== Begrüssung: 3 s gross beim Öffnen, je Tageszeit, 31 Sprüche = kein Spruch doppelt im Monat ===== */
 var GREET={m:['Guten Morgen{n}! Dein Kühlschrank hat sich beschwert – er fühlt sich leer. 🧊','Morgen{n}! Ohne Kaffee bist du heute nur halb so charmant. ☕','Guten Morgen{n}! Die Gipfeli sind schneller weg als deine Ausreden. 🥐','Morgen{n}! Wer früh postet, hat den Parkplatz für sich. 🚗','Guten Morgen{n}! Dein Müesli hat heute frei. Gönn dir ein Gipfeli. 😏','Morgen{n}! Die Eier sind nicht mehr die Frischesten. Du auch nicht? 🥚','Guten Morgen{n}! Heute schon an Kaffee gedacht? Ich frag für einen Freund. ☕','Morgen{n}! Die Milch läuft ab. Du hoffentlich nicht. 🥛','Guten Morgen{n}! Aufstehen ist schwer. Einkaufen mit sEBU nicht. 💪','Morgen{n}! Der Toaster wartet sehnsüchtig auf Nachschub. 🍞','Guten Morgen{n}! Wer Zmorge auslässt, kauft nachher alles doppelt. 🍳','Morgen{n}! Deine Liste ist wacher als du. 😴','Guten Morgen{n}! Frühaufsteher kriegen die Aktionen. Langschläfer die Reste. 🔥','Morgen{n}! Heute nur das Nötigste? Haha, guter Witz. 😂','Guten Morgen{n}! Die Bananen werden braun. Tick, tack. 🍌','Morgen{n}! Zopf am Sonntag ist Pflicht. Steht so in der Verfassung. 🥨','Guten Morgen{n}! Erst Kaffee, dann reden. Ich warte. ☕','Morgen{n}! Der Butter ist alle? Das ist ein Notfall! ❗','Guten Morgen{n}! Deine Konfi vermisst ihr Brot. 🍓','Morgen{n}! Gähnen zählt nicht als Frühsport. 🥱','Guten Morgen{n}! Die Kaffeemaschine hat «Bohnen leer» geschrien. ☕','Morgen{n}! Heute wird nichts vergessen. Ausser vielleicht die Einkaufstasche. 👜','Guten Morgen{n}! Wer den Orangensaft vergisst, trinkt Wasser. Selber schuld. 🍊','Morgen{n}! Dein Joghurt hat ein Datum. Und es ist nicht romantisch. 📅','Guten Morgen{n}! Die Konkurrenz am Gipfeli-Regal schläft noch. Los! 🏃','Morgen{n}! Kein Kaffee, keine Gnade. ☕','Guten Morgen{n}! Heute fühlt sich nach Aktion an. 🏷️','Morgen{n}! Brot von gestern ist auch noch Brot. Sagt man. 🥖','Guten Morgen{n}! Dein Einkaufswagen hat Fernweh. 🛒','Morgen{n}! Der Honig klebt, die Liste wartet. 🍯','Guten Morgen{n}! Alles kann, nichts muss – ausser Kaffee. ☕'],t:['Mahlzeit{n}! Wer hungrig einkauft, kauft alles. Ich hab dich gewarnt. 😏','Hoi{n}! Dein Magen knurrt lauter als der Einkaufswagen quietscht. 🛒','Hallo{n}! Zvieri-Zeit. Die Schoggi weiss das auch. 🍫','Hoi{n}! Mittagspause? Perfekt für einen Raubzug durchs Kühlregal. 🧊','Mahlzeit{n}! Salat ist auch nur Deko für die Pommes. 🍟','Hallo{n}! Die Kassen sind leer. Die Regale voll. Jetzt oder nie! 🏃','Hoi{n}! Ein Apfel am Tag … oder doch lieber Apfelstrudel? 🍎','Mahlzeit{n}! Pasta geht immer. Widerspruch zwecklos. 🍝','Hallo{n}! Die Aktionen warten nicht ewig – im Gegensatz zu deiner Wäsche. 🔥','Hoi{n}! Nachmittagstief? Ein Kafi-Crème hilft. ☕','Mahlzeit{n}! Wer «nur schnell» posten geht, kommt mit drei Taschen heim. 🛍️','Hallo{n}! Dein Kühlschrank hat Echo. Ruf mal rein. 🔊','Hoi{n}! Heute schon was Gesundes gegessen? Ketchup zählt nicht. 🍅','Mahlzeit{n}! Das Leben ist zu kurz für schlechte Schoggi. 🍫','Hallo{n}! Brot ist alle. Panik ist erlaubt. 🍞','Hoi{n}! Wer nicht schreibt, vergisst. Wer vergisst, läuft nochmals. 🏃','Mahlzeit{n}! Der Käse ruft. Er stinkt nur ein bisschen. 🧀','Hallo{n}! Einkaufen ist Sport. Mindestens Wagenstemmen. 🏋️','Hoi{n}! Die Glace im Tiefkühler wird auch nicht mehr. 🍨','Mahlzeit{n}! Hunger ist der beste Koch. Aber ein schlechter Einkäufer. 😅','Hallo{n}! Deine Liste hat mehr Ordnung als dein Kühlschrank. 📋','Hoi{n}! Chips sind auch Gemüse. Kartoffeln, oder? 🥔','Mahlzeit{n}! Mit Liste rein, mit Liste raus. Ohne Umwege zur Schoggi. 🍫','Hallo{n}! Zeit für Nachschub – die Vorräte machen sich rar. 🥫','Hoi{n}! Pizza ist auch ein Kreis voller Möglichkeiten. 🍕','Mahlzeit{n}! Der Nachmittag gehört dem Zvieri. Punkt. 🍪','Hallo{n}! Heute nur Wasser? Mutig. 💧','Hoi{n}! Die Rüebli sind knackiger als deine Ausreden. 🥕','Mahlzeit{n}! Kaufen, kochen, essen, wiederholen. 🔁','Hallo{n}! Wer zuletzt einkauft, nimmt die zerdrückten Tomaten. 🍅','Hoi{n}! Alles kann, nichts muss – aber Hunger muss weg. 😋'],a:['Guten Abend{n}! Die Chips haben nach dir gefragt. 🍿','Abend{n}! Schon wieder Znacht? Das hört ja nie auf. 🍲','Guten Abend{n}! Fondue oder Raclette? Falsche Antwort gibt’s nicht. 🧀','Abend{n}! Feierabend. Dein Kühlschrank hat schon lange Feierabend. 🧊','Guten Abend{n}! Noch kurz vor Ladenschluss? Adrenalin pur. ⏱️','Abend{n}! Wer kocht, darf naschen. Wer nicht kocht, auch. 😋','Guten Abend{n}! Ein Glas Wein auf die abgehakte Liste. 🍷','Abend{n}! Die Pasta kocht sich nicht von allein. Leider. 🍝','Guten Abend{n}! Heute Pizza-Abend? Ich verrate es niemandem. 🍕','Abend{n}! Brot für morgen schon gekauft? Morgen-Rico fragt. 🍞','Guten Abend{n}! Netflix ohne Snacks ist wie Fondue ohne Brot. 🍿','Abend{n}! Der Ofen ist heiss. Du hoffentlich auch auf Kochen. 🔥','Guten Abend{n}! Die Zwiebeln weinen schon vor Freude. 🧅','Abend{n}! Dessert ist keine Frage, sondern eine Haltung. 🍰','Guten Abend{n}! Die Kartoffeln im Keller treiben schon aus. 🥔','Abend{n}! Wer abends plant, schläft ruhiger. Oder hungriger. 😴','Guten Abend{n}! Wochenende naht. Die Vorräte schmelzen. 🥫','Abend{n}! Heute keine Lust zu kochen? Das Tiefkühlfach versteht dich. 🧊','Guten Abend{n}! Ein Bier hat noch nie geschadet. Meistens. 🍺','Abend{n}! Die Liste von morgen schreibt sich nicht von selbst. ✍️','Guten Abend{n}! Gemüse kaufen fühlt sich schon fast gesund an. 🥦','Abend{n}! Der Tag war lang. Die Schoggi-Tafel ist kürzer. 🍫','Guten Abend{n}! Wer zu spät kommt, den bestraft der leere Brotkorb. 🥖','Abend{n}! Kochen ist Liebe. Bestellen ist auch Liebe. ❤️','Guten Abend{n}! Der Abwasch hat schon Angst vor dir. 🍽️','Abend{n}! Noch Milch fürs Zmorge? Sonst gibt’s Müesli trocken. 🥛','Guten Abend{n}! Die Glace ist dein Freund. Aber kein guter. 🍨','Abend{n}! Fertiggerichte sind auch Küche. Schnelle Küche. ⏩','Guten Abend{n}! Morgen-Rico wird dich für diese Liste lieben. 🙏','Abend{n}! Wein zum Kochen. Und zum Kochen-Durchhalten. 🍷','Guten Abend{n}! Alles kann, nichts muss – auch kein Abwasch. 😄'],n:['Noch wach{n}? Die Mitternachts-Schoggi zählt nicht. Versprochen. 🤫','Psst{n}! Der Kühlschrank-Lichtschalter hat dich gesehen. 💡','Noch wach{n}? Schäfchen zählen ist out. Vorräte zählen ist in. 🐑','Hallo Nachteule{n}! Die Läden schlafen schon. Du solltest auch. 🦉','Mitternachtssnack{n}? Ich sag’s niemandem. 🍪','Noch wach{n}? Dein Bett vermisst dich mehr als dein Kühlschrank. 🛌','Psst{n}! Nicht den Käse wecken, der ist launisch. 🧀','Noch wach{n}? Nachts kauft man im Kopf am meisten ein. 🧠','Hey{n}! Um diese Zeit schreiben nur Profis Einkaufslisten. 😎','Noch wach{n}? Warme Milch hilft. Steht sie auf der Liste? 🥛','Gute Nacht{n}! Die Liste passt auf. Du darfst schlafen. 😴','Noch wach{n}? Die Bananen sind schon ins Bett. 🍌','Psst{n}! Der Kühlschrank brummt. Er will reden. 🔊','Noch wach{n}? Nachts sind alle Gipfeli grau. 🥐','Hallo Nachtschwärmer{n}! Chips um Mitternacht sind kalorienfrei. Fast. 🍿','Noch wach{n}? Morgen-Rico wird dich verfluchen. Liste schreiben hilft. ✍️','Gute Nacht{n}! Träum was Süsses. Schoggi zum Beispiel. 🍫','Noch wach{n}? Der Mond scheint, die Glace schmilzt. 🌕','Hey{n}! Nachtschicht? sEBU arbeitet auch durch. 💪','Noch wach{n}? Sterne zählen bringt keine Punkte. ✨','Psst{n}! Die Eier brüten nichts mehr aus. Versprochen. 🥚','Noch wach{n}? Ein Kräutertee und ab ins Bett. Befehl. 🍵','Gute Nacht{n}! Morgen gibt’s frische Gipfeli – wenn du früh aufstehst. 🥐','Noch wach{n}? Dein Kühlschrank hat Öffnungszeiten. Und die sind vorbei. 🚪','Hey{n}! Mitternacht ist offiziell Snack-Zeit. Steht nirgends, gilt trotzdem. 🕛','Noch wach{n}? Die Aktionen von morgen schlafen schon. 🔥','Psst{n}! Nicht so laut tippen, die Liste schläft. 🤫','Noch wach{n}? Wer nachts plant, verschläft den Morgen. ⏰','Gute Nacht{n}! Kaffee für morgen? Sonst wird’s hässlich. ☕','Noch wach{n}? sEBU verrät es niemandem. Ehrenwort. 🤐','Gute Nacht{n}! Alles kann, nichts muss – auch nicht schlafen. 😄']},GSHORT={m:'Guten Morgen{n}!',t:'Hallo{n}!',a:'Guten Abend{n}!',n:'Gute Nacht{n}!'},greetOn=false,greetT=null;
 function greetSlot(d){var h=d.getHours();return h>=5&&h<11?'m':h<17&&h>=11?'t':h>=17&&h<22?'a':'n'}
 function greetText(d){d=d||new Date();var g=S.set.greet||'fun',sl=greetSlot(d),n=S.ob.name?', '+S.ob.name:'',x=g==='short'?GSHORT[sl]:GREET[sl][d.getDate()-1];return x.replace('{n}',n)}
 function greetShow(){if(S.set.greet==='off'||!S.ob.done||view!=='list'||tour)return;greetOn=true;clearTimeout(greetT);if(greetUrg().length){R();return}greetT=setTimeout(function(){greetOn=false;var g=$('#greet');if(g){g.classList.add('out');setTimeout(function(){R()},400)}else R()},4000);R()}
-function greetUrg(){return S.items.filter(function(i){return i.urg&&!i.tour})}
+function greetUrg(){return pub().filter(function(i){return i.urg&&!i.tour})}
 function greetHtml(){if(!greetOn)return'';var u=greetUrg();if(!u.length)return'<div id="greet" class="greet" data-a="greetx">'+esc(t(greetText()))+'</div>';
  return'<div id="greet" class="greet gu"><button class="btn sq gx" data-a="greetx" aria-label="'+t('Schliessen')+'">✕</button><div>'+esc(t(greetText()))+'</div><div class="gurg">❗ '+t('Dringend')+': '+u.map(function(i){return esc(i.name)}).join(', ')+'</div></div>'}
 /* ===== Leichter bedienen: Sehen (axBig, axHc, axThick) und Koordination (axTiles, axBtn, axNoSw, axConf, axArr) ===== */
@@ -1307,12 +1317,13 @@ function hintOne(){var rb=remBanner(),fix=rb&&rb.indexOf('data-a="remx"')<0;
  var q=[typBanner(),alarm(),fix?'':rb,locBanner(),newsBanner(),obBanner()].filter(function(x){return x})[0]||'';
  return(fix?rb:'')+q}
 function vList(){
- var h=shareBanner()+banner()+hintOne()+openBanner()+shopBar()+askBar(),nMore=S.items.filter(function(i){return i.type}).length,has=draft.type||draft.stores.length||draft.stext;
+ var h=shareBanner()+banner()+hintOne()+openBanner()+shopBar()+askBar(),nMore=pub().filter(function(i){return i.type}).length,has=draft.type||draft.stores.length||draft.stext;
  if(nMore||ltab==='more')h+='<div class="seg" style="margin-bottom:.5em"><button class="btn'+(ltab==='food'?' sel':'')+'" data-a="ltab" data-v="food">'+t('Lebensmittel')+'</button><button class="btn'+(ltab==='more'?' sel':'')+'" data-a="ltab" data-v="more">'+t('Weitere')+' ('+nMore+')</button></div>';
  if(ax('axTiles')){h+='<div class="seg" style="margin-bottom:.5em"><button class="btn pri big tilego" data-a="tiles">🧱 '+t('Produkt wählen')+'</button><button class="btn big" data-a="typetog">⌨️ '+t(typeOpen?'Tippen schliessen':'Tippen')+'</button></div>'}
  if(!ax('axTiles')||typeOpen)h+=addRow(1);
  h+='<div class="lrest">';
- var cl=curL(),mineI=sortedItems().filter(function(i){return(listOf(i)===cl&&inTab(i))||(i.urg&&ltab==='food')});
+ if(curL()===SEC)h+='<div class="ban" id="secban"><span style="flex:1 1 8em;min-width:0">🔒 <b>'+t('Geheimliste')+'</b> – '+t('nur auf diesem Handy. Die Person, mit der du teilst, sieht sie nie.')+'</span><button class="btn" style="flex:none;margin-left:auto" data-a="listpick" data-v="L0">'+t('Zurück zu Allgemein')+'</button></div>';
+ var cl=curL(),mineI=sortedItems().filter(function(i){return(listOf(i)===cl&&inTab(i))||(i.urg&&ltab==='food'&&(!isSec(i)||cl===SEC))});
  if(!mineI.length)h+='<div class="empty">'+(ltab==='more'?t('Hier stehen Dinge, die nicht in den Supermarkt gehören, zum Beispiel aus dem Baumarkt. Wähle bei der Eingabe mit 🏪 einen Ladentyp.'):(ax('axTiles')?t('Deine Einkaufsliste ist leer. Tippe oben auf «Produkt wählen».'):t('Deine Einkaufsliste ist leer. Schreib oben das erste Produkt hinein.')))+'</div>';
  else if((S.set.swipeN||0)<3&&!ax('axNoSw'))h+='<p class="mute small" style="margin:0 0 .4em">'+t('Zum Löschen ein Produkt nach links wischen.')+'</p>';
  function row(i){return card(i)+(dealOpen===i.id?dealPanel(i):'')}
@@ -1436,7 +1447,7 @@ function vRec(){return'<h2>💚 '+t('Weiterempfehlen')+'</h2><p>'+t('Gefällt di
  +'<div class="seg" style="justify-content:center"><button class="btn pri" data-a="qrsave">💾 '+t('QR-Code speichern')+'</button></div><p class="small mute" style="text-align:center">'+t('Am iPhone geht auch: Bild lange drücken → «Zu Fotos hinzufügen».')+'</p>'
  +'<h3>🔗 '+t('Link')+'</h3><input class="field" id="recurl" value="'+APPURL+'" readonly style="width:100%"><div class="seg" style="margin-top:.4em"><button class="btn pri" data-a="reccopy">📋 '+t('Link kopieren')+'</button>'+(navigator.share?'<button class="btn" data-a="recshare">📤 '+t('Teilen …')+'</button>':'')+'</div>'}
 function vShops(){var g={},h='<h2>🏪 '+t('Geschäfte')+'</h2>';
- S.items.forEach(function(i){var k=(i.stores||[]).slice();if(i.stext)k.push(i.stext);k.forEach(function(n){(g[n]=g[n]||[]).push(i)})});
+ pub().forEach(function(i){var k=(i.stores||[]).slice();if(i.stext)k.push(i.stext);k.forEach(function(n){(g[n]=g[n]||[]).push(i)})});
  var ks=Object.keys(g);
  function isCur(n){return !!cur&&(n===cur.name||n===cur.chain)}
  ks.sort(function(a,b){return(isCur(b)?1:0)-(isCur(a)?1:0)||a.localeCompare(b)});
@@ -1476,7 +1487,7 @@ function purgeDeals(){var keep=S.items.filter(watched).map(function(i){return no
  S.dealHist=S.dealHist.slice(-200)}
 var dealHid=false;
 function alarm(){var lim=+S.set.alim;if(S.set.dm==='off'||!lim||S.set.alim==='0')return'';var l=[];
- S.items.forEach(function(i){if(!watched(i))return;var d=realDeals(i)[0];if(d)l.push(i.name+' '+d.chain+' −'+pct(d)+'%')});
+ pub().forEach(function(i){if(!watched(i))return;var d=realDeals(i)[0];if(d)l.push(i.name+' '+d.chain+' −'+pct(d)+'%')});
  if(!l.length||dealHid)return'';var tx=l.slice(0,lim).join(' · '),dk='';
  return'<div class="ban" style="flex-wrap:nowrap;align-items:center"><span style="flex:1;min-width:0;cursor:pointer" data-a="dealsopen">🔥 '+esc(tx)+' <span class="small" style="text-decoration:underline">'+t('Details')+'</span></span><button class="btn sq dealxb" data-a="dealx" data-k="'+esc(dk)+'" aria-label="'+t('Aktionshinweis ausblenden')+'">✕</button></div>'}
 function dealRow(d){return'<div class="card blk"><b>'+esc(d.product)+'</b> · '+esc(d.chain)+(d.demo?' <span class="mute small">('+t('Beispieldaten')+')</span>':d.ext?' <span class="mute small">📰 '+t('aus Prospekt')+'</span>':'')+(soon(d)?' <span class="soon">'+t('ab {0}',fd(d.from))+'</span>':'')+'<br><span class="small">'+money(d.price)+' CHF <s class="mute">'+money(d.normal)+'</s> · −'+pct(d)+'% · '+esc(ppu(d))+'<br>'+fd(d.from)+' – '+fd(d.to)+' ('+(soon(d)?t('beginnt in {0} Tagen',daysTo(d.from)):t('noch {0} Tage',Math.max(0,daysTo(d.to))))+')</span></div>'}
@@ -1491,7 +1502,7 @@ function vDeals(){var l=allDeals().sort(function(a,b){return soon(a)-soon(b)||pc
  h+='<h3 id="dlinks">'+t('Aktionen der Händler ansehen')+'</h3><div class="seg" style="margin-bottom:.4em">'+['Migros','Coop','Denner','Aldi','Lidl','Volg','Spar','Aligro',"Otto's"].sort(abc).map(function(c){return'<a class="btn" target="_blank" rel="noopener" href="'+(DLINK[c]||'https://www.google.com/search?q='+encodeURIComponent('Aktionen '+c+' Schweiz diese Woche'))+'">'+esc(c)+' ↗</a>'}).join('')+'</div><p class="small mute">'+t('Öffnet die aktuelle Aktionsseite über eine Internetsuche. Gratis, ohne Konto.')+'</p>';
  var n=allDealsOpen?l.length:10;l.slice(0,n).forEach(function(d){h+=dealRow(d)});
  if(l.length>10)h+='<button class="btn" data-a="dealsall">'+(allDealsOpen?t('Weniger'):t('Alle {0} anzeigen',l.length))+'</button>';
- var w=S.items.filter(watched);h+='<h2>'+t('Beobachtungsliste')+'</h2>';
+ var w=pub().filter(watched);h+='<h2>'+t('Beobachtungsliste')+'</h2>';
  if(!w.length)h+='<div class="empty">'+t('Tippe auf 🔥 bei einem Produkt, um es zu beobachten.')+'</div>';
  w.forEach(function(i){var d=dealsFor(i).filter(function(x){return !soon(x)})[0];h+='<div class="card"><span class="ic'+(photoOf(i)?' ph':'')+'" style="cursor:default">'+icHtml(i)+'</span><span class="nm">'+esc(i.name)+'</span><span class="q small">'+(d?esc(d.chain)+' −'+pct(d)+'%':t('keine Aktion'))+'</span></div>'});
  return h}
@@ -1787,6 +1798,7 @@ SA('Leichter bedienen',[
  ss('easy','row:✋','✋ Koordination: grosse Kacheln statt Tippen, sehr grosse Knöpfe, Löschen per Knopf, eine Rückfrage vor dem Löschen und Pfeile statt Ziehen.','<b>Grosse Kacheln:</b> Auf der Liste steht «🧱 Produkt wählen». Favoriten und letzte Produkte kommen zuerst, dann Kategorien. Antippen = auf die Liste, nochmals = eins mehr, − = eins weniger.\n<b>Löschen per Knopf:</b> statt Wischen ein 🗑 auf jeder Zeile – kein versehentliches Löschen.\n<b>Pfeile ▲▼ statt Ziehen:</b> Unter Einstellungen → Kategorien verschiebst du Kategorien mit ▲▼ statt durch Ziehen.\n<b>Wenn du doch tippen willst:</b> «⌨️ Tippen» öffnet das Eingabefeld.\n<b>Wenn die Knöpfe zu viel Platz brauchen:</b> «Sehr grosse Knöpfe» ausschalten, der Rest bleibt.')]);
 SA('Einkaufslisten',[
  ss('lists','#app .card','📋 Jede Liste hat einen Namen und auf Wunsch einen Laden. «Allgemein» ist die Standardliste.','<b>Wofür geeignet:</b> Läden, in denen du anders einkaufst, zum Beispiel Aligro, Landi oder der Wochenmarkt.\n<b>Mit Laden:</b> Bist du dort, öffnet sich die Liste von selbst; nach dem Einkauf kehrt sEBU zu «Allgemein» zurück.\n<b>Ohne Laden:</b> Du holst die Liste oben über der Einkaufsliste von Hand hervor.\n<b>Löschen:</b> ✕ – die Produkte kommen in «Allgemein».\n<b>Wenn sich die Liste nicht öffnet:</b> Prüfe, ob der Laden erkannt wird (📍) oder ob der Schalter unten eingeschaltet ist.'),
+ ss('lists','#listsec','🔒 Geheimliste: eine eigene Liste, die nur du siehst, zum Beispiel für Geschenke. Sie erscheint, sobald du mit jemandem teilst.','<b>Wofür geeignet:</b> Geschenke, Überraschungen – alles, was die andere Person nicht sehen soll.\n<b>So geht es:</b> Wähle sie mit «Wählen» oder über den Schnellstart-Knopf. Den Namen kannst du ändern, zum Beispiel in «Geschenke».\n<b>Gut zu wissen:</b> Sie bleibt nur auf diesem Handy und wird nie geteilt. Nach dem Öffnen von sEBU startest du wieder in «Allgemein». Es gibt keinen PIN – wer dein entsperrtes Handy hat, kann sie öffnen.\n<b>Wenn sie fehlt:</b> Sie erscheint erst, wenn du eine Liste mit jemandem geteilt hast.'),
  ss('lists','#lnn','Hier legst du eine neue Liste an: Name eintippen, «＋ Liste».','<b>Teilst du die Liste mit jemandem?</b> Dann erscheint die neue Liste auch bei ihr oder ihm – mit demselben Namen. Umbenennen und Löschen gilt ebenfalls für alle.\n<b>Wenn eine Liste beim anderen fehlt:</b> Bei beiden sEBU neu öffnen und das Internet prüfen.'),
  ss('lists','row:Liste automatisch öffnen','Liste automatisch öffnen: Bist du im Laden einer Liste, wechselt sEBU zu dieser Liste.','<b>Wenn du lieber selbst wählst:</b> ausschalten. Die Listen bleiben oben wählbar.')]);
 SA('Darstellung',[
@@ -1862,8 +1874,8 @@ var OOPS=['Hoppla, hier noch nicht. Tippe auf das leuchtende Feld.','Netter Vers
 var OOPS2=['Wieder daneben! Das Leuchtende, mein Freund, das Leuchtende.','Soll ich dir eine Taschenlampe leihen?','Dein Finger hat einen eigenen Kopf, oder?','Das Feld leuchtet doch extra für dich. Sei nett zu ihm.','Noch einmal daneben, und die Tomate wird beleidigt.','Du tippst wie ein Profi, nur leider ins Nichts.','Die Brotscheibe schüttelt den Kopf.','Ich glaube, du machst das mit Absicht.','Die App seufzt leise. Leuchtendes Feld, bitte!','Treffer verfehlt. Versenkt wurde: nichts.','Hier ist kein Schatz vergraben. Nur das Leuchten.','Das war jetzt wirklich frech von deinem Finger.'];
 var ENDS=['Einkaufs-Profi','Listen-Legende','Meister der Regale','Rabatt-Jäger*in'],oopsN=0,lastOops=-1;
 var NEED={'.recb':'recipe','#catb':'cat','.card[data-swk=i] .ic':'cat','.card [data-fire]':'fire','.card [data-a=fav]':'fav','#shopbtn':'bar','[data-a=gpsrefresh]':'bar','.camb':'cam','row:Letzte Produkte':'recent','[data-a=shopsel][data-id=draft]':'shop','.menu [data-v=favs]':'fav','.navb':'nav','#noloc':'','.tilego':'axtiles','.cardb':'cardb','.parkb':'parkb','.qkb':'quick','.phb':'photo','.micb':'voice','#remh':'remind','[data-ccol]':'catcol','[data-a=urgtog][data-id=draft]':'urg'};
-NEED['[data-a=up]']='axarr';NEED['[data-drag]']='noarr';
-function needOk(n){return !n||(n==='parkb'?!!(S.set.park&&(cur||S.shop)):n==='cardb'?!!cardFor():n==='axtiles'?ax('axTiles'):n==='axarr'?ax('axArr'):n==='noarr'?!ax('axArr'):n==='quick'?!!quickNav():n==='lists'?S.lists&&S.lists.length>1:n==='cam'?on('cam')||on('scan'):on(n))}
+NEED['#listsec']='secl';NEED['[data-a=up]']='axarr';NEED['[data-drag]']='noarr';
+function needOk(n){return !n||(n==='parkb'?!!(S.set.park&&(cur||S.shop)):n==='cardb'?!!cardFor():n==='axtiles'?ax('axTiles'):n==='axarr'?ax('axArr'):n==='noarr'?!ax('axArr'):n==='quick'?!!quickNav():n==='lists'?S.lists&&S.lists.length>1:n==='secl'?!!secList():n==='cam'?on('cam')||on('scan'):on(n))}
 function tourSteps(w){return tourSteps0(w).filter(function(s){return needOk(s.v==='favs'?'fav':NEED[s.sel])})}
 function tourSteps0(w){var A=AREAS;if(w&&typeof w==='object')return w.steps||[];
  if(w==='all')return[].concat.apply([],A.map(function(a){return a[1]}));
@@ -1917,17 +1929,17 @@ function dbOk(u){return typeof u==='string'&&/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+
 function shBase(){var s=S.share||{};return dbOk(s.db)?s.db:dbOk(S.set.fbUrl)?S.set.fbUrl:dbOk(FBDEF)?FBDEF:''}
 function shareOn(){return !!(S.share&&S.share.code&&shBase())}
 function shUrl(){return shBase().replace(/\/+$/,'')+'/lists/'+encodeURIComponent(S.share.code)+'.json'}
-function liveItems(){return S.items.filter(function(i){return !i.tour})}
+function liveItems(){return S.items.filter(function(i){return !i.tour&&!isSec(i)})}
 /* Einkaufslisten 1:1 spiegeln (Name, Laden; auch leere, umbenannte, gelöschte): im Datensatz als ls {Kennung:{name,store}}.
    Welche Liste gerade offen ist (S.curList), bleibt pro Gerät. Erlauben die Firebase-Regeln «ls» noch nicht, wird ohne gesendet (noLs). */
 var noLs=false,L0DEF={id:'L0',name:'Allgemein'};
-function myLists(){var a=(S.lists||[]).filter(function(l){return l&&safeId(l.id)}).map(function(l){var o={id:l.id,name:String(l.name||'').trim().slice(0,60)||'Liste'};if(l.store)o.store=String(l.store).slice(0,100);return o});
+function myLists(){var a=(S.lists||[]).filter(function(l){return l&&safeId(l.id)&&!l.secret&&l.id!==SEC}).map(function(l){var o={id:l.id,name:String(l.name||'').trim().slice(0,60)||'Liste'};if(l.store)o.store=String(l.store).slice(0,100);return o});
  if(!a.some(function(l){return l.id==='L0'}))a.unshift({id:'L0',name:'Allgemein'});return a}
 function lsObj(a){var o={};a.forEach(function(l){var x={name:l.name};if(l.store)x.store=l.store;o[l.id]=x});return o}
 function remLists(d){var o=d&&d.ls;if(!o||typeof o!=='object'||Array.isArray(o))return null;var a=[];
- Object.keys(o).forEach(function(id){var x=o[id];if(!safeId(id)||!x||typeof x!=='object'||Array.isArray(x))return;var l={id:id,name:typeof x.name==='string'&&x.name.trim()?x.name.trim().slice(0,60):'Liste'};if(typeof x.store==='string'&&x.store)l.store=x.store.slice(0,100);a.push(l)});
+ Object.keys(o).forEach(function(id){var x=o[id];if(!safeId(id)||id===SEC||!x||typeof x!=='object'||Array.isArray(x))return;var l={id:id,name:typeof x.name==='string'&&x.name.trim()?x.name.trim().slice(0,60):'Liste'};if(typeof x.store==='string'&&x.store)l.store=x.store.slice(0,100);a.push(l)});
  if(!a.some(function(l){return l.id==='L0'}))a.unshift({id:'L0',name:'Allgemein'});return a}
-function setLists(a){S.lists=a.map(function(l){var o={id:l.id,name:l.name};if(l.store)o.store=l.store;return o})}
+function setLists(a){var sl=secList();S.lists=a.filter(function(l){return l.id!==SEC}).map(function(l){var o={id:l.id,name:l.name};if(l.store)o.store=l.store;return o});if(sl)S.lists.push(sl)}
 function shJ(){return JSON.stringify({i:liveItems(),l:myLists()})}
 function pushSoon(){if(!shareOn()||applying)return;S.share.dirty=true;clearTimeout(pushT);pushT=setTimeout(pushNow,800)}
 var pushing=false,pushAgain=false,shareFail=false;
@@ -1940,11 +1952,11 @@ function mergeItems(base,loc,rem){var B={},L={},Rm={},ids=[],out=[];base.forEach
   else{var lc=!l||canon(l)!==b,rc=!r||canon(r)!==b;x=!lc?r:(l||(rc?r:null))}
   if(x)out.push(x)});return out}
 function remoteFull(d){var a=d&&d.items&&typeof d.items==='object'?(Array.isArray(d.items)?d.items:Object.keys(d.items).map(function(k){return d.items[k]})):[];
- return a.map(cleanItem).filter(Boolean)}
+ return a.map(cleanItem).filter(function(i){return i&&!isSec(i)})}
 function applyRemote(d){var rem=remoteFull(d),loc=liveItems(),items=S.share.dirty?mergeItems(S.share.base||[],loc,rem):rem,
   rl=remLists(d),lists=rl?(S.share.dirty?mergeItems(S.share.lbase||[],myLists(),rl):rl):null;
  if(lists&&!lists.some(function(l){return l.id==='L0'}))lists.unshift(L0DEF);
- applying=true;S.items=items;if(lists){setLists(lists);S.share.lbase=rl}S.share.t=d.t;S.share.base=rem;
+ applying=true;S.items=items.concat(S.items.filter(isSec));if(lists){setLists(lists);S.share.lbase=rl}S.share.t=d.t;S.share.base=rem;
  if(canon({a:items.map(canon)})===canon({a:rem.map(canon)})&&(!rl||canon({a:lists.map(canon)})===canon({a:rl.map(canon)})))S.share.dirty=false;
  lastJson=S.share.dirty?'':shJ();save();applying=false}
 function remoteNew(d){return !!(d&&d.by!==S.share.dev&&d.t!==S.share.t)}
@@ -1978,7 +1990,7 @@ function liveStart(){liveStop();if(!shareOn()||document.hidden||typeof EventSour
  x.addEventListener('put',got);x.addEventListener('patch',got);x.addEventListener('cancel',liveStop);x.addEventListener('auth_revoked',liveStop);
  x.onerror=function(){if(x!==es)return;esOk=false;if(x.readyState===2)es=null}}
 function shareBanner(){if(!shareOn()||!S.share.dirty||!shareFail)return'';return'<div class="ban" id="sharewarn"><span>⚠️ '+t('Geteilte Liste: Deine Änderungen sind noch nicht gesendet (keine Verbindung). Sie bleiben gespeichert, sEBU versucht es weiter.')+'</span></div>'}
-function startShare(){clearInterval(pollT);liveStop();if(shareOn()){pollNow();pollT=setInterval(pollTick,5000);liveStart()}}
+function startShare(){secEnsure();clearInterval(pollT);liveStop();if(shareOn()){pollNow();pollT=setInterval(pollTick,5000);liveStart()}}
 document.addEventListener('visibilitychange',function(){if(document.hidden){liveStop();return}pollNow();if(shareOn()&&!es)liveStart()});
 function newCode(){var s='',c='abcdefghjkmnpqrstuvwxyz23456789';for(var i=0;i<12;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s}
 function codeFmt(c){return String(c||'').toUpperCase().replace(/(.{4})(?=.)/g,'$1-')}
@@ -2000,7 +2012,7 @@ function shareJoin(code,db){if(!fbOk(db))return;
   if(rl){var mp={};myLists().forEach(function(l){if(rl.some(function(r){return r.id===l.id}))return;var m=rl.filter(function(r){return r.id!=='L0'&&norm(r.name)===norm(l.name)})[0];if(m)mp[l.id]=m.id;else rl.push(l)});
    liveItems().forEach(function(i){if(i.list&&mp[i.list])i.list=mp[i.list]});if(S.curList&&mp[S.curList])S.curList=mp[S.curList];setLists(rl)}
   liveItems().forEach(function(l){if(!rem.some(function(x){return norm(x.name)===norm(l.name)&&x.unit===l.unit}))rem.push(l)});
-  S.items=rem;if(d)S.share.t=d.t||0;save();pushNow(function(){startShare();R()});say(t('Liste verbunden.'));R()}).catch(function(e){S.share=old;startShare();shareMsg=t('Verbindung fehlgeschlagen ({0})',e);say(t('Verbindung fehlgeschlagen. Internet prüfen und nochmals versuchen.'),'err');R()})}
+  S.items=rem.concat(S.items.filter(isSec));if(d)S.share.t=d.t||0;save();pushNow(function(){startShare();R()});say(t('Liste verbunden.'));R()}).catch(function(e){S.share=old;startShare();shareMsg=t('Verbindung fehlgeschlagen ({0})',e);say(t('Verbindung fehlgeschlagen. Internet prüfen und nochmals versuchen.'),'err');R()})}
 /* Einladung per Link: …/#join=ABCD-EFGH-JKMN&von=Name(&db=eigene Datenbank) */
 var joinInv=null;
 function joinFromHash(){var h=location.hash||'';if(!/[#&]join=/.test(h))return false;var q={};h.replace(/^#/,'').split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)try{q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))}catch(e){}});
@@ -2094,7 +2106,8 @@ function hFind(q){q=hU(norm(q)).replace(/[^a-z0-9éèàç ]+/g,' ').trim();if(q.
 var hRes=[];
 function hRender(v){hRes=hFind(v);var b=$('#msres');if(!b)return;b.innerHTML=!norm(v).trim()?'':hRes.length?hRes.map(function(e,i){return'<button class="hres" data-a="hgo" data-i="'+i+'"><span>'+e.ic+'</span><span><b>'+esc(e.ti)+'</b><br><span class="small mute">'+esc(e.wh)+'</span></span></button>'}).join(''):'<p class="small mute" style="margin:.3em">'+t('Nichts gefunden. Versuche ein anderes Wort, zum Beispiel «Laden», «Schrift» oder «Erinnerung». Mit «abstellen» siehst du alles, was sich abschalten lässt.')+'</p>'}
 /* Ziele, die nur unter Bedingungen erscheinen: dorthin springen, wo man sie einstellt */
-var HCOND={parkb:['settings','liste','#parkh','🅿️ erscheint oben, wenn ein Laden erkannt ist oder ein Einkauf läuft. Hier wählst du deine Park-App.'],
+var HCOND={secl:['settings','lists','#app .card','🔒 Die Geheimliste erscheint, sobald du eine Liste mit jemandem teilst (Menü ⋮ → Liste teilen).'],
+ parkb:['settings','liste','#parkh','🅿️ erscheint oben, wenn ein Laden erkannt ist oder ein Einkauf läuft. Hier wählst du deine Park-App.'],
  cardb:['cards','','','💳 erscheint oben, wenn du in einem Laden bist, zu dem du eine Kundenkarte gespeichert hast. Hier legst du Karten an.'],
  quick:['settings','liste','row:Schnellstart-Knopf','⚡ Der Schnellstart-Knopf ist aus. Hier wählst du, was er öffnen soll.'],
  axtiles:['settings','easy','[data-chk=axTiles]','🧱 «Produkt wählen» erscheint mit «Grosse Kacheln statt Tippen». Hier schaltest du es ein.']};
@@ -2252,7 +2265,7 @@ function act(a,el){var D=el.dataset,i,it;
  case'waitoff':S.set.waitHint=false;save();say(t('Hinweis ausgeblendet. Wieder einschalten: Einstellungen → Darstellung.'));break;
  case'hintsback':S.set.swipeN=0;say(t('Die Hinweise erscheinen wieder.'));break;
  case'dealx':dealHid=true;break;
- case'dealsopen':{var dl=S.items.filter(function(i){return watched(i)&&realDeals(i)[0]}).map(function(i){return i.id});sh={t:'deal',ids:dl};break}
+ case'dealsopen':{var dl=pub().filter(function(i){return watched(i)&&realDeals(i)[0]}).map(function(i){return i.id});sh={t:'deal',ids:dl};break}
  case'dealwatch':{var dw=findItem(D.id);if(dw){dw.fire=!dw.fire;save()}sh=dw?{t:'deal',ids:[dw.id]}:null;break}
  case'remoff':{remList().forEach(function(i){i.rem={open:false,start:false,end:false,always:false}});say(t('Ich erinnere nicht mehr daran. Die Produkte bleiben unter «Geschäfte».'));break}
  case'remdet':remDet=!remDet;break;
@@ -2551,7 +2564,7 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
 window.addEventListener('online',runQueue);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;R()});
 window.addEventListener('appinstalled',function(){instEv=null;if(!S.ob.done&&!S.ob.home){S.ob.home=1;save()}R()});
-document.addEventListener('visibilitychange',function(){if(document.hidden){dealHid=false;remHid=false;remOpen=true;geoSync();return}greetShow();openTick();nearHid=null;if(S.set.gps!=='off'&&(S.set.gpsLive!==false||Date.now()-lastGps>120000))gpsDetect();snap();cloudBak()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(S.curList===SEC)S.curList='L0';dealHid=false;remHid=false;remOpen=true;geoSync();return}greetShow();openTick();nearHid=null;if(S.set.gps!=='off'&&(S.set.gpsLive!==false||Date.now()-lastGps>120000))gpsDetect();snap();cloudBak()});
 
 document.addEventListener('scroll',function(e){var w=e.target;if(!w.classList||!w.classList.contains('wheel'))return;var o0=w.querySelector('.o');if(o0){var li=wIdx(w);if(li!==w._last){w._last=li;wheelMark(w,li);if(Date.now()-wheelT>=400)tick();if(w.id==='wp'&&(w._touched||Date.now()-wheelT>=400))portSet(PORTV[Math.min(PORTV.length-1,Math.max(0,li))])}}if(w.id==='wp')return;if(Date.now()-wheelT<400)return;clearTimeout(w._t);
  w._t=setTimeout(function(){var o=w.querySelector('.o');if(!o)return;var i=wIdx(w);
@@ -2570,7 +2583,7 @@ function addStdCats(){var ms=mains(true),ord=ms.length?Math.max.apply(null,ms.ma
   ['m4s7','m4s8'].forEach(function(k){var c=cat(k);if(c)c.hidden=true});VORD.forEach(function(j,i){var c=cat('m4s'+j);if(c)c.sortOrder=i});
   var MV={m4s7:'m18s1',m4s8:'m18s0'};[S.items,S.recent,S.favs,S.hist].forEach(function(a){(a||[]).forEach(function(x){if(MV[x.sub]){x.sub=MV[x.sub];x.cat='m18'}})});
   Object.keys(S.learn.names||{}).forEach(function(k){var l=S.learn.names[k];if(MV[l.sub]){l.sub=MV[l.sub];l.cat='m18'}})}}
-function init(){if(S.ob.done&&!('hq' in S.ob)){S.ob.hq=1;S.ob.tq=1;S.ob.vq=1}openTick();addStdCats();loadExt();gcCount();if(S.set.accent==='#1f8a70')S.set.accent='#39FF14';if(+S.set.radius===25)S.set.radius='auto';purgeDeals();if(!S.share.dev)S.share.dev=uid();startShare();if(joinInv&&S.ob.done)sh={t:'join'};if(S.shop&&Date.now()-S.shop.t>12*36e5)shopEnd(true);R();
+function init(){if(S.curList===SEC)S.curList='L0';if(S.ob.done&&!('hq' in S.ob)){S.ob.hq=1;S.ob.tq=1;S.ob.vq=1}openTick();addStdCats();loadExt();gcCount();if(S.set.accent==='#1f8a70')S.set.accent='#39FF14';if(+S.set.radius===25)S.set.radius='auto';purgeDeals();if(!S.share.dev)S.share.dev=uid();startShare();if(joinInv&&S.ob.done)sh={t:'join'};if(S.shop&&Date.now()-S.shop.t>12*36e5)shopEnd(true);R();
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
  if(S.set.gps!=='off')gpsDetect();runQueue();snap();cloudBak();
  if(!joinInv)greetShow();if(!S.ob.done)S.set.newsSeen=NEWS[NEWS.length-1][0];}
