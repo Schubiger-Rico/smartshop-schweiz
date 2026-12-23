@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},items:[{id:'x',name:'Granola',qty:1,unit:'Stk.',cat:'m4',sub:'m4s8'}]}))");pg.reload()
     x=st(pg)['items'][0];print('moved to Frühstück',x['cat'],x['sub'],'m4 name',[c['name'] for c in st(pg)['cats'] if c['id']=='m4'])
     pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true}}))");pg.reload()
-    for n in want:pg.fill('#dn',n);pg.click('[data-a=add]')
+    for n in want:pg.fill('#dn',n);pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
     cats={c['id']:c['name'] for c in st(pg)['cats']};bad={}
     for i in st(pg)['items']:
         g=cats.get(i.get('sub') or i.get('cat'))

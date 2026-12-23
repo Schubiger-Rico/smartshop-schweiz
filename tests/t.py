@@ -10,9 +10,9 @@ with sync_playwright() as p:
     pg.evaluate("var s=JSON.parse(localStorage.getItem('sebu.v1'));s.ob.opens=3;localStorage.setItem('sebu.v1',JSON.stringify(s))");pg.reload();pg.wait_for_timeout(300)
     if pg.locator('#greet').count():pg.click('#greet')
     pg.click('[data-a=viewmore]')
-    pg.fill('#dn','Rüebli');pg.click('[data-a=qty]');pg.fill('#qm','2');pg.click('[data-a=qtyok]');pg.click('[data-a=add]')
-    pg.fill('#dn','Zopfmehl');pg.click('[data-a=add]')
-    pg.fill('#dn','Xyzzy');pg.click('[data-a=add]')
+    pg.fill('#dn','Rüebli');pg.click('[data-a=qty]');pg.fill('#qm','2');pg.click('[data-a=qtyok]');pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
+    pg.fill('#dn','Zopfmehl');pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
+    pg.fill('#dn','Xyzzy');pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
     print('ask' , pg.locator('[data-a=askskip]').count())
     pg.click('[data-a=askskip]')
     print('cards',pg.locator('.card[data-swk=i]').count())
@@ -37,7 +37,7 @@ with sync_playwright() as p:
             if pg.locator('[data-a=tnext]').count():pg.click('[data-a=tnext]')
             else:
                 if pg.locator('#dn').count() and pg.locator('.hl #dn').count():
-                    pg.fill('#dn','Milch');pg.click('[data-a=add]')
+                    pg.fill('#dn','Milch');pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
                 else: pg.click('.hl')
         except Exception as e: errs.append('tour '+str(i)+str(e)[:100]);print(pg.inner_text('.tc'));pg.screenshot(path='s5.png');break
     print(pg.inner_text('.tc') if pg.locator('.tc').count() else 'none', pg.locator('.hl').count())

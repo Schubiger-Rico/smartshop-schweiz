@@ -26,7 +26,7 @@ print(errs)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800});pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true}}))");pg.reload()
-    for n in ['Brot','Käse','Milch','Butter']:pg.fill('#dn',n);pg.click('[data-a=add]')
+    for n in ['Brot','Käse','Milch','Butter']:pg.fill('#dn',n);pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
     print('hint before',pg.inner_text('#app').count('nach links wischen'),'recent selects in list',pg.locator('#app [data-chg=recN]').count())
     for i in range(3):
         bb=pg.locator('.card[data-swk=i]').first.bounding_box();y=bb['y']+bb['height']/2

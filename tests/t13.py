@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true},set:{greet:'off',fbUrl:'https://test-default-rtdb.firebaseio.com'}}))");pg.reload()
     # Rückgängig
-    for n in ['Brot','Käse']:pg.fill('#dn',n);pg.click('[data-a=add]')
+    for n in ['Brot','Käse']:pg.fill('#dn',n);pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
     pg.wait_for_timeout(500)
     print('before',[i['name'] for i in st(pg)['items']])
     box=pg.locator('.card[data-swk=i]').first.bounding_box();y=box['y']+box['height']/2

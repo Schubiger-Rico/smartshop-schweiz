@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.evaluate("var s=JSON.parse(localStorage.getItem('sebu.v1'));s.set.priceCheck=true;s.items.push({id:'m',name:'Milch',qty:1,unit:'lt'});localStorage.setItem('sebu.v1',JSON.stringify(s))");pg.reload()
     pg.locator('.card[data-swk=i]',has_text='Milch').locator('[data-a=check]').click();print('price sheet',pg.locator('#prc').count())
     pg.fill('#prc','1,95');pg.click('[data-a=pricesave]');print('price stored',st(pg).get('prices'))
-    pg.fill('#dn','Milch');pg.click('[data-a=add]');print('row shows price',pg.inner_text('#app').count('💰 1.95'))
+    pg.fill('#dn','Milch');pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()");print('row shows price',pg.inner_text('#app').count('💰 1.95'))
     # edit price
     pg.locator('.card[data-swk=i]',has_text='Milch').locator('.nm').click();pg.fill('#ep','2.10');pg.click('[data-a=esave]')
     print('edited',st(pg)['prices']['milch'][0]['p'])

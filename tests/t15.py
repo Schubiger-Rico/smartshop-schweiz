@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':390,'height':800});pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('file://'+os.getcwd()+'/index.html');pg.evaluate("localStorage.setItem('sebu.v1',JSON.stringify({ob:{done:true}}))");pg.reload()
     want={'Paprikapulver':'🫑','Tomatensauce':'🍅','Erdbeerjoghurt':'🍓','Schweinefleisch':'🥩','Zucchetti':'🥒','Katzenfutter':'🐈'}
-    for n in want:pg.fill('#dn',n);pg.click('[data-a=add]')
+    for n in want:pg.fill('#dn',n);pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()")
     got={}
     for c in pg.locator('.card[data-swk=i]').all():got[c.locator('.nm').inner_text().split('\n')[0].strip()]=c.locator('.ic').inner_text()
     print('auto icons ok',all(got.get(k)==v for k,v in want.items()),{k:got.get(k) for k in want})

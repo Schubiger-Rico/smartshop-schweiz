@@ -11,7 +11,7 @@ with sync_playwright() as p:
         pg.fill('#dn','Brot');pg.click('[data-a=qty][data-id=draft]');pg.wait_for_timeout(400)
         pg.evaluate("""()=>{var w=document.getElementById('wq');w.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));var o=w.querySelector('.o');var i=w.classList.contains('rev')?99-4:4;w.scrollLeft=i*o.offsetWidth;document.querySelector('[data-a=qtyok]').click()}""")
         pg.wait_for_timeout(200);d1=pg.inner_text('[data-a=qty][data-id=draft]')
-        pg.click('[data-a=add]');pg.wait_for_timeout(200)
+        pg.click('[data-a=add]');pg.evaluate("var c=document.querySelector('[data-a=addclose]');c&&c.click()");pg.wait_for_timeout(200)
         q=pg.evaluate("()=>JSON.parse(localStorage.getItem('sebu.v1')).items.find(x=>x.name==='Brot').qty")
         # Bestehendes Produkt: getippter Wert hat Vorrang, auch wenn das Rad danach scrollt (Tastatur verschiebt Ansicht)
         pg.locator('.card[data-swk=i]',has_text='Milch').locator('[data-a=qty]').click();pg.wait_for_timeout(400)

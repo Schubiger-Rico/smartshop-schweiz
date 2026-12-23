@@ -48,7 +48,7 @@ textarea.field{height:8em;padding:.6em;width:100%}
 .add .qty{width:calc(3ch + 1.6em);text-align:center;padding:0;flex:none}
 .add .un{flex:none}
 .sug{display:flex;gap:.4em;flex-wrap:wrap;margin-bottom:.6em;min-height:0}
-.addw.open .sug{flex-wrap:nowrap;overflow-x:auto;margin-bottom:0;margin-top:.4em}.addw.open .sug>*{flex:none}.addw.open .sug:empty{display:none}html.inopen body{padding-bottom:70vh}
+.addw.open .sug{flex-wrap:nowrap;overflow-x:auto;margin-bottom:0;margin-top:.4em}.addw.open .sug>*{flex:none}.addw.open .sug:empty{display:none}html.inopen body{padding-bottom:70vh}html.inopen .lrest{display:none}
 .addw.open .addtiles .tile{min-height:calc(var(--rh)*1.55);padding:.25em .2em;gap:0}.addw.open .addtiles .tile .ti{font-size:1.25em}.addw.open .addtiles .qu .ti{font-size:1em}.addw.open .addtiles .tile .tl{font-size:.75em}.addw.open .addtiles .tile img{width:1.6em!important;height:1.6em!important}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:.7em;padding:.1em .7em;min-height:calc(var(--rh)*.8);cursor:pointer;display:inline-flex;align-items:center;gap:.3em}
 header .stop{max-width:9em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block;line-height:var(--rh);flex:none;margin-left:auto;font-size:.85em;border-color:var(--red)}
@@ -1311,6 +1311,7 @@ function vList(){
  if(nMore||ltab==='more')h+='<div class="seg" style="margin-bottom:.5em"><button class="btn'+(ltab==='food'?' sel':'')+'" data-a="ltab" data-v="food">'+t('Lebensmittel')+'</button><button class="btn'+(ltab==='more'?' sel':'')+'" data-a="ltab" data-v="more">'+t('Weitere')+' ('+nMore+')</button></div>';
  if(ax('axTiles')){h+='<div class="seg" style="margin-bottom:.5em"><button class="btn pri big tilego" data-a="tiles">🧱 '+t('Produkt wählen')+'</button><button class="btn big" data-a="typetog">⌨️ '+t(typeOpen?'Tippen schliessen':'Tippen')+'</button></div>'}
  if(!ax('axTiles')||typeOpen)h+=addRow(1);
+ h+='<div class="lrest">';
  var cl=curL(),mineI=sortedItems().filter(function(i){return(listOf(i)===cl&&inTab(i))||(i.urg&&ltab==='food')});
  if(!mineI.length)h+='<div class="empty">'+(ltab==='more'?t('Hier stehen Dinge, die nicht in den Supermarkt gehören, zum Beispiel aus dem Baumarkt. Wähle bei der Eingabe mit 🏪 einen Ladentyp.'):(ax('axTiles')?t('Deine Einkaufsliste ist leer. Tippe oben auf «Produkt wählen».'):t('Deine Einkaufsliste ist leer. Schreib oben das erste Produkt hinein.')))+'</div>';
  else if((S.set.swipeN||0)<3&&!ax('axNoSw'))h+='<p class="mute small" style="margin:0 0 .4em">'+t('Zum Löschen ein Produkt nach links wischen.')+'</p>';
@@ -1318,12 +1319,12 @@ function vList(){
  if(ltab==='food'){var vis=mineI.filter(function(i){return i.urg||curMatch(i)||i.today===ld()}),nh=mineI.length-vis.length;if(cur&&S.set.shopFirst!==false){var u0=vis.filter(function(i){return i.urg}),h0=vis.filter(function(i){return !i.urg&&hasShop(i)&&curMatch(i)}),r0=vis.filter(function(i){return !i.urg&&!(hasShop(i)&&curMatch(i))});vis=u0.concat(h0,r0)}vis.forEach(function(i){h+=row(i)});
   if(nh&&S.set.waitHint!==false)h+='<p class="small mute" style="margin:.3em 0 .6em">🏪 '+(nh===1?t('1 Produkt wartet auf seinen Laden.'):t('{0} Produkte warten auf ihren Laden.',nh))+' <button class="chip" data-a="nav" data-v="shops">'+t('Anzeigen')+'</button> <button class="btn sq" data-a="waitoff" aria-label="'+t('Hinweis ausblenden')+'">✕</button></p>'}
  else S.types.forEach(function(tp){var l=mineI.filter(function(i){return(typeOf(i.type)?i.type:'sonst')===tp.id});if(!l.length)return;h+='<h3>'+tp.icon+' '+esc(tname(tp))+'</h3>';l.forEach(function(i){h+=row(i)})});
- if(!on('recent'))return h;
+ if(!on('recent'))return h+'</div>';
  h+='<div class="row" style="border:0;margin-top:1em"><h2 style="margin:0">'+t('Letzte Produkte')+'</h2></div>';
  var rl=recList();
  if(!rl.length)h+='<p class="small mute" style="margin:.2em 0 .6em">'+t('Abgehakte Produkte erscheinen hier und lassen sich zurückholen.')+'</p>';
  rl.forEach(function(i){h+='<div class="card done"><span class="ic'+(photoOf(i)?' ph':'')+'" style="cursor:default">'+icHtml(i)+'</span><span class="nm">'+esc(i.name)+'</span><span class="q">'+esc(fmt(i))+'</span><button class="btn sq" data-a="back" data-id="'+i.id+'" aria-label="'+t('Wieder auf die Liste holen')+'">↩</button></div>'});
- return h}
+ return h+'</div>'}
 
 /* ===== Favoriten und Verlauf ===== */
 function vFavs(){
@@ -2229,11 +2230,11 @@ function act(a,el){var D=el.dataset,i,it;
   else{it=findItem(sh.id);if(it){it.cat=c;it.sub=s;if(c)learnCat(it.name,c,s)}}sh=null;break}
  case'gocats':sh={t:'newcat',pid:null,back:sh&&sh.id,col:NCPAL[S.cats.filter(function(c){return c.custom&&!c.parentId}).length%NCPAL.length]};break;
  case'shclose':if(el.classList.contains('sheet')&&event.target!==el)return;sh=null;break;
- case'add':{var ty=draft.type||(ltab==='more'?'sonst':null),r=addItem(fval('dn')||draft.n,fval('dq')||draft.q,fval('du')||draft.u,draft.cat,draft.sub,draft.why,{stores:draft.stores,type:ty,text:draft.stext});if(!r)return;if(draft.type)S.learn.types[norm(r.name)]=draft.type;if(r.type&&ltab!=='more')say(t('Zu «Weitere» hinzugefügt.'));
+ case'add':{var n0=S.items.length,ty=draft.type||(ltab==='more'?'sonst':null),r=addItem(fval('dn')||draft.n,fval('dq')||draft.q,fval('du')||draft.u,draft.cat,draft.sub,draft.why,{stores:draft.stores,type:ty,text:draft.stext});if(!r)return;if(draft.type)S.learn.types[norm(r.name)]=draft.type;if(r.type&&ltab!=='more')say(t('Zu «Weitere» hinzugefügt.'));
   if(draft.urg)r.urg=true;if(draft.rem)r.rem=draft.rem;if(draft.photo){S.photos=S.photos||{};S.photos[norm(r.name)]=draft.photo}
   if(draft.manual&&draft.cat)learnCat(r.name,draft.cat,draft.sub);
   if(!r.cat&&S.learn.on!==false&&!r.tour&&!r.type)ask=r.id;
-  draft=newDraft();dnFocus=true;tourEv('add');break}
+  draft=newDraft();dnFocus=true;if(inOpen&&!r.type&&S.items.length>n0)say(t('«{0}» ist auf der Liste.',r.name),1800);tourEv('add');break}
  case'askcat':it=findItem(ask);if(it){it.cat=D.c;it.sub=null;learnCat(it.name,D.c,null);var al=fval('askal').trim();if(al)S.learn.alias[norm(it.name)]=al}ask=null;break;
  case'askskip':ask=null;break;
  case'addclose':inOpen=false;{var dn0=$('#dn');if(dn0)dn0.blur()}inBack();break;
